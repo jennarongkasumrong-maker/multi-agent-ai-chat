@@ -26,7 +26,7 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// รับการแจ้งเตือน Web Push แม้ปิดแอปสนิท
+// รับการแจ้งเตือน Web Push แม้พับหน้าจอหรือปิดแอปสนิท
 self.addEventListener('push', (event) => {
   let data = {
     title: '💬 ข้อความใหม่จากทีมผู้ช่วย AI',
