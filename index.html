@@ -2953,3 +2953,72 @@
             }
 
             renderMessage(
+              {
+                id: `err-${Date.now()}`,
+                sender_id: dbTargetFriendId,
+                content: `${aiResult.text}\n\n💰 ระบบได้คืน ${MESSAGE_COST} เหรียญเข้ากระเป๋าให้เรียบร้อยแล้วค่ะ`,
+                coins_charged: 0
+              },
+              { isErrorNotice: true }
+            );
+            return;
+          }
+
+          playNotificationTone();
+
+          const teamSplits = isTeamCmd ? splitTeamGroupMessages(aiResult.text) : null;
+          if (teamSplits && teamSplits.length > 0) {
+            teamSplits.forEach((part, idx) => {
+              const isLast = idx === teamSplits.length - 1;
+              renderMessage(
+                {
+                  id: `team-${Date.now()}-${idx}`,
+                  sender_id: dbTargetFriendId,
+                  content: part.text,
+                  coins_charged: 0
+                },
+                {
+                  customSpeakerName: part.speakerName,
+                  customSpeakerEmoji: part.emoji,
+                  customSpeakerAvatar: getMemberAvatarByKeyword(part.matchKey),
+                  customSpeakerBadgeClass: part.badgeClass,
+                  generatedImageUrl: isLast ? aiResult.generatedImageUrl : null,
+                  agentSteps: idx === 0 ? aiResult.agentSteps : [],
+                  sources: isLast ? aiResult.sources : []
+                }
+              );
+            });
+          } else {
+            renderMessage(
+              {
+                id: `ai-${Date.now()}`,
+                sender_id: dbTargetFriendId,
+                content: aiResult.text,
+                coins_charged: 0
+              },
+              {
+                generatedImageUrl: aiResult.generatedImageUrl,
+                agentSteps: aiResult.agentSteps,
+                sources: aiResult.sources
+              }
+            );
+          }
+
+          await sb.from('messages').insert({
+            sender_id: dbTargetFriendId,
+            receiver_id: currentUser.id,
+            content: aiResult.text,
+            coins_charged: 0
+          });
+        }
+      } catch (err) {
+        errBox.textContent = `เกิดข้อผิดพลาด: ${err.message || err}`;
+        errBox.classList.remove('hidden');
+      } finally {
+        chatSubmitBtn.disabled = false;
+        chatSubmitBtn.textContent = `ส่ง (${MESSAGE_COST})`;
+      }
+    });
+  </script>
+</body>
+</html>
