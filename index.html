@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AI ผู้ช่วยส่วนตัว" />
-  <title>ระบบผู้ช่วยส่วนตัว Multi-Agent AI</title>
+  <title>ผู้ช่วยส่วนตัว Agent AI</title>
   <link id="pwa-manifest-link" rel="manifest" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" />
 
@@ -25,7 +25,6 @@
     ::-webkit-scrollbar-thumb { background: #333; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #555; }
 
-    /* สไตล์การจัดรูปแบบ Markdown ภายในข้อความ AI */
     .md-content p { margin-bottom: 0.5rem; line-height: 1.6; }
     .md-content p:last-child { margin-bottom: 0; }
     .md-content ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
@@ -91,7 +90,7 @@
   <!-- หน้าจอห้องแชทหลัก -->
   <div id="chat-screen" class="hidden h-full w-full flex-row overflow-hidden">
 
-    <!-- แถบเมนูซ้ายสุด (Navigation Rail - แสดงบนจอใหญ่) -->
+    <!-- แถบเมนูซ้ายสุด (Navigation Rail) -->
     <aside class="hidden w-16 shrink-0 flex-col items-center justify-between border-r border-neutral-800 bg-neutral-950 py-4 md:flex">
       <div class="flex flex-col items-center gap-3">
         <button id="nav-friends-btn" type="button" title="รายชื่อผู้ช่วย"
@@ -178,7 +177,7 @@
     <!-- พื้นที่ห้องสนทนาหลัก -->
     <main class="flex min-w-0 flex-1 flex-col bg-neutral-950">
 
-      <!-- แถบรายชื่อผู้ช่วยบนมือถือ (Mobile Horizontal Bar) -->
+      <!-- แถบรายชื่อผู้ช่วยบนมือถือ -->
       <div class="flex items-center gap-2 overflow-x-auto border-b border-neutral-800 bg-neutral-900/90 px-3 py-2 md:hidden">
         <button id="mobile-coin-pill" type="button" onclick="document.getElementById('topup-btn').click()"
           class="shrink-0 rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-1 text-xs font-bold text-amber-300">
@@ -200,6 +199,10 @@
         </div>
 
         <div class="flex items-center gap-1.5">
+          <button id="header-push-btn" type="button" title="เปิดรับแจ้งเตือนบนมือถือ"
+            class="rounded-xl border border-amber-500/40 bg-amber-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-900/60">
+            🔔 แจ้งเตือน
+          </button>
           <button id="header-install-btn" type="button" title="ติดตั้งแอป"
             class="rounded-xl border border-emerald-500/40 bg-emerald-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/60">
             📲 ติดตั้งแอป
@@ -571,8 +574,10 @@
 
   <script>
     // =========================================================
-    // 0. ระบบ PWA (Dynamic Manifest, App Icon, Service Worker & Install)
+    // 0. ระบบ PWA & Web Push Notification (เชื่อมต่อ sw.js จริง)
     // =========================================================
+    const VAPID_PUBLIC_KEY = 'BIP454G2huewxkzy7Re3_sexCdO1EAn695HpAUr5ZOXsmt0MiwXSl21pV9CQsciOr3pXCGn8tbaAsZ6ZrkJJV6g';
+
     (function setupPWA() {
       const appIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
         <defs>
@@ -613,36 +618,7 @@
       } catch (_) {}
 
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-        const swCode = `
-          const CACHE_NAME = 'multi-agent-pwa-v1';
-          self.addEventListener('install', (event) => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', (event) => {
-            if (event.request.method !== 'GET') return;
-            event.respondWith(
-              fetch(event.request)
-                .then((res) => {
-                  const resClone = res.clone();
-                  caches.open(CACHE_NAME).then((cache) => {
-                    if (event.request.url.startsWith(self.location.origin)) {
-                      cache.put(event.request, resClone);
-                    }
-                  });
-                  return res;
-                })
-                .catch(() => caches.match(event.request))
-            );
-          });
-        `;
-        try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch (_) {}
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     })();
 
@@ -655,6 +631,76 @@
     const pwaNativeInstallBox = document.getElementById('pwa-native-install-box');
     const triggerNativeInstallBtn = document.getElementById('trigger-native-install-btn');
     const offlineBanner = document.getElementById('offline-banner');
+    const headerPushBtn = document.getElementById('header-push-btn');
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
+    async function subscribeDeviceToPush(silent = false) {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        if (!silent) alert('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือนพื้นหลัง (หากใช้ iPhone/iPad กรุณากด "เพิ่มไปยังหน้าจอโฮม" ก่อน)');
+        return;
+      }
+      if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY.includes('ใส่_VAPID')) {
+        if (!silent) alert('กรุณาใส่ค่า VAPID_PUBLIC_KEY ในไฟล์ index.html ก่อนเปิดใช้งาน');
+        return;
+      }
+
+      try {
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+          if (!silent) alert('คุณยังไม่ได้กดอนุญาตสิทธิ์การแจ้งเตือน');
+          return;
+        }
+
+        const reg = await navigator.serviceWorker.register('./sw.js');
+        await navigator.serviceWorker.ready;
+
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          });
+        }
+
+        if (sb && currentUser) {
+          const subJson = sub.toJSON();
+          const { error } = await sb.from('push_subscriptions').upsert({
+            user_id: currentUser.id,
+            endpoint: subJson.endpoint,
+            p256dh: subJson.keys.p256dh,
+            auth: subJson.keys.auth
+          }, { onConflict: 'endpoint' });
+
+          if (!error) {
+            headerPushBtn.textContent = '🔔 เปิดเตือนแล้ว';
+            headerPushBtn.className = 'rounded-xl border border-emerald-500/40 bg-emerald-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300';
+            if (!silent) alert('✅ เปิดรับการแจ้งเตือนบนมือถือเรียบร้อยแล้ว! แม้พับหน้าจอหรือปิดแอปก็ยังแจ้งเตือน');
+          } else if (!silent) {
+            alert(`บันทึก Token ไม่สำเร็จ: ${error.message}`);
+          }
+        }
+      } catch (err) {
+        if (!silent) alert(`ตั้งค่าแจ้งเตือนไม่สำเร็จ: ${err.message || err}`);
+      }
+    }
+
+    if (headerPushBtn) {
+      headerPushBtn.addEventListener('click', () => subscribeDeviceToPush(false));
+      if ('Notification' in window && Notification.permission === 'granted') {
+        headerPushBtn.textContent = '🔔 เปิดเตือนแล้ว';
+        headerPushBtn.className = 'rounded-xl border border-emerald-500/40 bg-emerald-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300';
+      }
+    }
 
     function syncOnlineStatus() {
       if (navigator.onLine) offlineBanner.classList.add('hidden');
@@ -2262,6 +2308,10 @@
 
         await Promise.all([fetchKeepMemosFromDB(), fetchPinnedMessagesFromDB()]);
 
+        if ('Notification' in window && Notification.permission === 'granted') {
+          subscribeDeviceToPush(true);
+        }
+
         const { data: friends, error: friendsErr } = await sb
           .from('users')
           .select('*')
@@ -2903,85 +2953,3 @@
             }
 
             renderMessage(
-              {
-                id: `refund-${Date.now()}`,
-                sender_id: dbTargetFriendId,
-                content: `${aiResult.text}\n\n🪙 ระบบได้คืน +${MESSAGE_COST} เหรียญเข้ากระเป๋าของคุณเรียบร้อยแล้ว`
-              },
-              { isErrorNotice: true }
-            );
-            return;
-          }
-
-          playNotificationTone();
-
-          const dbBotText = aiResult.generatedImageUrl
-            ? `[สร้างรูปภาพสำเร็จ] ${aiResult.text}`
-            : aiResult.text;
-
-          const { data: savedBotMsg, error: saveErr } = await sb.rpc('save_bot_reply', {
-            p_bot_id: dbTargetFriendId,
-            p_content: dbBotText
-          });
-
-          const groupSplits = activeChatTarget.isVirtualGroup
-            ? splitTeamGroupMessages(aiResult.text)
-            : null;
-
-          if (groupSplits && groupSplits.length === 3) {
-            groupSplits.forEach((part, idx) => {
-              const isFirst = idx === 0;
-              const isSecond = idx === 1;
-              const isThird = idx === 2;
-              renderMessage(
-                {
-                  id: `group-part-${Date.now()}-${idx}`,
-                  sender_id: dbTargetFriendId,
-                  content: part.text
-                },
-                {
-                  customSpeakerName: part.speakerName,
-                  customSpeakerEmoji: part.emoji,
-                  customSpeakerAvatar: getMemberAvatarByKeyword(part.matchKey),
-                  customSpeakerBadgeClass: part.badgeClass,
-                  agentSteps: isFirst ? aiResult.agentSteps : [],
-                  generatedImageUrl: isSecond ? aiResult.generatedImageUrl : null,
-                  sources: isThird ? aiResult.sources : []
-                }
-              );
-            });
-          } else if (!saveErr && savedBotMsg) {
-            renderMessage(
-              { ...savedBotMsg, content: aiResult.text },
-              {
-                generatedImageUrl: aiResult.generatedImageUrl,
-                agentSteps: aiResult.agentSteps,
-                sources: aiResult.sources
-              }
-            );
-          } else {
-            renderMessage(
-              {
-                id: `local-${Date.now()}`,
-                sender_id: dbTargetFriendId,
-                content: aiResult.text
-              },
-              {
-                generatedImageUrl: aiResult.generatedImageUrl,
-                agentSteps: aiResult.agentSteps,
-                sources: aiResult.sources
-              }
-            );
-          }
-        }
-      } catch (err) {
-        errBox.textContent = `เกิดข้อผิดพลาด: ${err.message || err}`;
-        errBox.classList.remove('hidden');
-      } finally {
-        chatSubmitBtn.disabled = false;
-        chatSubmitBtn.textContent = `ส่ง (${MESSAGE_COST})`;
-      }
-    });
-  </script>
-</body>
-</html>
