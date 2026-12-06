@@ -52,8 +52,8 @@
   <div id="auth-screen" class="flex h-full w-full items-center justify-center p-4">
     <div class="w-full max-w-sm space-y-5 rounded-3xl border border-neutral-800 bg-neutral-900/90 p-6 shadow-2xl">
       <div class="text-center space-y-1.5">
-        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-indigo-900 text-3xl shadow-lg">
-          🤖
+        <div class="mx-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-indigo-900 text-3xl shadow-lg">
+          <img src="./app-icon.jpg" alt="Logo" onerror="this.style.display='none'" class="h-full w-full object-cover" />
         </div>
         <h1 id="auth-title" class="text-lg font-bold text-white">เข้าสู่ระบบ</h1>
         <p class="text-xs text-neutral-400">ทีมผู้ช่วยส่วนตัว AI พี่วิน เจ๊ปุ๊ก และน้องมะลิ</p>
@@ -584,7 +584,6 @@
       const appleIconLink = document.getElementById('apple-touch-icon-link');
       if (appleIconLink) appleIconLink.href = appIconUrl;
 
-      // เพิ่ม Favicon บนแท็บเบราว์เซอร์ด้วย
       const favicon = document.createElement('link');
       favicon.rel = 'icon';
       favicon.href = appIconUrl;
@@ -603,38 +602,6 @@
         icons: [
           { src: appIconUrl, sizes: '192x192', type: 'image/jpeg', purpose: 'any maskable' },
           { src: appIconUrl, sizes: '512x512', type: 'image/jpeg', purpose: 'any maskable' }
-        ]
-      };
-
-      try {
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-        const manifestLink = document.getElementById('pwa-manifest-link');
-        if (manifestLink) manifestLink.href = manifestUrl;
-      } catch (_) {}
-
-      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-    })();
-      const appIconDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(appIconSvg)}`;
-
-      const appleIconLink = document.getElementById('apple-touch-icon-link');
-      if (appleIconLink) appleIconLink.href = appIconDataUrl;
-
-      const manifestObj = {
-        name: 'ระบบผู้ช่วยส่วนตัว Multi-Agent AI',
-        short_name: 'AI ผู้ช่วยส่วนตัว',
-        description: 'ทีมผู้ช่วยส่วนตัว AI พี่วิน เจ๊ปุ๊ก และน้องมะลิ',
-        start_url: window.location.href,
-        scope: './',
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#0a0a0a',
-        theme_color: '#0a0a0a',
-        icons: [
-          { src: appIconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: appIconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
         ]
       };
 
@@ -1503,7 +1470,6 @@
 
     function getBotAvatarUrl(friend) {
       if (!friend) return '';
-      // ลำดับความสำคัญ: 1. รูปที่ผู้ใช้เปลี่ยนเองในเครื่อง -> 2. รูปในฐานข้อมูล -> 3. รูปเริ่มต้นทั้ง 3 คน
       return (
         avatarStore.botAvatars[String(friend.id)] ||
         friend.avatar_url ||
