@@ -28,8 +28,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title || 'ทีมผู้ช่วย AI', {
       body: data.body || 'มีข้อความตอบกลับใหม่!',
-      icon: data.icon || './',
-      badge: data.badge || './',
+      icon: data.icon || './app-icon.jpg',
+      badge: data.badge || './app-icon.jpg',
       vibrate: [200, 100, 200],
       data: { url: data.url || './' }
     })
