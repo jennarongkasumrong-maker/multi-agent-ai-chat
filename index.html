@@ -467,6 +467,13 @@
           <div id="attach-menu"
             class="hidden absolute bottom-14 left-3 z-40 w-64 rounded-2xl border border-neutral-800 bg-neutral-900 p-2 text-xs shadow-2xl space-y-1">
             <p class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">แนบไฟล์</p>
+            <!-- เพิ่ม 2 ปุ่มเปิดกล้องถ่ายรูป / ถ่ายวิดีโอ -->
+            <button id="camera-photo-btn" type="button" class="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-emerald-300 hover:bg-neutral-800">
+              <span>📸</span><span>เปิดกล้องถ่ายรูป (ส่งทันที)</span>
+            </button>
+            <button id="camera-video-btn" type="button" class="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-rose-300 hover:bg-neutral-800">
+              <span>🎥</span><span>เปิดกล้องถ่ายวิดีโอ (ส่งทันที)</span>
+            </button>
             <button id="pick-image-btn" type="button" class="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-neutral-200 hover:bg-neutral-800">
               <span>🖼️</span><span>อัปโหลดรูปภาพ (สูงสุด 5 รูป)</span>
             </button>
@@ -491,7 +498,9 @@
               <span>📊</span><span>สร้างตารางข้อมูล (.csv)</span>
             </button>
           </div>
-
+          <!-- เพิ่ม input สำหรับเปิดกล้องมือถือโดยตรง -->
+          <input id="camera-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
+          <input id="camera-video-input" type="file" accept="video/*" capture="environment" class="hidden" />
           <input id="image-file-input" type="file" accept="image/*" multiple class="hidden" />
           <input id="doc-file-input" type="file" accept=".pdf,.csv,.txt,.json,.md,.js,.py,.html,.sql" multiple class="hidden" />
 
@@ -1175,7 +1184,43 @@
     const attachmentList = document.getElementById('attachment-list');
     const attachmentCountLabel = document.getElementById('attachment-count-label');
     const removeAllAttachmentsBtn = document.getElementById('remove-all-attachments-btn');
+    const cameraPhotoBtn = document.getElementById('camera-photo-btn');
+    const cameraVideoBtn = document.getElementById('camera-video-btn');
+    const cameraPhotoInput = document.getElementById('camera-photo-input');
+    const cameraVideoInput = document.getElementById('camera-video-input');
 
+    // กดเปิดกล้องถ่ายรูป
+    cameraPhotoBtn.addEventListener('click', () => {
+      attachMenu.classList.add('hidden');
+      cameraPhotoInput.click();
+    });
+
+    // กดเปิดกล้องถ่ายวิดีโอ
+    cameraVideoBtn.addEventListener('click', () => {
+      attachMenu.classList.add('hidden');
+      cameraVideoInput.click();
+    });
+
+    // เมื่อถ่ายรูปหรือถ่ายวิดีโอเสร็จ -> แนบไฟล์และกดส่งอัตโนมัติทันที!
+    function handleCameraCaptureAndSend(fileList, defaultPrompt) {
+      if (!fileList || fileList.length === 0) return;
+      handleMultipleFilesSelected(fileList, () => {
+        if (!msgInput.value.trim()) {
+          msgInput.value = defaultPrompt;
+        }
+        chatForm.requestSubmit();
+      });
+    }
+
+    cameraPhotoInput.addEventListener('change', (e) => {
+      handleCameraCaptureAndSend(e.target.files, 'ช่วยดูและวิเคราะห์รูปถ่ายนี้ให้หน่อย');
+      cameraPhotoInput.value = '';
+    });
+
+    cameraVideoInput.addEventListener('change', (e) => {
+      handleCameraCaptureAndSend(e.target.files, 'ช่วยดูและสรุปเหตุการณ์ในวิดีโอนี้ให้หน่อย');
+      cameraVideoInput.value = '';
+    });
     // =========================================================
     // 2.1 จัดการมุมมองมือถือ (Mobile Sidebar & Bottom Nav)
     // =========================================================
@@ -2269,60 +2314,125 @@
 
     removeAllAttachmentsBtn.addEventListener('click', clearAttachments);
 
-    function handleMultipleFilesSelected(fileList) {
+   function renderAttachmentPreviews() {
+      attachmentList.innerHTML = '';
+      if (currentAttachments.length === 0) {
+        attachmentPreview.classList.add('hidden');
+        attachmentPreview.classList.remove('flex');
+        return;
+      }
+
+      const totalBytes = currentAttachments.reduce((sum, item) => sum + (item.rawSize || 0), 0);
+      attachmentCountLabel.textContent = `แนบแล้ว ${currentAttachments.length}/${MAX_ATTACHMENTS} ไฟล์ (${formatFileSize(totalBytes)})`;
+      attachmentPreview.classList.remove('hidden');
+      attachmentPreview.classList.add('flex');
+
+      currentAttachments.forEach((att, idx) => {
+        const card = document.createElement('div');
+        card.className = 'relative flex w-36 shrink-0 items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-950 p-1.5 pr-6';
+
+        if (att.isImage && att.dataUrl) {
+          const thumb = document.createElement('img');
+          thumb.src = att.dataUrl;
+          thumb.alt = att.name;
+          thumb.className = 'h-9 w-9 shrink-0 rounded-lg object-cover';
+          card.appendChild(thumb);
+        } else {
+          const icon = document.createElement('span');
+          icon.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-800 text-sm';
+          icon.textContent = att.isVideo ? '🎬' : (att.name.endsWith('.pdf') ? '📕' : '📄');
+          card.appendChild(icon);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'overflow-hidden';
+        meta.innerHTML = `
+          <p class="truncate text-[11px] font-medium text-neutral-100" title="${escapeHtml(att.name)}">${escapeHtml(att.name)}</p>
+          <p class="text-[9px] text-neutral-400">${att.sizeText}</p>
+        `;
+        card.appendChild(meta);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.title = 'ลบไฟล์นี้';
+        removeBtn.className = 'absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-800 text-[10px] text-neutral-300 hover:bg-red-600 hover:text-white';
+        removeBtn.textContent = '✕';
+        removeBtn.addEventListener('click', () => {
+          currentAttachments.splice(idx, 1);
+          renderAttachmentPreviews();
+        });
+        card.appendChild(removeBtn);
+
+        attachmentList.appendChild(card);
+      });
+    }
+
+    function handleMultipleFilesSelected(fileList, onAllLoadedCallback) {
       const files = Array.from(fileList || []);
       if (files.length === 0) return;
       const errBox = document.getElementById('chat-error');
       errBox.classList.add('hidden');
 
       let runningTotalBytes = currentAttachments.reduce((sum, item) => sum + (item.rawSize || 0), 0);
+      let loadedCount = 0;
+      const validFiles = [];
 
       for (const file of files) {
-        if (currentAttachments.length >= MAX_ATTACHMENTS) {
+        if (currentAttachments.length + validFiles.length >= MAX_ATTACHMENTS) {
           errBox.textContent = `แนบได้สูงสุด ${MAX_ATTACHMENTS} ไฟล์ต่อครั้ง`;
           errBox.classList.remove('hidden');
           break;
         }
-        if (runningTotalBytes + file.size > MAX_TOTAL_BYTES) {
-          errBox.textContent = `ขนาดไฟล์รวมกันต้องไม่เกิน 10MB`;
+        // ขยายเพดานรวมเป็น 15MB เผื่อไฟล์วิดีโอสั้นๆ จากกล้อง
+        if (runningTotalBytes + file.size > 15 * 1024 * 1024) {
+          errBox.textContent = `ขนาดไฟล์รวมกันต้องไม่เกิน 15MB (หากถ่ายวิดีโอ แนะนำคลิปสั้น 5-15 วินาที)`;
           errBox.classList.remove('hidden');
           continue;
         }
-
         runningTotalBytes += file.size;
+        validFiles.push(file);
+      }
+
+      if (validFiles.length === 0) return;
+
+      for (const file of validFiles) {
         const reader = new FileReader();
         reader.onload = function () {
           const dataUrl = String(reader.result || '');
           const base64Data = dataUrl.split(',')[1] || '';
           const isImage = file.type.startsWith('image/');
+          const isVideo = file.type.startsWith('video/');
           let mimeType = file.type;
           if (!mimeType) {
             if (file.name.endsWith('.pdf')) mimeType = 'application/pdf';
             else if (file.name.endsWith('.csv')) mimeType = 'text/csv';
+            else if (file.name.endsWith('.mp4')) mimeType = 'video/mp4';
             else mimeType = 'text/plain';
           }
 
           currentAttachments.push({
-            name: file.name,
+            name: file.name || (isVideo ? `video_${Date.now()}.mp4` : `photo_${Date.now()}.jpg`),
             mimeType,
             base64: base64Data,
             rawSize: file.size,
             sizeText: formatFileSize(file.size),
             isImage,
+            isVideo,
             dataUrl
           });
           renderAttachmentPreviews();
           msgInput.focus();
+
+          loadedCount++;
+          if (loadedCount === validFiles.length && typeof onAllLoadedCallback === 'function') {
+            onAllLoadedCallback();
+          }
         };
         reader.readAsDataURL(file);
       }
       imageFileInput.value = '';
       docFileInput.value = '';
     }
-
-    imageFileInput.addEventListener('change', (e) => handleMultipleFilesSelected(e.target.files));
-    docFileInput.addEventListener('change', (e) => handleMultipleFilesSelected(e.target.files));
-
     // =========================================================
     // 9. บุคลิกผู้ช่วย & การแสดงรายชื่อตามหมวดหมู่
     // =========================================================
