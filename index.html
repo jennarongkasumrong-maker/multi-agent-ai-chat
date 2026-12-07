@@ -147,7 +147,22 @@
   <div id="offline-banner" class="hidden bg-amber-600 px-3 py-1 text-center text-xs font-bold text-neutral-950">
     ⚠️ ขณะนี้ไม่มีการเชื่อมต่ออินเทอร์เน็ต (โหมดออฟไลน์)
   </div>
-
+  <!-- แถบแบนเนอร์แจ้งเตือนด้านบนหน้าจอ (In-App Toast Banner) -->
+  <div id="in-app-toast-banner"
+    class="fixed left-1/2 top-3 z-[60] hidden w-[92%] max-w-md -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-emerald-500/40 bg-neutral-900/95 px-4 py-3 text-xs text-white shadow-2xl backdrop-blur-md transition-all">
+    <button id="toast-open-btn" type="button" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+      <img id="toast-avatar" src="./app-icon.jpg" alt="AI"
+        class="h-9 w-9 shrink-0 rounded-full border border-emerald-400/50 object-cover" />
+      <div class="min-w-0 flex-1">
+        <p id="toast-title" class="truncate text-xs font-extrabold text-emerald-300">มีข้อความใหม่</p>
+        <p id="toast-body" class="truncate text-[11px] text-neutral-200">แตะเพื่อเปิดดูข้อความ</p>
+      </div>
+    </button>
+    <button id="toast-close-btn" type="button" title="ปิดแจ้งเตือน"
+      class="shrink-0 rounded-lg px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-white">
+      ✕
+    </button>
+  </div>
   <!-- =========================================================
        หน้าเข้าสู่ระบบ / สมัครสมาชิก (AUTH SCREEN)
        ========================================================= -->
@@ -824,6 +839,89 @@
       try { localStorage.setItem(THEME_STORAGE_KEY, mode); } catch (_) {}
     }
 
+    let toastHideTimer = null;
+    let pendingToastTarget = null;
+
+    const toastBanner = document.getElementById("in-app-toast-banner");
+    const toastOpenBtn = document.getElementById("toast-open-btn");
+    const toastCloseBtn = document.getElementById("toast-close-btn");
+    const toastAvatar = document.getElementById("toast-avatar");
+    const toastTitle = document.getElementById("toast-title");
+    const toastBody = document.getElementById("toast-body");
+
+    function hideInAppToast() {
+      if (toastHideTimer) {
+        clearTimeout(toastHideTimer);
+        toastHideTimer = null;
+      }
+      if (toastBanner) {
+        toastBanner.classList.add("hidden");
+        toastBanner.classList.remove("flex");
+      }
+    }
+
+    /**
+     * แสดงแถบแบนเนอร์ด้านบนหน้าจอเมื่อเปิดแอปค้างไว้
+     * @param {Object} opts
+     * @param {string} opts.title - หัวข้อ เช่น "น้องมะลิ ตอบกลับแล้ว"
+     * @param {string} opts.body - ข้อความย่อ
+     * @param {string} [opts.avatarUrl] - รูปโปรไฟล์ผู้ส่ง
+     * @param {Object} [opts.targetFriend] - ห้องแชทที่จะเปิดเมื่อกดแบนเนอร์
+     * @param {boolean} [opts.incrementBadge=true] - เพิ่มตัวเลขแจ้งเตือนด้วยหรือไม่
+     */
+    function showInAppNotificationBanner({
+      title = "มีข้อความใหม่",
+      body = "",
+      avatarUrl = "",
+      targetFriend = null,
+      incrementBadge = true,
+    } = {}) {
+      if (!toastBanner) return;
+
+      const cleanBody = String(body || "")
+        .replace(/\[DOWNLOAD_FILE:[^\]]+\][\s\S]*?\[\/DOWNLOAD_FILE\]/g, "📎 แนบไฟล์ผลงานเรียบร้อย")
+        .replace(/[*#_`]/g, "")
+        .trim();
+
+      toastTitle.textContent = title;
+      toastBody.textContent = cleanBody || "มีข้อความใหม่เข้ามา";
+      toastAvatar.src = avatarUrl || "./app-icon.jpg";
+      pendingToastTarget = targetFriend;
+
+      if (incrementBadge && typeof setUnreadBadgeCount === "function") {
+        const nextCount = (typeof unreadChatCount === "number" ? unreadChatCount : 0) + 1;
+        setUnreadBadgeCount(nextCount);
+      }
+
+      playNotificationTone();
+
+      toastBanner.classList.remove("hidden");
+      toastBanner.classList.add("flex");
+
+      if (toastHideTimer) clearTimeout(toastHideTimer);
+      toastHideTimer = setTimeout(hideInAppToast, 4500);
+    }
+
+    if (toastCloseBtn) {
+      toastCloseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        hideInAppToast();
+      });
+    }
+
+    if (toastOpenBtn) {
+      toastOpenBtn.addEventListener("click", () => {
+        const target = pendingToastTarget;
+        hideInAppToast();
+        if (typeof setUnreadBadgeCount === "function") {
+          setUnreadBadgeCount(0);
+        }
+        if (target && typeof selectFriend === "function") {
+          selectFriend(target);
+        }
+      });
+    }
+    
     function toggleThemeMode() {
       const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
       applyThemeMode(next);
@@ -3516,7 +3614,20 @@
           }
 
           playNotificationTone();
+          const isViewingThisChat =
+        selectedFriend &&
+        (selectedFriend.id === activeChatTarget.id ||
+          getRealFriendIdForDB(selectedFriend) === dbTargetFriendId) &&
+        document.visibilityState === "visible";
 
+      showInAppNotificationBanner({
+        title: `${activeChatTarget.display_name || "ผู้ช่วย AI"} ตอบกลับแล้ว`,
+        body: aiResult.text,
+        avatarUrl: getBotAvatarUrl(activeChatTarget),
+        targetFriend: activeChatTarget,
+        incrementBadge: !isViewingThisChat,
+      });
+          
           const teamSplits = isTeamCmd ? splitTeamGroupMessages(aiResult.text) : null;
           if (teamSplits && teamSplits.length > 0) {
             teamSplits.forEach((part, idx) => {
