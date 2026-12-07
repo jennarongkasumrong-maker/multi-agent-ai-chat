@@ -23,7 +23,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
@@ -147,6 +147,7 @@
   <div id="offline-banner" class="hidden bg-amber-600 px-3 py-1 text-center text-xs font-bold text-neutral-950">
     ⚠️ ขณะนี้ไม่มีการเชื่อมต่ออินเทอร์เน็ต (โหมดออฟไลน์)
   </div>
+
   <!-- แถบแบนเนอร์แจ้งเตือนด้านบนหน้าจอ (In-App Toast Banner) -->
   <div id="in-app-toast-banner"
     class="fixed left-1/2 top-3 z-[60] hidden w-[92%] max-w-md -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-emerald-500/40 bg-neutral-900/95 px-4 py-3 text-xs text-white shadow-2xl backdrop-blur-md transition-all">
@@ -163,9 +164,8 @@
       ✕
     </button>
   </div>
-  <!-- =========================================================
-       หน้าเข้าสู่ระบบ / สมัครสมาชิก (AUTH SCREEN)
-       ========================================================= -->
+
+  <!-- หน้าเข้าสู่ระบบ / สมัครสมาชิก (AUTH SCREEN) -->
   <div id="auth-screen" class="flex min-h-screen items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-3xl border border-neutral-800 bg-neutral-900/90 p-6 shadow-2xl backdrop-blur-md">
       <div class="mb-5 text-center">
@@ -203,29 +203,23 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       หน้าหลักห้องแชท (CHAT SCREEN - รองรับ PC + มือถือ)
-       ========================================================= -->
+  <!-- หน้าหลักห้องแชท (CHAT SCREEN) -->
   <div id="chat-screen" class="hidden h-[100dvh] w-full overflow-hidden">
-
     <!-- แถบไอคอนซ้ายสุด (Navigation Rail) -->
     <aside class="flex w-14 shrink-0 flex-col items-center justify-between border-r border-neutral-800 bg-neutral-950 py-3">
       <div class="flex flex-col items-center gap-3">
-        <!-- โปรไฟล์ผู้ใช้ -->
         <button id="rail-profile-btn" type="button" title="โปรไฟล์ & ตั้งค่า"
           class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-emerald-500/70 bg-neutral-800 transition hover:scale-105">
           <img id="rail-user-avatar" src="" alt="User" class="hidden h-full w-full object-cover" />
           <span id="rail-user-fallback" class="text-base">👤</span>
         </button>
 
-        <!-- สมุดโน้ต Keep -->
         <button id="nav-keep-btn" type="button" title="สมุดโน้ต Keep"
           class="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-neutral-900 text-lg text-neutral-300 transition hover:bg-neutral-800 hover:text-amber-300">
           🔖
           <span id="badge-keep-dot" class="hidden absolute right-2 top-2 h-2 w-2 rounded-full bg-amber-400"></span>
         </button>
 
-        <!-- กระเป๋าเหรียญ -->
         <button id="nav-wallet-btn" type="button" title="เติมเหรียญสนทนา"
           class="flex h-10 w-10 items-center justify-center rounded-2xl bg-neutral-900 text-lg text-neutral-300 transition hover:bg-neutral-800 hover:text-amber-400">
           🪙
@@ -233,20 +227,17 @@
       </div>
 
       <div class="flex flex-col items-center gap-2.5">
-        <!-- ปุ่มเปิด/ปิดเสียงแจ้งเตือน -->
         <button id="rail-sound-btn" type="button" title="เสียงแจ้งเตือน"
           class="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-900 text-emerald-400 transition hover:bg-neutral-800">
           <span id="sound-on-icon">🔔</span>
           <span id="sound-off-icon" class="hidden">🔕</span>
         </button>
 
-        <!-- ปุ่มสลับธีม -->
         <button id="rail-theme-btn" type="button" title="สลับโหมดมืด / สว่าง"
           class="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-900 text-neutral-300 transition hover:bg-neutral-800">
           🌙
         </button>
 
-        <!-- ปุ่มตั้งค่า -->
         <button id="settings-btn" type="button" title="ตั้งค่าระบบ"
           class="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-900 text-neutral-300 transition hover:bg-neutral-800">
           ⚙️
@@ -254,7 +245,7 @@
       </div>
     </aside>
 
-    <!-- แถบรายชื่อห้องแชท (PC แสดงตลอด / มือถือเปิดเป็นลิ้นชักเต็มพื้นที่ได้) -->
+    <!-- แถบรายชื่อห้องแชท -->
     <aside id="friends-sidebar"
       class="hidden md:flex w-72 shrink-0 flex-col border-r border-neutral-800 bg-neutral-900/95">
       <div class="border-b border-neutral-800 p-3.5 space-y-2.5">
@@ -284,7 +275,6 @@
         <input id="room-filter-input" type="text" placeholder="ค้นหาข้อความและห้องแชท..."
           class="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:border-emerald-500 focus:outline-none" />
 
-        <!-- ทางลัด Keep Memo สไตล์ PC / มือถือ -->
         <button id="sidebar-keep-shortcut" type="button"
           class="flex w-full items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-3 py-2 text-left transition hover:bg-emerald-950/35">
           <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-sm text-neutral-950 font-bold">🔖</span>
@@ -307,9 +297,8 @@
       <div id="desktop-friends-list" class="flex-1 divide-y divide-neutral-800/60 overflow-y-auto"></div>
     </aside>
 
-    <!-- พื้นที่แชทหลัก (Main Chat Area) -->
+    <!-- พื้นที่แชทหลัก -->
     <main class="flex min-w-0 flex-1 flex-col bg-neutral-950">
-      <!-- แถบบนด่วนสำหรับมือถือ -->
       <div class="flex md:hidden items-center justify-between gap-2 border-b border-neutral-800 bg-neutral-900 px-3 py-1.5">
         <div id="friends-bar" class="hidden"></div>
         <button id="mobile-open-chats-top-btn" type="button"
@@ -321,7 +310,7 @@
           🪙 0
         </button>
       </div>
-      <!-- Header ห้องแชท -->
+
       <header class="relative flex items-center justify-between border-b border-neutral-800 bg-neutral-900/90 px-4 py-2.5 backdrop-blur-md">
         <div class="flex min-w-0 items-center gap-3">
           <div id="active-chat-avatar"
@@ -349,7 +338,6 @@
           </button>
         </div>
 
-        <!-- เมนูดรอปดาวน์รวมฟังก์ชันเสริม (⋮) -->
         <div id="header-more-menu"
           class="hidden absolute right-4 top-12 z-40 w-56 rounded-2xl border border-neutral-800 bg-neutral-900 p-1.5 text-xs shadow-2xl">
           <button id="menu-keep-btn" type="button"
@@ -384,7 +372,6 @@
         </div>
       </header>
 
-      <!-- แถบค้นหาข้อความในห้องแชท -->
       <div id="chat-search-bar" class="hidden items-center gap-2 border-b border-neutral-800 bg-neutral-900 px-4 py-2">
         <input id="chat-search-input" type="text" placeholder="พิมพ์คำค้นหาในห้องแชทนี้..."
           class="flex-1 rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-1 text-xs text-white focus:border-emerald-500 focus:outline-none" />
@@ -392,7 +379,6 @@
         <button id="close-chat-search-btn" type="button" class="rounded-lg px-2 py-1 text-xs text-neutral-400 hover:text-white">✕</button>
       </div>
 
-      <!-- แถบข้อความปักหมุด -->
       <div id="pinned-banner" class="hidden items-center justify-between gap-2 border-b border-sky-500/30 bg-sky-950/30 px-4 py-1.5 text-xs">
         <div class="flex min-w-0 items-center gap-2">
           <span>📌</span>
@@ -401,10 +387,8 @@
         <button id="unpin-btn" type="button" class="shrink-0 text-[11px] text-neutral-400 hover:text-white">เลิกปักหมุด ✕</button>
       </div>
 
-      <!-- กล่องแสดงข้อความแชท -->
       <div id="messages-box" class="flex-1 space-y-3 overflow-y-auto p-4"></div>
 
-      <!-- แถบแสดงไฟล์ที่แนบไว้ -->
       <div id="attachment-preview" class="hidden flex-col gap-1.5 border-t border-neutral-800 bg-neutral-900/95 px-4 py-2">
         <div class="flex items-center justify-between text-[11px] text-neutral-400">
           <span id="attachment-count-label">แนบแล้ว 0/5 ไฟล์</span>
@@ -413,13 +397,11 @@
         <div id="attachment-list" class="flex gap-2 overflow-x-auto pb-1"></div>
       </div>
 
-      <!-- แถบกำลังฟังเสียงพูด -->
       <div id="voice-listening-bar" class="hidden items-center justify-between border-t border-rose-500/40 bg-rose-950/40 px-4 py-2 text-xs text-rose-200">
         <span>🎙️ กำลังฟังเสียงพูดของคุณ... พูดได้เลยครับ</span>
         <button id="stop-voice-btn" type="button" class="rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white">หยุดฟัง</button>
       </div>
 
-      <!-- ลิ้นชักสติกเกอร์ด่วน -->
       <div id="sticker-drawer" class="hidden border-t border-neutral-800 bg-neutral-900 px-4 py-2.5">
         <div class="mb-2 flex items-center justify-between text-[11px] text-neutral-400">
           <span>สติกเกอร์ด่วน (ส่งฟรีไม่หักเหรียญ)</span>
@@ -428,10 +410,8 @@
         <div id="sticker-grid" class="grid grid-cols-6 gap-2"></div>
       </div>
 
-      <!-- แจ้งเตือนข้อผิดพลาดการส่งแชท -->
       <div id="chat-error" class="hidden border-t border-rose-500/40 bg-rose-950/50 px-4 py-1.5 text-center text-xs text-rose-300"></div>
 
-      <!-- แถบพิมพ์ข้อความด้านล่าง + เมนูผู้ช่วยทั้ง 3 คน -->
       <div class="relative border-t border-neutral-800 bg-neutral-900">
         <div id="agent-picker-menu"
           class="hidden absolute bottom-full left-2 z-40 mb-2 w-64 rounded-2xl border border-neutral-700 bg-neutral-900 p-2 shadow-2xl">
@@ -482,7 +462,6 @@
           <div id="attach-menu"
             class="hidden absolute bottom-14 left-3 z-40 w-64 rounded-2xl border border-neutral-800 bg-neutral-900 p-2 text-xs shadow-2xl space-y-1">
             <p class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">แนบไฟล์</p>
-            <!-- เพิ่ม 2 ปุ่มเปิดกล้องถ่ายรูป / ถ่ายวิดีโอ -->
             <button id="camera-photo-btn" type="button" class="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-emerald-300 hover:bg-neutral-800">
               <span>📸</span><span>เปิดกล้องถ่ายรูป (ส่งทันที)</span>
             </button>
@@ -513,7 +492,7 @@
               <span>📊</span><span>สร้างตารางข้อมูล (.csv)</span>
             </button>
           </div>
-          <!-- เพิ่ม input สำหรับเปิดกล้องมือถือโดยตรง -->
+
           <input id="camera-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
           <input id="camera-video-input" type="file" accept="video/*" capture="environment" class="hidden" />
           <input id="image-file-input" type="file" accept="image/*" multiple class="hidden" />
@@ -539,7 +518,7 @@
         </form>
       </div>
 
-      <!-- แถบนำทางด้านล่างสำหรับมือถือ (Mobile Bottom Nav) -->
+      <!-- แถบนำทางด้านล่างสำหรับมือถือ (พร้อมป้ายตัวเลขแดงที่ปุ่มแชท) -->
       <nav id="mobile-bottom-nav"
         class="flex md:hidden h-12 shrink-0 items-center justify-around border-t border-neutral-800 bg-neutral-950/95 text-[10px] font-semibold">
         <button type="button" data-mview="home"
@@ -548,8 +527,14 @@
           <span>หน้าหลัก</span>
         </button>
         <button type="button" data-mview="chats"
-          class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-emerald-400">
-          <span class="text-sm">💬</span>
+          class="mnav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 text-emerald-400">
+          <span class="relative text-sm">
+            💬
+            <span id="mobile-chat-badge"
+              class="hidden -right-2.5 -top-1.5 absolute min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-[10px] font-bold leading-4 text-white text-center">
+              0
+            </span>
+          </span>
           <span>แชท</span>
         </button>
         <button type="button" data-mview="keep"
@@ -565,10 +550,7 @@
       </nav>
     </main>
   </div>
-
-  <!-- =========================================================
-       หน้าต่างตั้งค่าทั้งหมด (SETTINGS MODAL)
-       ========================================================= -->
+  <!-- หน้าต่างตั้งค่าทั้งหมด (SETTINGS MODAL) -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="flex max-h-[88vh] w-full max-w-lg flex-col rounded-3xl border border-neutral-800 bg-neutral-900 shadow-2xl">
       <div class="flex items-center justify-between border-b border-neutral-800 px-5 py-3.5">
@@ -715,9 +697,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       หน้าต่างสมุดโน้ต KEEP (KEEP MEMO MODAL)
-       ========================================================= -->
+  <!-- หน้าต่างสมุดโน้ต KEEP -->
   <div id="keep-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="flex max-h-[82vh] w-full max-w-md flex-col rounded-3xl border border-neutral-800 bg-neutral-900 shadow-2xl">
       <div class="flex items-center justify-between border-b border-neutral-800 px-4 py-3.5">
@@ -734,9 +714,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       หน้าต่างแนะนำติดตั้ง PWA (PWA INSTALL MODAL)
-       ========================================================= -->
+  <!-- หน้าต่างแนะนำติดตั้ง PWA -->
   <div id="pwa-install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="w-full max-w-sm rounded-3xl border border-neutral-800 bg-neutral-900 p-5 shadow-2xl space-y-3 text-xs">
       <div class="flex items-center justify-between">
@@ -756,9 +734,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       หน้าต่างเติมเหรียญ (TOPUP MODAL)
-       ========================================================= -->
+  <!-- หน้าต่างเติมเหรียญ -->
   <div id="topup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-3xl border border-neutral-800 bg-neutral-900 p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
@@ -825,7 +801,7 @@
   </div>
   <script>
     // =========================================================
-    // 0. ระบบสลับธีม Dark Mode / Light Mode
+    // 0. ระบบสลับธีม Dark Mode / Light Mode & แบนเนอร์แจ้งเตือน
     // =========================================================
     const THEME_STORAGE_KEY = 'multi_agent_ui_theme_v1';
     const railThemeBtn = document.getElementById('rail-theme-btn');
@@ -838,6 +814,42 @@
       if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f4f4f5' : '#09090b');
       try { localStorage.setItem(THEME_STORAGE_KEY, mode); } catch (_) {}
     }
+
+    let unreadChatCount = 0;
+
+    async function setUnreadBadgeCount(count) {
+      unreadChatCount = Math.max(0, Number(count) || 0);
+      const badgeEl = document.getElementById("mobile-chat-badge");
+      if (badgeEl) {
+        if (unreadChatCount > 0) {
+          badgeEl.textContent = unreadChatCount > 99 ? "99+" : String(unreadChatCount);
+          badgeEl.classList.remove("hidden");
+        } else {
+          badgeEl.classList.add("hidden");
+        }
+      }
+
+      try {
+        if (navigator.setAppBadge) {
+          if (unreadChatCount > 0) await navigator.setAppBadge(unreadChatCount);
+          else if (navigator.clearAppBadge) await navigator.clearAppBadge();
+        }
+      } catch (_) {}
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", (event) => {
+        if (event.data?.type === "CLEAR_UNREAD_BADGE") {
+          setUnreadBadgeCount(0);
+        }
+      });
+    }
+
+    window.addEventListener("focus", () => {
+      if (document.visibilityState === "visible") {
+        setUnreadBadgeCount(0);
+      }
+    });
 
     let toastHideTimer = null;
     let pendingToastTarget = null;
@@ -889,8 +901,7 @@
       pendingToastTarget = targetFriend;
 
       if (incrementBadge && typeof setUnreadBadgeCount === "function") {
-        const nextCount = (typeof unreadChatCount === "number" ? unreadChatCount : 0) + 1;
-        setUnreadBadgeCount(nextCount);
+        setUnreadBadgeCount(unreadChatCount + 1);
       }
 
       playNotificationTone();
@@ -913,15 +924,13 @@
       toastOpenBtn.addEventListener("click", () => {
         const target = pendingToastTarget;
         hideInAppToast();
-        if (typeof setUnreadBadgeCount === "function") {
-          setUnreadBadgeCount(0);
-        }
+        setUnreadBadgeCount(0);
         if (target && typeof selectFriend === "function") {
           selectFriend(target);
         }
       });
     }
-    
+
     function toggleThemeMode() {
       const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
       applyThemeMode(next);
@@ -1148,7 +1157,6 @@
 
     const MESSAGE_COST = 2;
     const MAX_ATTACHMENTS = 5;
-    const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
     let isSignUp = false;
     let currentUser = null;
     let selectedFriend = null;
@@ -1178,7 +1186,6 @@
         osc.stop(ctx.currentTime + 0.19);
       } catch (_) {}
     }
-
     // DOM References
     const authScreen = document.getElementById('auth-screen');
     const chatScreen = document.getElementById('chat-screen');
@@ -1287,19 +1294,6 @@
     const cameraPhotoInput = document.getElementById('camera-photo-input');
     const cameraVideoInput = document.getElementById('camera-video-input');
 
-    // กดเปิดกล้องถ่ายรูป
-    cameraPhotoBtn.addEventListener('click', () => {
-      attachMenu.classList.add('hidden');
-      cameraPhotoInput.click();
-    });
-
-    // กดเปิดกล้องถ่ายวิดีโอ
-    cameraVideoBtn.addEventListener('click', () => {
-      attachMenu.classList.add('hidden');
-      cameraVideoInput.click();
-    });
-
-    // เมื่อถ่ายรูปหรือถ่ายวิดีโอเสร็จ -> แนบไฟล์และกดส่งอัตโนมัติทันที!
     function handleCameraCaptureAndSend(fileList, defaultPrompt) {
       if (!fileList || fileList.length === 0) return;
       handleMultipleFilesSelected(fileList, () => {
@@ -1310,6 +1304,16 @@
       });
     }
 
+    cameraPhotoBtn.addEventListener('click', () => {
+      attachMenu.classList.add('hidden');
+      cameraPhotoInput.click();
+    });
+
+    cameraVideoBtn.addEventListener('click', () => {
+      attachMenu.classList.add('hidden');
+      cameraVideoInput.click();
+    });
+
     cameraPhotoInput.addEventListener('change', (e) => {
       handleCameraCaptureAndSend(e.target.files, 'ช่วยดูและวิเคราะห์รูปถ่ายนี้ให้หน่อย');
       cameraPhotoInput.value = '';
@@ -1319,1100 +1323,16 @@
       handleCameraCaptureAndSend(e.target.files, 'ช่วยดูและสรุปเหตุการณ์ในวิดีโอนี้ให้หน่อย');
       cameraVideoInput.value = '';
     });
-    // =========================================================
-    // 2.1 จัดการมุมมองมือถือ (Mobile Sidebar & Bottom Nav)
-    // =========================================================
-    function setMobileBottomTabActive(view) {
-      document.querySelectorAll('.mnav-btn').forEach((b) => {
-        const active = b.dataset.mview === view;
-        b.classList.toggle('text-emerald-400', active);
-        b.classList.toggle('text-neutral-400', !active);
-      });
-    }
 
-    function openMobileSidebar() {
-      if (!friendsSidebar || window.innerWidth >= 768) return;
-      friendsSidebar.classList.remove('hidden');
-      friendsSidebar.classList.add('flex', 'fixed', 'top-0', 'bottom-12', 'left-14', 'right-0', 'z-40', 'w-auto');
-      setMobileBottomTabActive('chats');
-    }
-
-    function closeMobileSidebar() {
-      if (!friendsSidebar) return;
-      friendsSidebar.classList.remove('flex', 'fixed', 'top-0', 'bottom-12', 'left-14', 'right-0', 'z-40', 'w-auto');
-      friendsSidebar.classList.add('hidden');
-    }
-
-    if (mobileOpenChatsTopBtn) mobileOpenChatsTopBtn.addEventListener('click', openMobileSidebar);
-    if (mobileCloseSidebarBtn) mobileCloseSidebarBtn.addEventListener('click', closeMobileSidebar);
-    if (sidebarKeepShortcut) sidebarKeepShortcut.addEventListener('click', openKeepModal);
-
-    document.querySelectorAll('.mnav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const view = btn.dataset.mview;
-        setMobileBottomTabActive(view);
-
-        if (view === 'keep') {
-          closeMobileSidebar();
-          openKeepModal();
-          return;
-        }
-        if (view === 'wallet') {
-          closeMobileSidebar();
-          topupBtn.click();
-          return;
-        }
-        if (view === 'home') {
-          closeMobileSidebar();
-          openSettingsModal('tab-profile');
-          return;
-        }
-        if (view === 'chats' && window.innerWidth < 768) {
-          const isOpen = friendsSidebar && !friendsSidebar.classList.contains('hidden');
-          if (isOpen) closeMobileSidebar();
-          else openMobileSidebar();
-        }
-      });
+    imageFileInput.addEventListener('change', (e) => {
+      handleMultipleFilesSelected(e.target.files);
     });
 
-    // =========================================================
-    // 3. จัดการเมนู Header (⋮), เมนูผู้ช่วย (👥) และแท็บหมวดหมู่
-    // =========================================================
-    function highlightSelectedAgentInMenu(agentName) {
-      document.querySelectorAll('.agent-menu-item').forEach((btn) => {
-        const isMatch = (btn.dataset.agentChoice || '') === agentName;
-        btn.classList.toggle('bg-emerald-500/15', isMatch);
-        btn.classList.toggle('border', isMatch);
-        btn.classList.toggle('border-emerald-500/40', isMatch);
-        btn.classList.toggle('text-emerald-300', isMatch);
-      });
-    }
-
-    function toggleAgentMenu(forceState) {
-      const menu = document.getElementById('agent-picker-menu');
-      if (!menu) return;
-      const shouldOpen =
-        typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !shouldOpen);
-      if (shouldOpen) {
-        const currentName = selectedFriend?.display_name || '';
-        const matched = ['พี่วิน', 'เจ๊ปุ๊ก', 'น้องมะลิ'].find((n) => currentName.includes(n));
-        if (matched) highlightSelectedAgentInMenu(matched);
-      }
-    }
-
-    function selectAgentFromMenu(agentName) {
-      toggleAgentMenu(false);
-      highlightSelectedAgentInMenu(agentName);
-      const target = cachedFriendsList.find(
-        (f) => !f.isVirtualGroup && (f.display_name || '').includes(agentName)
-      );
-      if (target) {
-        selectFriend(target);
-      }
-    }
-
-    headerMoreBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      headerMoreMenu.classList.toggle('hidden');
+    docFileInput.addEventListener('change', (e) => {
+      handleMultipleFilesSelected(e.target.files);
     });
-
-    document.addEventListener('click', (e) => {
-      if (!headerMoreMenu.contains(e.target) && e.target !== headerMoreBtn) {
-        headerMoreMenu.classList.add('hidden');
-      }
-      if (!attachMenu.contains(e.target) && e.target !== attachBtn) {
-        attachMenu.classList.add('hidden');
-      }
-      const agentMenu = document.getElementById('agent-picker-menu');
-      const agentBtn = document.getElementById('agent-menu-btn');
-      if (agentMenu && !agentMenu.classList.contains('hidden') && !agentMenu.contains(e.target) && e.target !== agentBtn) {
-        agentMenu.classList.add('hidden');
-      }
-    });
-
-    document.getElementById('menu-keep-btn').addEventListener('click', () => {
-      headerMoreMenu.classList.add('hidden');
-      openKeepModal();
-    });
-    document.getElementById('menu-push-btn').addEventListener('click', () => {
-      headerMoreMenu.classList.add('hidden');
-      subscribeDeviceToPush(false);
-    });
-    document.getElementById('menu-export-btn').addEventListener('click', () => {
-      headerMoreMenu.classList.add('hidden');
-      exportCurrentChatTxt();
-    });
-    document.getElementById('menu-history-btn').addEventListener('click', () => {
-      headerMoreMenu.classList.add('hidden');
-      historyBtn.click();
-    });
-    document.getElementById('menu-theme-btn').addEventListener('click', () => {
-      headerMoreMenu.classList.add('hidden');
-      toggleThemeMode();
-    });
-    document.getElementById('menu-install-btn').addEventListener('click', () => {
-      headerMoreMenu.classList.add('hidden');
-      openPwaInstallGuide();
-    });
-    document.getElementById('menu-settings-btn').addEventListener('click', () => {
-      headerMoreMenu.classList.add('hidden');
-      openSettingsModal('tab-profile');
-    });
-
-    document.querySelectorAll('.cat-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cat-tab-btn').forEach((b) => {
-          b.classList.remove('border-emerald-400', 'text-white');
-          b.classList.add('border-transparent', 'text-neutral-400');
-        });
-        btn.classList.add('border-emerald-400', 'text-white');
-        btn.classList.remove('border-transparent', 'text-neutral-400');
-        currentRoomCategory = btn.dataset.cat || 'all';
-        renderFriendsLists(cachedFriendsList);
-      });
-    });
-
-    roomFilterInput.addEventListener('input', (e) => {
-      currentRoomKeyword = e.target.value.trim().toLowerCase();
-      renderFriendsLists(cachedFriendsList);
-    });
-
-    function switchSettingsTab(tabId) {
-      document.querySelectorAll('.settings-tab-btn').forEach((b) => {
-        const active = b.dataset.stab === tabId;
-        b.classList.toggle('border-emerald-400', active);
-        b.classList.toggle('text-emerald-400', active);
-        b.classList.toggle('border-transparent', !active);
-        b.classList.toggle('text-neutral-400', !active);
-      });
-      document.querySelectorAll('.settings-panel').forEach((panel) => {
-        panel.classList.toggle('hidden', panel.id !== tabId);
-      });
-    }
-
-    document.querySelectorAll('.settings-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => switchSettingsTab(btn.dataset.stab));
-    });
-
-    // =========================================================
-    // 4. Markdown, DOMPurify & Code Highlighting
-    // =========================================================
-    function renderMarkdownSafe(rawMarkdown) {
-      let html = '';
-      if (window.marked && typeof window.marked.parse === 'function') {
-        window.marked.setOptions({ breaks: true, gfm: true });
-        html = window.marked.parse(rawMarkdown || '');
-      } else {
-        html = escapeHtml(rawMarkdown || '').replace(/\n/g, '<br/>');
-      }
-      if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
-        return window.DOMPurify.sanitize(html, {
-          ADD_ATTR: ['target', 'rel']
-        });
-      }
-      return html.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
-    }
-
-    function enhanceCodeBlocks(containerEl) {
-      const preBlocks = containerEl.querySelectorAll('pre');
-      preBlocks.forEach((pre) => {
-        const codeEl = pre.querySelector('code');
-        const rawCode = codeEl ? codeEl.textContent : pre.textContent;
-        let langLabel = 'code';
-
-        if (codeEl) {
-          const langMatch = (codeEl.className || '').match(/language-([a-zA-Z0-9_-]+)/);
-          if (langMatch) langLabel = langMatch[1];
-          if (window.hljs && typeof window.hljs.highlightElement === 'function') {
-            try { window.hljs.highlightElement(codeEl); } catch (_) {}
-          }
-        }
-
-        const wrapper = document.createElement('div');
-        wrapper.className = 'code-block-wrapper';
-
-        const header = document.createElement('div');
-        header.className = 'code-block-header';
-        header.innerHTML = `<span class="font-mono uppercase text-[10px] text-emerald-400">${escapeHtml(langLabel)}</span>`;
-
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'rounded bg-neutral-800 px-2 py-0.5 text-[10px] text-neutral-200 hover:bg-emerald-600 hover:text-white transition';
-        copyBtn.textContent = '📋 คัดลอกโค้ด';
-        copyBtn.addEventListener('click', () => {
-          navigator.clipboard?.writeText(rawCode || '');
-          copyBtn.textContent = '✅ คัดลอกแล้ว!';
-          setTimeout(() => (copyBtn.textContent = '📋 คัดลอกโค้ด'), 1500);
-        });
-
-        header.appendChild(copyBtn);
-        pre.parentNode.insertBefore(wrapper, pre);
-        wrapper.appendChild(header);
-        wrapper.appendChild(pre);
-      });
-    }
-
-    // =========================================================
-    // 5. พิมพ์ด้วยเสียง (Speech-to-Text)
-    // =========================================================
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let recognition = null;
-    let isListeningVoice = false;
-
-    if (SpeechRecognition) {
-      recognition = new SpeechRecognition();
-      recognition.lang = 'th-TH';
-      recognition.interimResults = true;
-      recognition.continuous = false;
-
-      let baseInputBeforeVoice = '';
-
-      recognition.onstart = () => {
-        isListeningVoice = true;
-        baseInputBeforeVoice = msgInput.value.trim();
-        voiceBtn.classList.add('border-rose-500', 'bg-rose-950/60', 'text-rose-400');
-        voiceListeningBar.classList.remove('hidden');
-        voiceListeningBar.classList.add('flex');
-      };
-
-      recognition.onresult = (event) => {
-        let transcript = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          transcript += event.results[i][0].transcript;
-        }
-        msgInput.value = baseInputBeforeVoice
-          ? `${baseInputBeforeVoice} ${transcript}`.trim()
-          : transcript.trim();
-      };
-
-      recognition.onerror = (event) => {
-        const errBox = document.getElementById('chat-error');
-        errBox.textContent = `ไม่สามารถรับเสียงพูดได้ (${event.error}) กรุณาตรวจสอบสิทธิ์ไมโครโฟน`;
-        errBox.classList.remove('hidden');
-      };
-
-      recognition.onend = () => {
-        isListeningVoice = false;
-        voiceBtn.classList.remove('border-rose-500', 'bg-rose-950/60', 'text-rose-400');
-        voiceListeningBar.classList.add('hidden');
-        voiceListeningBar.classList.remove('flex');
-        msgInput.focus();
-      };
-    }
-
-    voiceBtn.addEventListener('click', () => {
-      if (!recognition) {
-        const errBox = document.getElementById('chat-error');
-        errBox.textContent = 'เบราว์เซอร์นี้ยังไม่รองรับการพิมพ์ด้วยเสียง';
-        errBox.classList.remove('hidden');
-        return;
-      }
-      if (isListeningVoice) {
-        try { recognition.stop(); } catch (_) {}
-      } else {
-        try { recognition.start(); } catch (_) {}
-      }
-    });
-
-    stopVoiceBtn.addEventListener('click', () => {
-      if (recognition && isListeningVoice) {
-        try { recognition.stop(); } catch (_) {}
-      }
-    });
-
-    // =========================================================
-    // 6. ห้องแชทกลุ่มรวม 3 คน & Keep & ปักหมุด
-    // =========================================================
-    const TEAM_GROUP_ID = 'team-group-room';
-
-    function createTeamGroupVirtualFriend(realFriends) {
-      const leadFriend =
-        realFriends.find((f) => (f.display_name || '').includes('มะลิ')) ||
-        realFriends[0];
-
-      return {
-        id: TEAM_GROUP_ID,
-        isVirtualGroup: true,
-        backingFriendId: leadFriend?.id || null,
-        display_name: 'กลุ่มทีมผู้ช่วย (รวม 3 คน)',
-        bio: 'พี่วิน + เจ๊ปุ๊ก + น้องมะลิ ประสานงานตอบโต้ในห้องเดียวกัน',
-        avatar_url: './app-icon.jpg'
-      };
-    }
-
-    function splitTeamGroupMessages(rawReplyText) {
-      const pwinMatch = rawReplyText.match(/1️⃣\s*\*\*พี่วิน[^:]*:\*\*\s*([\s\S]*?)(?=2️⃣\s*\*\*เจ๊ปุ๊ก|$)/i);
-      const jpookMatch = rawReplyText.match(/2️⃣\s*\*\*เจ๊ปุ๊ก[^:]*:\*\*\s*([\s\S]*?)(?=3️⃣\s*\*\*น้องมะลิ|$)/i);
-      const maliMatch = rawReplyText.match(/3️⃣\s*\*\*น้องมะลิ[^:]*:\*\*\s*([\s\S]*)$/i);
-
-      if (pwinMatch && jpookMatch && maliMatch) {
-        return [
-          { speakerName: 'พี่วิน (วางโครงสร้าง & กลยุทธ์)', emoji: '👨‍💼', matchKey: 'พี่วิน', badgeClass: 'text-sky-300', text: pwinMatch[1].trim() },
-          { speakerName: 'เจ๊ปุ๊ก (ไอเดียสร้างสรรค์ & จุดขาย)', emoji: '💃', matchKey: 'เจ๊ปุ๊ก', badgeClass: 'text-fuchsia-300', text: jpookMatch[1].trim() },
-          { speakerName: 'น้องมะลิ (สรุปผล & จัดทำไฟล์ส่งมอบ)', emoji: '🌸', matchKey: 'มะลิ', badgeClass: 'text-emerald-300', text: maliMatch[1].trim() }
-        ];
-      }
-      return null;
-    }
-
-    function syncSoundIcon() {
-      if (userSettings.soundEnabled) {
-        soundOnIcon.classList.remove('hidden');
-        soundOffIcon.classList.add('hidden');
-        railSoundBtn.classList.add('text-emerald-400');
-      } else {
-        soundOnIcon.classList.add('hidden');
-        soundOffIcon.classList.remove('hidden');
-        railSoundBtn.classList.remove('text-emerald-400');
-      }
-    }
-    syncSoundIcon();
-
-    railSoundBtn.addEventListener('click', function () {
-      userSettings.soundEnabled = !userSettings.soundEnabled;
-      try { localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(userSettings)); } catch (_) {}
-      syncSoundIcon();
-      if (userSettings.soundEnabled) playNotificationTone();
-    });
-
-    navKeepBtn.addEventListener('click', openKeepModal);
-    navWalletBtn.addEventListener('click', () => topupBtn.click());
-    railProfileBtn.addEventListener('click', () => openSettingsModal('tab-profile'));
-
-    function updateKeepBadge() {
-      if (keepMemos.length > 0) badgeKeepDot.classList.remove('hidden');
-      else badgeKeepDot.classList.add('hidden');
-    }
-
-    async function fetchKeepMemosFromDB() {
-      if (!sb || !currentUser) return;
-      const { data, error } = await sb
-        .from('keep_memos')
-        .select('*')
-        .eq('user_id', currentUser.id)
-        .order('created_at', { ascending: false })
-        .limit(50);
-
-      if (!error && Array.isArray(data)) {
-        keepMemos = data;
-        updateKeepBadge();
-      }
-    }
-
-    function renderKeepList() {
-      keepList.innerHTML = '';
-      if (keepMemos.length === 0) {
-        keepList.innerHTML = '<p class="py-8 text-center text-neutral-500">ยังไม่มีบันทึกช่วยจำ กดปุ่ม 🔖 ใต้ข้อความแชทเพื่อเก็บโน้ตสำคัญได้เลย</p>';
-        return;
-      }
-
-      keepMemos.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl border border-neutral-800 bg-neutral-950 p-3 space-y-1.5';
-        const dateStr = item.created_at
-          ? new Date(item.created_at).toLocaleString('th-TH', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
-          : '';
-        card.innerHTML = `
-          <div class="flex items-center justify-between text-[10px] text-neutral-400">
-            <span>จาก: ${escapeHtml(item.source || 'โน้ตส่วนตัว')}</span>
-            <span>${escapeHtml(dateStr)}</span>
-          </div>
-          <p class="whitespace-pre-wrap text-neutral-100 leading-relaxed">${escapeHtml(item.content)}</p>
-          <div class="flex justify-end gap-2 pt-1">
-            <button type="button" data-copy="1" class="rounded-lg bg-neutral-800 px-2 py-1 text-[10px] text-sky-300 hover:bg-neutral-700">คัดลอก</button>
-            <button type="button" data-del="1" class="rounded-lg bg-neutral-800 px-2 py-1 text-[10px] text-rose-300 hover:bg-rose-950">ลบ</button>
-          </div>
-        `;
-        card.querySelector('[data-copy]').addEventListener('click', () => navigator.clipboard?.writeText(item.content));
-        card.querySelector('[data-del]').addEventListener('click', async () => {
-          if (item.id && sb) await sb.from('keep_memos').delete().eq('id', item.id);
-          keepMemos = keepMemos.filter((m) => m.id !== item.id);
-          updateKeepBadge();
-          renderKeepList();
-        });
-        keepList.appendChild(card);
-      });
-    }
-
-    async function addToKeepMemo(text, source = 'โน้ตส่วนตัว') {
-      if (!text || !text.trim() || !sb || !currentUser) return;
-      const { data, error } = await sb
-        .from('keep_memos')
-        .insert({ user_id: currentUser.id, content: text.trim(), source })
-        .select()
-        .single();
-
-      if (!error && data) {
-        keepMemos.unshift(data);
-        updateKeepBadge();
-        renderKeepList();
-      }
-    }
-
-    async function openKeepModal() {
-      keepModal.classList.remove('hidden');
-      keepModal.classList.add('flex');
-      keepList.innerHTML = '<p class="py-6 text-center text-neutral-400">กำลังโหลดโน้ต...</p>';
-      await fetchKeepMemosFromDB();
-      renderKeepList();
-    }
-
-    closeKeepBtn.addEventListener('click', () => {
-      keepModal.classList.add('hidden');
-      keepModal.classList.remove('flex');
-    });
-    keepModal.addEventListener('click', (e) => {
-      if (e.target === keepModal) {
-        keepModal.classList.add('hidden');
-        keepModal.classList.remove('flex');
-      }
-    });
-    addKeepBtn.addEventListener('click', async () => {
-      const val = newKeepInput.value.trim();
-      if (!val) return;
-      newKeepInput.value = '';
-      await addToKeepMemo(val, 'โน้ตส่วนตัว');
-    });
-
-    async function fetchPinnedMessagesFromDB() {
-      if (!sb || !currentUser) return;
-      const { data, error } = await sb
-        .from('pinned_messages')
-        .select('friend_id, content')
-        .eq('user_id', currentUser.id);
-
-      if (!error && Array.isArray(data)) {
-        pinnedMap = {};
-        data.forEach((row) => { pinnedMap[String(row.friend_id)] = row.content; });
-        renderPinnedBanner();
-      }
-    }
-
-    function getRealFriendIdForDB(friend) {
-      if (!friend) return null;
-      return friend.isVirtualGroup ? friend.backingFriendId : friend.id;
-    }
-
-    function renderPinnedBanner() {
-      const dbFriendId = getRealFriendIdForDB(selectedFriend);
-      if (!dbFriendId) {
-        pinnedBanner.classList.add('hidden');
-        pinnedBanner.classList.remove('flex');
-        return;
-      }
-      const pinned = pinnedMap[String(dbFriendId)];
-      if (pinned) {
-        pinnedText.textContent = pinned;
-        pinnedBanner.classList.remove('hidden');
-        pinnedBanner.classList.add('flex');
-      } else {
-        pinnedBanner.classList.add('hidden');
-        pinnedBanner.classList.remove('flex');
-      }
-    }
-
-    async function pinMessageForCurrentFriend(text) {
-      const dbFriendId = getRealFriendIdForDB(selectedFriend);
-      if (!dbFriendId || !sb || !currentUser) return;
-      const shortText = text.slice(0, 140);
-      pinnedMap[String(dbFriendId)] = shortText;
-      renderPinnedBanner();
-
-      await sb.from('pinned_messages').upsert({
-        user_id: currentUser.id,
-        friend_id: dbFriendId,
-        content: shortText,
-        updated_at: new Date().toISOString()
-      });
-    }
-
-    unpinBtn.addEventListener('click', async () => {
-      const dbFriendId = getRealFriendIdForDB(selectedFriend);
-      if (!dbFriendId || !sb || !currentUser) return;
-      delete pinnedMap[String(dbFriendId)];
-      renderPinnedBanner();
-      await sb.from('pinned_messages').delete().eq('user_id', currentUser.id).eq('friend_id', dbFriendId);
-    });
-
-    function toggleChatSearch() {
-      const isHidden = chatSearchBar.classList.contains('hidden');
-      if (isHidden) {
-        chatSearchBar.classList.remove('hidden');
-        chatSearchBar.classList.add('flex');
-        chatSearchInput.focus();
-      } else {
-        chatSearchBar.classList.add('hidden');
-        chatSearchBar.classList.remove('flex');
-        chatSearchInput.value = '';
-        filterChatMessages('');
-      }
-    }
-
-    function filterChatMessages(keyword) {
-      const q = keyword.trim().toLowerCase();
-      const items = document.querySelectorAll('#messages-box > div[data-msg-item]');
-      let matchCount = 0;
-      items.forEach((el) => {
-        const txt = (el.textContent || '').toLowerCase();
-        if (!q || txt.includes(q)) {
-          el.classList.remove('hidden');
-          if (q) matchCount++;
-        } else {
-          el.classList.add('hidden');
-        }
-      });
-      chatSearchCount.textContent = q ? `พบ ${matchCount} รายการ` : '';
-    }
-
-    headerSearchToggle.addEventListener('click', toggleChatSearch);
-    closeChatSearchBtn.addEventListener('click', toggleChatSearch);
-    chatSearchInput.addEventListener('input', (e) => filterChatMessages(e.target.value));
-
-    function exportCurrentChatTxt() {
-      const items = document.querySelectorAll('#messages-box > div[data-msg-item]');
-      if (items.length === 0) return;
-      const lines = Array.from(items).map((el) => el.innerText.trim()).filter(Boolean);
-      const friendLabel = selectedFriend?.display_name || 'AI_Assistant';
-      downloadTextFile(`chat-${friendLabel}-${Date.now()}.txt`, lines.join('\n\n--------------------\n\n'));
-    }
-
-    const QUICK_STICKERS = ['👍', '❤️', '😂', '🎉', '🙏', '🔥', '👏', '💡', '🚀', '✨', '👌', '🥰'];
-    QUICK_STICKERS.forEach((emoji) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'flex h-10 items-center justify-center rounded-xl bg-neutral-800/80 text-xl transition hover:scale-110 hover:bg-neutral-700';
-      btn.textContent = emoji;
-      btn.addEventListener('click', () => {
-        stickerDrawer.classList.add('hidden');
-        if (!selectedFriend || !currentUser) return;
-        renderMessage({
-          id: `sticker-${Date.now()}`,
-          sender_id: currentUser.id,
-          content: emoji,
-          coins_charged: 0
-        }, { isSticker: true });
-      });
-      stickerGrid.appendChild(btn);
-    });
-
-    stickerBtn.addEventListener('click', () => stickerDrawer.classList.toggle('hidden'));
-    closeStickerBtn.addEventListener('click', () => stickerDrawer.classList.add('hidden'));
-
-    // =========================================================
-    // 7. โปรไฟล์ & อวตาร
-    // =========================================================
-    function resizeImageToAvatarDataUrl(file, size = 256) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = function () {
-          const img = new Image();
-          img.onload = function () {
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-            resolve(canvas.toDataURL('image/jpeg', 0.85));
-          };
-          img.onerror = reject;
-          img.src = String(reader.result || '');
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function makeEmojiAvatarDataUrl(emoji, bgHex) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-        <rect width="128" height="128" rx="64" fill="${bgHex}"/>
-        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="64">${emoji}</text>
-      </svg>`;
-      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    }
-
-    const PRESET_AVATARS = [
-      { label: 'นักพัฒนา', url: makeEmojiAvatarDataUrl('🧑‍💻', '#065f46') },
-      { label: 'นักธุรกิจ', url: makeEmojiAvatarDataUrl('🕴️', '#1e3a8a') },
-      { label: 'ครีเอทีฟ', url: makeEmojiAvatarDataUrl('🎨', '#701a75') },
-      { label: 'วิศวกร', url: makeEmojiAvatarDataUrl('⚡', '#92400e') },
-      { label: 'แมวเหมียว', url: makeEmojiAvatarDataUrl('🐱', '#374151') },
-      { label: 'หุ่นยนต์', url: makeEmojiAvatarDataUrl('🤖', '#0f766e') },
-    ];
-
-    function getDefaultBotEmoji(friendName) {
-      const n = (friendName || '').toLowerCase();
-      if (n.includes('กลุ่ม')) return '🤝';
-      if (n.includes('พี่วิน') || n.includes('โค้ช')) return '👨‍💼';
-      if (n.includes('เจ๊ปุ๊ก') || n.includes('สายฮา')) return '💃';
-      if (n.includes('มะลิ')) return '🌸';
-      return '🤖';
-    }
-
-    const DEFAULT_TEAM_AVATARS = {
-      pwin: './avatar-pwin.jpg',
-      jpook: './avatar-jpook.jpg',
-      mali: './avatar-mali.jpg',
-      group: './app-icon.jpg'
-    };
-
-    function getDefaultBotAvatarByName(friendName) {
-      const n = (friendName || '').toLowerCase();
-      if (n.includes('กลุ่ม')) return DEFAULT_TEAM_AVATARS.group;
-      if (n.includes('พี่วิน') || n.includes('โค้ช')) return DEFAULT_TEAM_AVATARS.pwin;
-      if (n.includes('เจ๊ปุ๊ก') || n.includes('สายฮา')) return DEFAULT_TEAM_AVATARS.jpook;
-      if (n.includes('มะลิ')) return DEFAULT_TEAM_AVATARS.mali;
-      return '';
-    }
-
-    function getBotAvatarUrl(friend) {
-      if (!friend) return '';
-      return (
-        avatarStore.botAvatars[String(friend.id)] ||
-        friend.avatar_url ||
-        getDefaultBotAvatarByName(friend.display_name)
-      );
-    }
-
-    function getMemberAvatarByKeyword(keyword) {
-      const found = cachedFriendsList.find(
-        (f) => !f.isVirtualGroup && (f.display_name || '').toLowerCase().includes(keyword.toLowerCase())
-      );
-      if (found) return getBotAvatarUrl(found);
-      return getDefaultBotAvatarByName(keyword);
-    }
-
-    function syncUserAvatarUI() {
-      const url = avatarStore.userAvatar;
-      if (url) {
-        railUserAvatar.src = url;
-        railUserAvatar.classList.remove('hidden');
-        railUserFallback.classList.add('hidden');
-        settingsUserAvatarPreview.src = url;
-        settingsUserAvatarPreview.classList.remove('hidden');
-        settingsUserAvatarFallback.classList.add('hidden');
-      } else {
-        railUserAvatar.classList.add('hidden');
-        railUserFallback.classList.remove('hidden');
-        settingsUserAvatarPreview.classList.add('hidden');
-        settingsUserAvatarFallback.classList.remove('hidden');
-      }
-    }
-
-    async function persistUserAvatarToDB(avatarUrl) {
-      avatarStore.userAvatar = avatarUrl;
-      saveAvatarsToLocalCache();
-      syncUserAvatarUI();
-
-      if (sb && currentUser) {
-        await sb.from('users').update({ avatar_url: avatarUrl || null }).eq('id', currentUser.id);
-      }
-    }
-
-    function renderPresetAvatars() {
-      presetAvatarsBar.innerHTML = '';
-      PRESET_AVATARS.forEach((p) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.title = p.label;
-        btn.className = 'h-9 w-9 overflow-hidden rounded-full border border-neutral-700 bg-neutral-900 transition hover:scale-110 hover:border-emerald-400';
-        btn.innerHTML = `<img src="${p.url}" alt="${p.label}" class="h-full w-full object-cover" />`;
-        btn.addEventListener('click', async () => {
-          await persistUserAvatarToDB(p.url);
-          settingsStatus.className = 'mt-3 text-center text-xs text-emerald-400';
-          settingsStatus.textContent = `บันทึกรูปโปรไฟล์ "${p.label}" แล้ว`;
-        });
-        presetAvatarsBar.appendChild(btn);
-      });
-    }
-
-    function renderBotAvatarsSettings() {
-      botAvatarsList.innerHTML = '';
-      const individualBots = cachedFriendsList.filter((f) => !f.isVirtualGroup);
-      if (individualBots.length === 0) {
-        botAvatarsList.innerHTML = '<p class="text-[11px] text-neutral-500">ไม่พบรายชื่อผู้ช่วยส่วนตัว</p>';
-        return;
-      }
-
-      individualBots.forEach((f) => {
-        const currentUrl = getBotAvatarUrl(f);
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-900/90 px-3 py-2';
-
-        const left = document.createElement('div');
-        left.className = 'flex items-center gap-2.5';
-
-        const avatarWrap = document.createElement('div');
-        avatarWrap.className = 'h-9 w-9 shrink-0 overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 flex items-center justify-center';
-        avatarWrap.innerHTML = currentUrl
-          ? `<img src="${currentUrl}" alt="${escapeHtml(f.display_name)}" class="h-full w-full object-cover" />`
-          : `<span class="text-base">${getDefaultBotEmoji(f.display_name)}</span>`;
-
-        const nameBox = document.createElement('div');
-        nameBox.innerHTML = `<p class="font-medium text-neutral-100">${escapeHtml(f.display_name)}</p>`;
-
-        left.appendChild(avatarWrap);
-        left.appendChild(nameBox);
-
-        const actions = document.createElement('div');
-        actions.className = 'flex items-center gap-1.5';
-
-        const changeBtn = document.createElement('button');
-        changeBtn.type = 'button';
-        changeBtn.className = 'rounded-lg bg-purple-600/80 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-purple-500';
-        changeBtn.textContent = 'เปลี่ยนรูป';
-        changeBtn.addEventListener('click', () => {
-          editingBotId = String(f.id);
-          botAvatarFileInput.click();
-        });
-        actions.appendChild(changeBtn);
-
-        if (avatarStore.botAvatars[String(f.id)]) {
-          const resetBotBtn = document.createElement('button');
-          resetBotBtn.type = 'button';
-          resetBotBtn.className = 'rounded-lg border border-neutral-700 px-2 py-1 text-[11px] text-neutral-400 hover:text-white';
-          resetBotBtn.textContent = 'คืนค่า';
-          resetBotBtn.addEventListener('click', () => {
-            delete avatarStore.botAvatars[String(f.id)];
-            saveAvatarsToLocalCache();
-            renderBotAvatarsSettings();
-            renderFriendsLists(cachedFriendsList);
-          });
-          actions.appendChild(resetBotBtn);
-        }
-
-        row.appendChild(left);
-        row.appendChild(actions);
-        botAvatarsList.appendChild(row);
-      });
-    }
-
-    uploadUserAvatarBtn.addEventListener('click', () => userAvatarFileInput.click());
-
-    userAvatarFileInput.addEventListener('change', async function (e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const dataUrl = await resizeImageToAvatarDataUrl(file, 256);
-        await persistUserAvatarToDB(dataUrl);
-        settingsStatus.className = 'mt-3 text-center text-xs text-emerald-400';
-        settingsStatus.textContent = 'อัปโหลดและซิงค์รูปโปรไฟล์เรียบร้อยแล้ว!';
-      } catch (_) {
-        settingsStatus.className = 'mt-3 text-center text-xs text-red-400';
-        settingsStatus.textContent = 'ไม่สามารถอ่านไฟล์รูปภาพได้';
-      } finally {
-        userAvatarFileInput.value = '';
-      }
-    });
-
-    removeUserAvatarBtn.addEventListener('click', async function () {
-      await persistUserAvatarToDB('');
-      settingsStatus.className = 'mt-3 text-center text-xs text-amber-300';
-      settingsStatus.textContent = 'ลบรูปโปรไฟล์ออกแล้ว';
-    });
-
-    botAvatarFileInput.addEventListener('change', async function (e) {
-      const file = e.target.files?.[0];
-      if (!file || !editingBotId) return;
-      try {
-        const dataUrl = await resizeImageToAvatarDataUrl(file, 256);
-        avatarStore.botAvatars[editingBotId] = dataUrl;
-        saveAvatarsToLocalCache();
-        renderBotAvatarsSettings();
-        renderFriendsLists(cachedFriendsList);
-        if (selectedFriend && String(selectedFriend.id) === editingBotId) {
-          selectFriend(selectedFriend);
-        }
-        settingsStatus.className = 'mt-3 text-center text-xs text-emerald-400';
-        settingsStatus.textContent = 'เปลี่ยนรูปโปรไฟล์ผู้ช่วยเรียบร้อยแล้ว!';
-      } catch (_) {
-        settingsStatus.className = 'mt-3 text-center text-xs text-red-400';
-        settingsStatus.textContent = 'ไม่สามารถอ่านไฟล์รูปภาพได้';
-      } finally {
-        botAvatarFileInput.value = '';
-        editingBotId = null;
-      }
-    });
-
-    async function openSettingsModal(initialTab = 'tab-profile') {
-      if (!sb || !currentUser) return;
-      settingsStatus.textContent = '';
-      setEmailLabel.textContent = `อีเมล: ${currentUser.email || '-'}`;
-      setResponseStyle.value = userSettings.responseStyle;
-      setCustomInstruction.value = userSettings.customInstruction;
-      setAutoTeam.checked = userSettings.autoTeamCollab;
-      setShowTrace.checked = userSettings.showTrace;
-      setImageSize.value = userSettings.imageSize;
-
-      syncUserAvatarUI();
-      renderPresetAvatars();
-      renderBotAvatarsSettings();
-      switchSettingsTab(initialTab);
-
-      settingsModal.classList.remove('hidden');
-      settingsModal.classList.add('flex');
-
-      const { data: profile } = await sb
-        .from('users')
-        .select('*')
-        .eq('id', currentUser.id)
-        .maybeSingle();
-
-      if (profile?.display_name) setDisplayNameInput.value = profile.display_name;
-      else setDisplayNameInput.value = currentUser.user_metadata?.display_name || '';
-
-      if (profile?.avatar_url) {
-        avatarStore.userAvatar = profile.avatar_url;
-        saveAvatarsToLocalCache();
-        syncUserAvatarUI();
-      }
-    }
-
-    settingsBtn.addEventListener('click', () => openSettingsModal('tab-profile'));
-
-    closeSettingsBtn.addEventListener('click', () => {
-      settingsModal.classList.add('hidden');
-      settingsModal.classList.remove('flex');
-    });
-
-    settingsModal.addEventListener('click', (e) => {
-      if (e.target === settingsModal) {
-        settingsModal.classList.add('hidden');
-        settingsModal.classList.remove('flex');
-      }
-    });
-
-    saveProfileNameBtn.addEventListener('click', async function () {
-      if (!sb || !currentUser) return;
-      const newName = setDisplayNameInput.value.trim();
-      if (!newName) {
-        settingsStatus.className = 'mt-3 text-center text-xs text-red-400';
-        settingsStatus.textContent = 'กรุณากรอกชื่อที่ใช้แสดงก่อนบันทึก';
-        return;
-      }
-
-      saveProfileNameBtn.disabled = true;
-      saveProfileNameBtn.textContent = 'กำลังบันทึก...';
-      try {
-        const { error } = await sb
-          .from('users')
-          .update({ display_name: newName, avatar_url: avatarStore.userAvatar || null })
-          .eq('id', currentUser.id);
-
-        if (error) {
-          settingsStatus.className = 'mt-3 text-center text-xs text-red-400';
-          settingsStatus.textContent = `บันทึกชื่อไม่สำเร็จ: ${error.message}`;
-        } else {
-          await sb.auth.updateUser({ data: { display_name: newName } });
-          settingsStatus.className = 'mt-3 text-center text-xs text-emerald-400';
-          settingsStatus.textContent = `อัปเดตชื่อ "${newName}" เรียบร้อยแล้ว`;
-        }
-      } finally {
-        saveProfileNameBtn.disabled = false;
-        saveProfileNameBtn.textContent = 'บันทึกชื่อ';
-      }
-    });
-
-    saveAllSettingsBtn.addEventListener('click', function () {
-      userSettings = {
-        ...userSettings,
-        responseStyle: setResponseStyle.value,
-        customInstruction: setCustomInstruction.value.trim(),
-        imageSize: setImageSize.value,
-        autoTeamCollab: setAutoTeam.checked,
-        showTrace: setShowTrace.checked
-      };
-      try { localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(userSettings)); } catch (_) {}
-      saveAvatarsToLocalCache();
-      syncUserAvatarUI();
-
-      settingsStatus.className = 'mt-3 text-center text-xs text-emerald-400';
-      settingsStatus.textContent = 'บันทึกการตั้งค่าทั้งหมดเรียบร้อยแล้ว!';
-      setTimeout(() => {
-        settingsModal.classList.add('hidden');
-        settingsModal.classList.remove('flex');
-      }, 600);
-    });
-
-    resetSettingsBtn.addEventListener('click', function () {
-      userSettings = { ...DEFAULT_USER_SETTINGS };
-      try { localStorage.removeItem(SETTINGS_STORAGE_KEY); } catch (_) {}
-      setResponseStyle.value = userSettings.responseStyle;
-      setCustomInstruction.value = userSettings.customInstruction;
-      setAutoTeam.checked = userSettings.autoTeamCollab;
-      setShowTrace.checked = userSettings.showTrace;
-      setImageSize.value = userSettings.imageSize;
-      syncSoundIcon();
-      settingsStatus.className = 'mt-3 text-center text-xs text-amber-300';
-      settingsStatus.textContent = 'รีเซ็ตการตั้งค่า AI เป็นค่าเริ่มต้นเรียบร้อยแล้ว';
-    });
-
-    clearScreenChatBtn.addEventListener('click', function () {
-      const box = document.getElementById('messages-box');
-      box.innerHTML = `<div class="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-3 text-center text-xs text-neutral-400">
-        ล้างข้อความบนหน้าจอชั่วคราวเรียบร้อยแล้ว
-      </div>`;
-      chatHistoryForAI = [];
-      settingsStatus.className = 'mt-3 text-center text-xs text-emerald-400';
-      settingsStatus.textContent = 'ล้างข้อความบนหน้าจอแล้ว';
-    });
-
-    // =========================================================
-    // 8. ปุ่ม (+) แนบไฟล์และคำสั่ง AI
-    // =========================================================
-    attachBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      attachMenu.classList.toggle('hidden');
-    });
-
-    pickImageBtn.addEventListener('click', () => { attachMenu.classList.add('hidden'); imageFileInput.click(); });
-    pickDocBtn.addEventListener('click', () => { attachMenu.classList.add('hidden'); docFileInput.click(); });
-    promptTeamCollabBtn.addEventListener('click', () => { attachMenu.classList.add('hidden'); msgInput.value = 'ให้ทีมช่วยวางแผนและสร้างโปรเจกต์ '; msgInput.focus(); });
-    promptWebSearchBtn.addEventListener('click', () => { attachMenu.classList.add('hidden'); msgInput.value = 'ช่วยค้นหาข้อมูลล่าสุดเรื่อง '; msgInput.focus(); });
-    promptGenImageBtn.addEventListener('click', () => { attachMenu.classList.add('hidden'); msgInput.value = 'สร้างรูป '; msgInput.focus(); });
-    promptGenWebBtn.addEventListener('click', () => { attachMenu.classList.add('hidden'); msgInput.value = 'สร้างไฟล์ index.html เว็บแอปคำนวณเงินออม '; msgInput.focus(); });
-    promptGenFileBtn.addEventListener('click', () => { attachMenu.classList.add('hidden'); msgInput.value = 'สร้างไฟล์ ตารางรายรับรายจ่าย.csv '; msgInput.focus(); });
-
-    function triggerDownloadBlob(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-    }
-
-    function downloadTextFile(filename, content) {
-      const ext = filename.split('.').pop()?.toLowerCase() || 'txt';
-      const mimeMap = {
-        csv: 'text/csv;charset=utf-8;',
-        html: 'text/html;charset=utf-8;',
-        json: 'application/json;charset=utf-8;',
-        md: 'text/markdown;charset=utf-8;',
-        js: 'text/javascript;charset=utf-8;',
-        py: 'text/x-python;charset=utf-8;',
-        sql: 'application/sql;charset=utf-8;',
-        txt: 'text/plain;charset=utf-8;'
-      };
-      const prefix = ext === 'csv' ? '\uFEFF' : '';
-      const blob = new Blob([prefix + content], { type: mimeMap[ext] || 'text/plain;charset=utf-8;' });
-      triggerDownloadBlob(blob, filename);
-    }
-
-    function previewHtmlContent(htmlContent) {
-      const safeHtml = window.DOMPurify
-        ? window.DOMPurify.sanitize(htmlContent, { WHOLE_DOCUMENT: true, ADD_TAGS: ['style', 'link'], ADD_ATTR: ['href', 'rel'] })
-        : htmlContent;
-      const blob = new Blob([safeHtml], { type: 'text/html;charset=utf-8;' });
-      window.open(URL.createObjectURL(blob), '_blank');
-    }
-
-    async function downloadGeneratedImage(imageSrc, filename, btnEl) {
-      if (imageSrc.startsWith('data:') || imageSrc.startsWith('blob:')) {
-        const a = document.createElement('a');
-        a.href = imageSrc;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        return;
-      }
-
-      const originalText = btnEl ? btnEl.textContent : '';
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.textContent = '⏳ กำลังบันทึกไฟล์ภาพ...';
-      }
-
-      try {
-        const res = await fetch(imageSrc);
-        if (!res.ok) throw new Error('Fetch failed');
-        const blob = await res.blob();
-        triggerDownloadBlob(blob, filename);
-      } catch (_) {
-        window.open(imageSrc, '_blank');
-      } finally {
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.textContent = originalText;
-        }
-      }
-    }
-
-    function formatFileSize(bytes) {
-      if (bytes < 1024) return `${bytes} B`;
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
 
     function renderAttachmentPreviews() {
-      attachmentList.innerHTML = '';
-      if (currentAttachments.length === 0) {
-        attachmentPreview.classList.add('hidden');
-        attachmentPreview.classList.remove('flex');
-        return;
-      }
-
-      const totalBytes = currentAttachments.reduce((sum, item) => sum + (item.rawSize || 0), 0);
-      attachmentCountLabel.textContent = `แนบแล้ว ${currentAttachments.length}/${MAX_ATTACHMENTS} ไฟล์ (${formatFileSize(totalBytes)})`;
-      attachmentPreview.classList.remove('hidden');
-      attachmentPreview.classList.add('flex');
-
-      currentAttachments.forEach((att, idx) => {
-        const card = document.createElement('div');
-        card.className = 'relative flex w-36 shrink-0 items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-950 p-1.5 pr-6';
-
-        if (att.isImage && att.dataUrl) {
-          const thumb = document.createElement('img');
-          thumb.src = att.dataUrl;
-          thumb.alt = att.name;
-          thumb.className = 'h-9 w-9 shrink-0 rounded-lg object-cover';
-          card.appendChild(thumb);
-        } else {
-          const icon = document.createElement('span');
-          icon.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-800 text-sm';
-          icon.textContent = att.name.endsWith('.pdf') ? '📕' : '📄';
-          card.appendChild(icon);
-        }
-
-        const meta = document.createElement('div');
-        meta.className = 'overflow-hidden';
-        meta.innerHTML = `
-          <p class="truncate text-[11px] font-medium text-neutral-100" title="${escapeHtml(att.name)}">${escapeHtml(att.name)}</p>
-          <p class="text-[9px] text-neutral-400">${att.sizeText}</p>
-        `;
-        card.appendChild(meta);
-
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.title = 'ลบไฟล์นี้';
-        removeBtn.className = 'absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-800 text-[10px] text-neutral-300 hover:bg-red-600 hover:text-white';
-        removeBtn.textContent = '✕';
-        removeBtn.addEventListener('click', () => {
-          currentAttachments.splice(idx, 1);
-          renderAttachmentPreviews();
-        });
-        card.appendChild(removeBtn);
-
-        attachmentList.appendChild(card);
-      });
-    }
-
-    function clearAttachments() {
-      currentAttachments = [];
-      imageFileInput.value = '';
-      docFileInput.value = '';
-      renderAttachmentPreviews();
-    }
-
-    removeAllAttachmentsBtn.addEventListener('click', clearAttachments);
-
-   function renderAttachmentPreviews() {
       attachmentList.innerHTML = '';
       if (currentAttachments.length === 0) {
         attachmentPreview.classList.add('hidden');
@@ -2481,7 +1401,6 @@
           errBox.classList.remove('hidden');
           break;
         }
-        // ขยายเพดานรวมเป็น 15MB เผื่อไฟล์วิดีโอสั้นๆ จากกล้อง
         if (runningTotalBytes + file.size > 15 * 1024 * 1024) {
           errBox.textContent = `ขนาดไฟล์รวมกันต้องไม่เกิน 15MB (หากถ่ายวิดีโอ แนะนำคลิปสั้น 5-15 วินาที)`;
           errBox.classList.remove('hidden');
@@ -2532,322 +1451,842 @@
       docFileInput.value = '';
     }
     // =========================================================
-    // 9. บุคลิกผู้ช่วย & การแสดงรายชื่อตามหมวดหมู่
+    // 2.1 จัดการมุมมองมือถือ (Mobile Navigation & Sidebar)
     // =========================================================
-    function getPersonaConfig(friend) {
-      if (friend?.isVirtualGroup) {
-        return {
-          isAI: true,
-          roleBadge: 'Group Chat (3 Agents)',
-          badgeColor: 'border-purple-500/50 bg-purple-950/35 text-purple-200',
-          placeholder: 'พิมพ์สั่งงานในกลุ่ม พี่วิน + เจ๊ปุ๊ก + น้องมะลิ จะช่วยกันทำเป็นขั้นตอน...',
-          quickPrompts: [
-            '🤝 ให้ทีมวางแผนคอนเทนต์ขายของออนไลน์',
-            '🚀 ให้ทีมช่วยคิดไอเดียสร้างรายได้เสริมจาก AI',
-            '📊 สรุปแผนการเงินและเป้าหมายออมเงินรายเดือน'
-          ]
-        };
-      }
+    function setMobileBottomNavActive(viewName) {
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const isActive = btn.dataset.mview === viewName;
+        btn.classList.toggle('text-emerald-400', isActive);
+        btn.classList.toggle('text-neutral-400', !isActive);
+      });
+    }
 
-      const name = (friend?.display_name || '').toLowerCase();
-      const bio = friend?.bio || '';
+    function openMobileChatsDrawer() {
+      if (!friendsSidebar) return;
+      friendsSidebar.classList.remove('hidden');
+      friendsSidebar.classList.add('flex', 'fixed', 'inset-0', 'z-50', 'w-full');
+      setMobileBottomNavActive('chats');
+    }
 
-      if (name.includes('พี่วิน') || name.includes('โค้ช')) {
-        return {
-          isAI: true,
-          roleBadge: 'Team Lead & Tech Architect',
-          badgeColor: 'border-sky-500/50 bg-sky-950/35 text-sky-200',
-          placeholder: 'สั่งพี่วินวางแผน, ค้นหาข้อมูลล่าสุด หรือเขียนโค้ด...',
-          quickPrompts: [
-            '💻 ช่วยเขียนโค้ดหรือแก้บั๊กโปรเจกต์',
-            '🌐 ค้นหาอัปเดตเทคโนโลยี AI ล่าสุดวันนี้',
-            '📋 วางโครงสร้างแผนงานเป็นขั้นตอน'
-          ]
-        };
+    function closeMobileChatsDrawer() {
+      if (!friendsSidebar) return;
+      friendsSidebar.classList.add('hidden');
+      friendsSidebar.classList.remove('flex', 'fixed', 'inset-0', 'z-50', 'w-full');
+    }
+
+    if (mobileOpenChatsTopBtn) {
+      mobileOpenChatsTopBtn.addEventListener('click', openMobileChatsDrawer);
+    }
+    if (mobileCloseSidebarBtn) {
+      mobileCloseSidebarBtn.addEventListener('click', closeMobileChatsDrawer);
+    }
+
+    document.querySelectorAll('.mnav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.mview;
+        setMobileBottomNavActive(view);
+        if (view === 'home') {
+          closeMobileChatsDrawer();
+        } else if (view === 'chats') {
+          openMobileChatsDrawer();
+        } else if (view === 'keep') {
+          closeMobileChatsDrawer();
+          openKeepModal();
+        } else if (view === 'wallet') {
+          closeMobileChatsDrawer();
+          if (topupBtn) topupBtn.click();
+        }
+      });
+    });
+
+    // =========================================================
+    // 3. เมนูแนบไฟล์, คำสั่งลัด AI, สติกเกอร์ และพิมพ์ด้วยเสียง
+    // =========================================================
+    attachBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      attachMenu.classList.toggle('hidden');
+      stickerDrawer.classList.add('hidden');
+      headerMoreMenu.classList.add('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!attachMenu.contains(e.target) && e.target !== attachBtn) attachMenu.classList.add('hidden');
+      if (!headerMoreMenu.contains(e.target) && e.target !== headerMoreBtn) headerMoreMenu.classList.add('hidden');
+    });
+
+    pickImageBtn.addEventListener('click', () => {
+      attachMenu.classList.add('hidden');
+      imageFileInput.click();
+    });
+
+    pickDocBtn.addEventListener('click', () => {
+      attachMenu.classList.add('hidden');
+      docFileInput.click();
+    });
+
+    function insertPromptTemplate(prefixText) {
+      attachMenu.classList.add('hidden');
+      const current = msgInput.value.trim();
+      msgInput.value = current ? `${prefixText} ${current}` : prefixText;
+      msgInput.focus();
+    }
+
+    promptTeamCollabBtn.addEventListener('click', () => insertPromptTemplate('ให้ทั้ง 3 คนช่วยกันวางแผนและทำงานเรื่อง: '));
+    promptWebSearchBtn.addEventListener('click', () => insertPromptTemplate('ช่วยค้นหาข้อมูลล่าสุดจากเว็บเรื่อง: '));
+    promptGenImageBtn.addEventListener('click', () => insertPromptTemplate('ช่วยสร้างรูปภาพ: '));
+    promptGenWebBtn.addEventListener('click', () => insertPromptTemplate('ช่วยสร้างไฟล์เว็บแอป index.html สำหรับ: '));
+    promptGenFileBtn.addEventListener('click', () => insertPromptTemplate('ช่วยสร้างไฟล์ตารางข้อมูล .csv เรื่อง: '));
+
+    function toggleAgentMenu(forceState) {
+      const menu = document.getElementById('agent-picker-menu');
+      if (!menu) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) {
+        attachMenu.classList.add('hidden');
+        stickerDrawer.classList.add('hidden');
+        headerMoreMenu.classList.add('hidden');
       }
-      if (name.includes('เจ๊ปุ๊ก') || name.includes('สายฮา')) {
-        return {
-          isAI: true,
-          roleBadge: 'Creative & Content Lead',
-          badgeColor: 'border-fuchsia-500/50 bg-fuchsia-950/35 text-fuchsia-200',
-          placeholder: 'สั่งเจ๊ปุ๊กคิดไอเดีย, วาดรูป, ค้นเทรนด์...',
-          quickPrompts: [
-            '🎨 สร้างรูปโลโก้ร้านกาแฟสไตล์มินิมอล',
-            '✍️ เขียนแคปชันขายของให้ปังและน่ากดซื้อ',
-            '💡 คิดไอเดียทำคลิปสั้น TikTok / Reels'
-          ]
-        };
+    }
+
+    function updateAgentMenuHighlight() {
+      const currentName = selectedFriend ? selectedFriend.name : '';
+      document.querySelectorAll('.agent-menu-item').forEach(btn => {
+        const isMatch = btn.dataset.agentChoice === currentName;
+        btn.classList.toggle('bg-emerald-950/60', isMatch);
+        btn.classList.toggle('border', isMatch);
+        btn.classList.toggle('border-emerald-500/40', isMatch);
+      });
+    }
+
+    function selectAgentFromMenu(agentName) {
+      toggleAgentMenu(false);
+      if (!cachedFriendsList || cachedFriendsList.length === 0) return;
+
+      const targetFriend = cachedFriendsList.find(f => f.name === agentName) || cachedFriendsList.find(f => f.name && f.name.includes(agentName));
+      if (targetFriend) {
+        selectFriend(targetFriend);
+      } else {
+        insertPromptTemplate(`@${agentName} `);
       }
-      if (name.includes('มะลิ') || name.includes('ai') || bio.includes('AI')) {
-        return {
-          isAI: true,
-          roleBadge: 'Coordinator & Personal AI',
-          badgeColor: 'border-emerald-500/50 bg-emerald-950/35 text-emerald-200',
-          placeholder: 'สั่งน้องมะลิ, ค้นเว็บ, สร้างรูป หรือสร้างไฟล์...',
-          quickPrompts: [
-            '🤝 ให้ทีมทั้ง 3 คนช่วยวางแผนโปรเจกต์ใหม่',
-            '📊 สร้างไฟล์ ตารางรายรับรายจ่าย.csv',
-            '🌐 ค้นหาข่าวเด่นและสรุปให้ฟังสั้นๆ'
-          ]
-        };
+      updateAgentMenuHighlight();
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('agent-picker-menu');
+      const btn = document.getElementById('agent-menu-btn');
+      if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.add('hidden');
       }
-      return {
-        isAI: false,
-        roleBadge: 'ห้องสนทนา',
-        badgeColor: 'border-neutral-700 bg-neutral-800 text-neutral-200',
-        placeholder: `พิมพ์ข้อความถึง ${friend?.display_name || 'คู่สนทนา'}...`,
-        quickPrompts: []
+    });
+
+    removeAllAttachmentsBtn.addEventListener('click', () => {
+      currentAttachments = [];
+      renderAttachmentPreviews();
+    });
+
+    // สติกเกอร์ด่วน
+    const QUICK_STICKERS = [
+      { icon: '👍', label: 'เยี่ยมเลย!' },
+      { icon: '🙏', label: 'ขอบคุณมากครับ' },
+      { icon: '🔥', label: 'ลุยต่อเลย!' },
+      { icon: '💡', label: 'ไอเดียดีมาก' },
+      { icon: '😂', label: 'ฮาไม่ไหว' },
+      { icon: '❤️', label: 'ถูกใจสุดๆ' },
+      { icon: '🎉', label: 'ยินดีด้วย!' },
+      { icon: '🚀', label: 'พร้อมลุยโปรเจกต์' },
+      { icon: '☕', label: 'พักจิบกาแฟแป๊บ' },
+      { icon: '🤝', label: 'ตกลงตามนี้' },
+      { icon: '📝', label: 'จดไว้แล้ว' },
+      { icon: '✨', label: 'สุดยอดไปเลย' }
+    ];
+
+    QUICK_STICKERS.forEach(st => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'flex flex-col items-center justify-center rounded-xl border border-neutral-800 bg-neutral-950 p-2 hover:border-emerald-500/50 hover:bg-neutral-800 transition';
+      btn.innerHTML = `<span class="text-xl">${st.icon}</span><span class="mt-0.5 text-[9px] text-neutral-400 truncate w-full text-center">${st.label}</span>`;
+      btn.addEventListener('click', async () => {
+        stickerDrawer.classList.add('hidden');
+        if (!selectedFriend || !currentUser) return;
+        const stickerText = `${st.icon} ${st.label}`;
+        await sb.from('messages').insert({
+          user_id: currentUser.id,
+          friend_id: selectedFriend.id,
+          sender_type: 'user',
+          content: stickerText
+        });
+      });
+      stickerGrid.appendChild(btn);
+    });
+
+    stickerBtn.addEventListener('click', () => {
+      stickerDrawer.classList.toggle('hidden');
+      attachMenu.classList.add('hidden');
+    });
+    closeStickerBtn.addEventListener('click', () => stickerDrawer.classList.add('hidden'));
+
+    // พิมพ์ด้วยเสียง (Web Speech API)
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'th-TH';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        voiceListeningBar.classList.remove('hidden');
+        voiceListeningBar.classList.add('flex');
+        voiceBtn.classList.add('border-rose-500', 'text-rose-400');
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        msgInput.value = msgInput.value ? `${msgInput.value} ${transcript}` : transcript;
+        msgInput.focus();
+      };
+
+      recognition.onend = () => {
+        voiceListeningBar.classList.add('hidden');
+        voiceListeningBar.classList.remove('flex');
+        voiceBtn.classList.remove('border-rose-500', 'text-rose-400');
+      };
+
+      recognition.onerror = () => {
+        voiceListeningBar.classList.add('hidden');
+        voiceListeningBar.classList.remove('flex');
+        voiceBtn.classList.remove('border-rose-500', 'text-rose-400');
       };
     }
 
-    function updateActiveFriendButton(activeId) {
-      document.querySelectorAll('#friends-bar button[data-friend-id]').forEach((btn) => {
-        const isSelected = btn.dataset.friendId === String(activeId);
-        btn.className = isSelected
-          ? 'flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500 bg-emerald-600/25 px-3 py-1 text-xs font-semibold text-emerald-200 shadow-sm'
-          : 'flex shrink-0 items-center gap-1.5 rounded-full border border-neutral-800 bg-neutral-800/80 px-3 py-1 text-xs text-neutral-300 hover:bg-neutral-700';
-      });
-
-      document.querySelectorAll('#desktop-friends-list button[data-friend-id]').forEach((btn) => {
-        const isSelected = btn.dataset.friendId === String(activeId);
-        btn.className = isSelected
-          ? 'flex w-full items-center gap-3 bg-emerald-600/15 px-3.5 py-3 text-left transition border-l-2 border-emerald-400'
-          : 'flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-neutral-800/60';
-      });
-    }
-
-    function renderFriendsLists(friends) {
-      const mobileBar = document.getElementById('friends-bar');
-      const desktopList = document.getElementById('desktop-friends-list');
-      mobileBar.innerHTML = '';
-      desktopList.innerHTML = '';
-
-      const allFriends = friends || [];
-      document.getElementById('badge-friends-count').textContent = String(allFriends.length);
-
-      const filtered = allFriends.filter((f) => {
-        if (currentRoomCategory === 'solo' && f.isVirtualGroup) return false;
-        if (currentRoomCategory === 'group' && !f.isVirtualGroup) return false;
-        if (currentRoomKeyword) {
-          const matchName = (f.display_name || '').toLowerCase().includes(currentRoomKeyword);
-          const matchBio = (f.bio || '').toLowerCase().includes(currentRoomKeyword);
-          if (!matchName && !matchBio) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        desktopList.innerHTML = `<p class="p-4 text-center text-xs text-neutral-500">ไม่พบห้องแชทในหมวดหมู่นี้</p>`;
+    voiceBtn.addEventListener('click', () => {
+      if (!recognition) {
+        alert('เบราว์เซอร์นี้ยังไม่รองรับการพิมพ์ด้วยเสียง');
+        return;
       }
-
-      filtered.forEach((f) => {
-        const botUrl = getBotAvatarUrl(f);
-        const persona = getPersonaConfig(f);
-
-        const dBtn = document.createElement('button');
-        dBtn.type = 'button';
-        dBtn.dataset.friendId = String(f.id);
-        dBtn.className = 'flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-neutral-800/60';
-        const avatarHtml = botUrl
-          ? `<img src="${botUrl}" alt="" class="h-10 w-10 shrink-0 rounded-full object-cover border ${f.isVirtualGroup ? 'border-purple-400' : 'border-neutral-700'}" />`
-          : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-800 text-lg">${getDefaultBotEmoji(f.display_name)}</div>`;
-
-        dBtn.innerHTML = `
-          ${avatarHtml}
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-1">
-              <p class="truncate text-xs font-bold ${f.isVirtualGroup ? 'text-purple-300' : 'text-white'}">${escapeHtml(f.display_name)}</p>
-              <span class="h-2 w-2 shrink-0 rounded-full ${f.isVirtualGroup ? 'bg-purple-400' : 'bg-emerald-400'}"></span>
-            </div>
-            <p class="truncate text-[11px] text-neutral-400">${escapeHtml(persona.roleBadge)}</p>
-          </div>
-        `;
-        dBtn.addEventListener('click', () => selectFriend(f));
-        desktopList.appendChild(dBtn);
-      });
-
-      if (selectedFriend) {
-        updateActiveFriendButton(selectedFriend.id);
-      }
-    }
-
-    // =========================================================
-    // 10. ระบบ Authentication & โหลดข้อมูลห้องแชท
-    // =========================================================
-    toggleAuthBtn.addEventListener('click', function () {
-      isSignUp = !isSignUp;
-      authTitle.textContent = isSignUp ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
-      displayNameInput.classList.toggle('hidden', !isSignUp);
-      authSubmitBtn.textContent = isSignUp ? 'สมัครสมาชิกและรับ 50 เหรียญ' : 'เข้าสู่ระบบ';
-      toggleAuthBtn.textContent = isSignUp ? 'มีบัญชีแล้ว? เข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครสมาชิกฟรี';
-      authError.textContent = '';
+      try { recognition.start(); } catch (_) {}
     });
 
-    const sb = window.supabase
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-          auth: {
-            storageKey: 'thai-chat-auth-v2',
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: false
-          }
-        })
-      : null;
+    stopVoiceBtn.addEventListener('click', () => {
+      if (recognition) try { recognition.stop(); } catch (_) {}
+    });
+    // =========================================================
+    // 4. ระบบ Keep บันทึกช่วยจำ & ค้นหา & ปักหมุด
+    // =========================================================
+    function openKeepModal() {
+      renderKeepList();
+      keepModal.classList.remove('hidden');
+      keepModal.classList.add('flex');
+    }
 
-    function handleSession(session) {
-      const nextUser = session?.user ?? null;
-      const isSameUser = currentUser && nextUser && currentUser.id === nextUser.id;
-      currentUser = nextUser;
+    function renderKeepList() {
+      keepList.innerHTML = '';
+      if (keepMemos.length > 0) badgeKeepDot.classList.remove('hidden');
+      else badgeKeepDot.classList.add('hidden');
 
-      if (currentUser) {
-        authScreen.classList.add('hidden');
-        chatScreen.classList.remove('hidden');
-        chatScreen.classList.add('flex');
-        syncUserAvatarUI();
-        if (!isSameUser) initChat();
+      if (keepMemos.length === 0) {
+        keepList.innerHTML = '<p class="py-8 text-center text-neutral-500">ยังไม่มีโน้ตที่บันทึกไว้ กดปุ่ม 🔖 ในแชทหรือพิมพ์เพิ่มด้านบนได้เลย</p>';
+        return;
+      }
+
+      keepMemos.forEach((memo, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-neutral-800 bg-neutral-950 p-3 space-y-1.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[10px] text-neutral-400">
+            <span>จาก: ${escapeHtml(memo.source || 'บันทึกเอง')} • ${escapeHtml(memo.createdAt || '')}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="send-keep-btn text-emerald-400 hover:underline">ส่งเข้าแชท</button>
+              <button type="button" class="del-keep-btn text-rose-400 hover:underline">ลบ</button>
+            </div>
+          </div>
+          <p class="whitespace-pre-wrap text-neutral-200 leading-relaxed">${escapeHtml(memo.text)}</p>
+        `;
+        card.querySelector('.send-keep-btn').addEventListener('click', () => {
+          msgInput.value = memo.text;
+          keepModal.classList.add('hidden');
+          keepModal.classList.remove('flex');
+          msgInput.focus();
+        });
+        card.querySelector('.del-keep-btn').addEventListener('click', () => {
+          keepMemos.splice(idx, 1);
+          saveUserDataToSupabase();
+          renderKeepList();
+        });
+        keepList.appendChild(card);
+      });
+    }
+
+    function saveMessageToKeep(text, sourceName) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      keepMemos.unshift({
+        text: clean,
+        source: sourceName,
+        createdAt: new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+      });
+      if (keepMemos.length > 50) keepMemos.pop();
+      saveUserDataToSupabase();
+      badgeKeepDot.classList.remove('hidden');
+    }
+
+    addKeepBtn.addEventListener('click', () => {
+      const val = newKeepInput.value.trim();
+      if (!val) return;
+      saveMessageToKeep(val, 'บันทึกเอง');
+      newKeepInput.value = '';
+      renderKeepList();
+    });
+
+    closeKeepBtn.addEventListener('click', () => {
+      keepModal.classList.add('hidden');
+      keepModal.classList.remove('flex');
+    });
+
+    navKeepBtn.addEventListener('click', openKeepModal);
+    if (sidebarKeepShortcut) sidebarKeepShortcut.addEventListener('click', openKeepModal);
+    navWalletBtn.addEventListener('click', () => topupBtn.click());
+
+    // เมนู ⋮ ด้านบน & ค้นหาในแชท
+    headerMoreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      headerMoreMenu.classList.toggle('hidden');
+      attachMenu.classList.add('hidden');
+    });
+
+    document.getElementById('menu-keep-btn').addEventListener('click', () => {
+      headerMoreMenu.classList.add('hidden');
+      openKeepModal();
+    });
+    document.getElementById('menu-history-btn').addEventListener('click', () => {
+      headerMoreMenu.classList.add('hidden');
+      historyBtn.click();
+    });
+    document.getElementById('menu-theme-btn').addEventListener('click', () => {
+      headerMoreMenu.classList.add('hidden');
+      toggleThemeMode();
+    });
+    document.getElementById('menu-push-btn').addEventListener('click', () => {
+      headerMoreMenu.classList.add('hidden');
+      subscribeDeviceToPush(false);
+    });
+    document.getElementById('menu-install-btn').addEventListener('click', () => {
+      headerMoreMenu.classList.add('hidden');
+      openPwaInstallGuide();
+    });
+    document.getElementById('menu-settings-btn').addEventListener('click', () => {
+      headerMoreMenu.classList.add('hidden');
+      openSettingsModal();
+    });
+    document.getElementById('menu-export-btn').addEventListener('click', () => {
+      headerMoreMenu.classList.add('hidden');
+      const lines = chatHistoryForAI.map(m => `[${m.role === 'user' ? 'ฉัน' : 'AI'}]: ${m.content}`).join('\n\n');
+      const blob = new Blob([lines || 'ยังไม่มีประวัติการสนทนา'], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `chat-export-${selectedFriend ? selectedFriend.name : 'ai'}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    headerSearchToggle.addEventListener('click', () => {
+      chatSearchBar.classList.toggle('hidden');
+      chatSearchBar.classList.toggle('flex');
+      if (!chatSearchBar.classList.contains('hidden')) chatSearchInput.focus();
+      else {
+        chatSearchInput.value = '';
+        filterCurrentChatMessages('');
+      }
+    });
+
+    closeChatSearchBtn.addEventListener('click', () => {
+      chatSearchBar.classList.add('hidden');
+      chatSearchBar.classList.remove('flex');
+      chatSearchInput.value = '';
+      filterCurrentChatMessages('');
+    });
+
+    function filterCurrentChatMessages(keyword) {
+      const q = keyword.trim().toLowerCase();
+      const rows = document.querySelectorAll('#messages-box > div[data-msg-row]');
+      let matchCount = 0;
+      rows.forEach(row => {
+        const text = (row.textContent || '').toLowerCase();
+        if (!q || text.includes(q)) {
+          row.classList.remove('hidden');
+          if (q) matchCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+      chatSearchCount.textContent = q ? `พบ ${matchCount} รายการ` : '';
+    }
+
+    chatSearchInput.addEventListener('input', (e) => filterCurrentChatMessages(e.target.value));
+
+    function updatePinnedBannerUI() {
+      if (!selectedFriend) return;
+      const pinText = pinnedMap[selectedFriend.id];
+      if (pinText) {
+        pinnedText.textContent = pinText;
+        pinnedBanner.classList.remove('hidden');
+        pinnedBanner.classList.add('flex');
       } else {
-        authScreen.classList.remove('hidden');
-        chatScreen.classList.add('hidden');
-        chatScreen.classList.remove('flex');
+        pinnedBanner.classList.add('hidden');
+        pinnedBanner.classList.remove('flex');
       }
     }
 
-    document.getElementById('auth-form').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (!sb || authSubmitBtn.disabled) return;
-      authError.textContent = '';
+    unpinBtn.addEventListener('click', () => {
+      if (!selectedFriend) return;
+      delete pinnedMap[selectedFriend.id];
+      saveUserDataToSupabase();
+      updatePinnedBannerUI();
+    });
 
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
+    // =========================================================
+    // 5. จัดการการตั้งค่า, รูปโปรไฟล์ และ ซิงค์ข้อมูลข้ามอุปกรณ์
+    // =========================================================
+    const PRESET_USER_AVATARS = [
+      'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex&backgroundColor=b6e3f4',
+      'https://api.dicebear.com/7.x/avataaars/svg?seed=Nadia&backgroundColor=ffdfbf',
+      'https://api.dicebear.com/7.x/avataaars/svg?seed=Beam&backgroundColor=c0aede',
+      'https://api.dicebear.com/7.x/bottts/svg?seed=Cyber&backgroundColor=d1d4f9',
+      'https://api.dicebear.com/7.x/fun-emoji/svg?seed=Happy&backgroundColor=ffd5dc'
+    ];
 
-      authSubmitBtn.disabled = true;
-      authSubmitBtn.textContent = isSignUp ? 'กำลังสมัครสมาชิก...' : 'กำลังเข้าสู่ระบบ...';
+    function compressImageToDataUrl(file, maxSize = 256, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h >= w && h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getBotAvatarUrl(friend) {
+      if (!friend) return '';
+      if (avatarStore.botAvatars && avatarStore.botAvatars[friend.id]) {
+        return avatarStore.botAvatars[friend.id];
+      }
+      if (friend.avatar_url) return friend.avatar_url;
+
+      const name = String(friend.name || '');
+      if (name.includes('พี่วิน')) return './avatar-pwin.jpg';
+      if (name.includes('เจ๊ปุ๊ก')) return './avatar-jpook.jpg';
+      if (name.includes('น้องมะลิ')) return './avatar-mali.jpg';
+      if (name.includes('ทีมผู้ช่วย') || friend.is_group) return './app-icon.jpg';
+      return '';
+    }
+
+    function getBotAvatarBySenderName(senderName) {
+      if (!senderName) return '';
+      if (avatarStore.botAvatars) {
+        const found = cachedFriendsList.find(f => f.name === senderName);
+        if (found && avatarStore.botAvatars[found.id]) {
+          return avatarStore.botAvatars[found.id];
+        }
+      }
+      if (senderName.includes('พี่วิน')) return './avatar-pwin.jpg';
+      if (senderName.includes('เจ๊ปุ๊ก')) return './avatar-jpook.jpg';
+      if (senderName.includes('น้องมะลิ')) return './avatar-mali.jpg';
+      return '';
+    }
+
+    function applyUserAvatarToUI() {
+      const url = avatarStore.userAvatar;
+      if (url) {
+        railUserAvatar.src = url;
+        railUserAvatar.classList.remove('hidden');
+        railUserFallback.classList.add('hidden');
+        settingsUserAvatarPreview.src = url;
+        settingsUserAvatarPreview.classList.remove('hidden');
+        settingsUserAvatarFallback.classList.add('hidden');
+      } else {
+        railUserAvatar.classList.add('hidden');
+        railUserFallback.classList.remove('hidden');
+        settingsUserAvatarPreview.classList.add('hidden');
+        settingsUserAvatarFallback.classList.remove('hidden');
+      }
+    }
+
+    function syncSoundIconUI() {
+      if (userSettings.soundEnabled) {
+        soundOnIcon.classList.remove('hidden');
+        soundOffIcon.classList.add('hidden');
+      } else {
+        soundOnIcon.classList.add('hidden');
+        soundOffIcon.classList.remove('hidden');
+      }
+    }
+
+    async function loadUserDataFromSupabase() {
+      if (!sb || !currentUser) return;
+      try {
+        const { data, error } = await sb
+          .from('profiles')
+          .select('display_name, avatar_url, app_data')
+          .eq('id', currentUser.id)
+          .maybeSingle();
+
+        if (!error && data) {
+          if (data.display_name) setDisplayNameInput.value = data.display_name;
+          if (data.avatar_url) avatarStore.userAvatar = data.avatar_url;
+
+          const appData = data.app_data || {};
+          if (appData.userSettings) {
+            userSettings = { ...DEFAULT_USER_SETTINGS, ...appData.userSettings };
+            localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(userSettings));
+          }
+          if (appData.botAvatars) {
+            avatarStore.botAvatars = { ...avatarStore.botAvatars, ...appData.botAvatars };
+          }
+          if (Array.isArray(appData.keepMemos)) {
+            keepMemos = appData.keepMemos;
+          }
+          if (appData.pinnedMap && typeof appData.pinnedMap === 'object') {
+            pinnedMap = appData.pinnedMap;
+          }
+          saveAvatarsToLocalCache();
+          applyUserAvatarToUI();
+          syncSoundIconUI();
+          if (keepMemos.length > 0) badgeKeepDot.classList.remove('hidden');
+        }
+      } catch (_) {}
+    }
+
+    async function saveUserDataToSupabase() {
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(userSettings));
+      saveAvatarsToLocalCache();
+      if (!sb || !currentUser) return;
+
+      const payload = {
+        avatar_url: avatarStore.userAvatar || null,
+        app_data: {
+          userSettings,
+          botAvatars: avatarStore.botAvatars || {},
+          keepMemos,
+          pinnedMap
+        }
+      };
 
       try {
-        if (isSignUp) {
-          const { data, error } = await sb.auth.signUp({
-            email,
-            password,
-            options: { data: { display_name: displayNameInput.value.trim() || 'สมาชิกใหม่' } }
+        await sb.from('profiles').update(payload).eq('id', currentUser.id);
+      } catch (_) {}
+    }
+
+    PRESET_USER_AVATARS.forEach(url => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'h-9 w-9 overflow-hidden rounded-full border border-neutral-700 hover:border-emerald-400 transition';
+      btn.innerHTML = `<img src="${url}" alt="preset" class="h-full w-full object-cover" />`;
+      btn.addEventListener('click', () => {
+        avatarStore.userAvatar = url;
+        applyUserAvatarToUI();
+        saveUserDataToSupabase();
+      });
+      presetAvatarsBar.appendChild(btn);
+    });
+
+    uploadUserAvatarBtn.addEventListener('click', () => userAvatarFileInput.click());
+    userAvatarFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageToDataUrl(file, 240, 0.85);
+        avatarStore.userAvatar = compressed;
+        applyUserAvatarToUI();
+        await saveUserDataToSupabase();
+        settingsStatus.textContent = 'อัปเดตรูปโปรไฟล์และซิงค์ข้ามอุปกรณ์แล้ว!';
+      } catch (_) {
+        settingsStatus.textContent = 'ไม่สามารถประมวลผลรูปภาพนี้ได้';
+      }
+      userAvatarFileInput.value = '';
+    });
+
+    removeUserAvatarBtn.addEventListener('click', async () => {
+      avatarStore.userAvatar = '';
+      applyUserAvatarToUI();
+      await saveUserDataToSupabase();
+    });
+
+    function renderBotAvatarSettings() {
+      botAvatarsList.innerHTML = '';
+      const bots = cachedFriendsList.filter(f => !f.is_group);
+      if (bots.length === 0) {
+        botAvatarsList.innerHTML = '<p class="text-[11px] text-neutral-500">ไม่พบรายชื่อผู้ช่วย AI</p>';
+        return;
+      }
+
+      bots.forEach(bot => {
+        const currentUrl = getBotAvatarUrl(bot);
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between rounded-xl border border-neutral-800 bg-neutral-950 p-2.5';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <div class="h-9 w-9 overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 flex items-center justify-center">
+              ${currentUrl
+                ? `<img src="${currentUrl}" class="h-full w-full object-cover" />`
+                : `<span class="text-sm font-bold text-emerald-400">${escapeHtml(bot.name.charAt(0))}</span>`}
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">${escapeHtml(bot.name)}</p>
+              <p class="text-[10px] text-neutral-400">${escapeHtml(bot.role_title || '')}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" class="change-bot-avatar rounded-lg bg-neutral-800 px-2.5 py-1 text-[11px] text-neutral-200 hover:bg-neutral-700">เปลี่ยนรูป</button>
+            ${avatarStore.botAvatars[bot.id] ? '<button type="button" class="reset-bot-avatar rounded-lg border border-neutral-700 px-2 py-1 text-[10px] text-neutral-400 hover:text-white">รีเซ็ต</button>' : ''}
+          </div>
+        `;
+        row.querySelector('.change-bot-avatar').addEventListener('click', () => {
+          editingBotId = bot.id;
+          botAvatarFileInput.click();
+        });
+        const resetBtn = row.querySelector('.reset-bot-avatar');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', async () => {
+            delete avatarStore.botAvatars[bot.id];
+            await saveUserDataToSupabase();
+            renderBotAvatarSettings();
+            renderFriendsListUI(cachedFriendsList);
+            if (selectedFriend && selectedFriend.id === bot.id) selectFriend(selectedFriend);
           });
-          if (error) authError.textContent = error.message;
-          else if (data?.session) handleSession(data.session);
-          else authError.textContent = 'สมัครสมาชิกสำเร็จ! กรุณายืนยันอีเมลหรือลองเข้าสู่ระบบ';
-        } else {
-          const { data, error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) authError.textContent = error.message;
-          else if (data?.session) handleSession(data.session);
         }
+        botAvatarsList.appendChild(row);
+      });
+    }
+
+    botAvatarFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !editingBotId) return;
+      try {
+        const compressed = await compressImageToDataUrl(file, 220, 0.85);
+        avatarStore.botAvatars[editingBotId] = compressed;
+        await saveUserDataToSupabase();
+        renderBotAvatarSettings();
+        renderFriendsListUI(cachedFriendsList);
+        if (selectedFriend && selectedFriend.id === editingBotId) selectFriend(selectedFriend);
+        settingsStatus.textContent = 'เปลี่ยนรูปผู้ช่วย AI เรียบร้อยแล้ว!';
+      } catch (_) {}
+      botAvatarFileInput.value = '';
+    });
+
+    // สลับแท็บในหน้าตั้งค่า
+    document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.settings-tab-btn').forEach(b => {
+          b.classList.remove('border-emerald-400', 'text-emerald-400');
+          b.classList.add('border-transparent', 'text-neutral-400');
+        });
+        btn.classList.add('border-emerald-400', 'text-emerald-400');
+        btn.classList.remove('border-transparent', 'text-neutral-400');
+
+        const targetId = btn.dataset.stab;
+        document.querySelectorAll('.settings-panel').forEach(p => {
+          if (p.id === targetId) p.classList.remove('hidden');
+          else p.classList.add('hidden');
+        });
+      });
+    });
+
+    function openSettingsModal() {
+      settingsStatus.textContent = '';
+      setEmailLabel.textContent = currentUser ? `อีเมล: ${currentUser.email}` : 'อีเมล: -';
+      if (!setDisplayNameInput.value && currentUser && currentUser.user_metadata) {
+        setDisplayNameInput.value = currentUser.user_metadata.display_name || '';
+      }
+      setResponseStyle.value = userSettings.responseStyle;
+      setCustomInstruction.value = userSettings.customInstruction;
+      setAutoTeam.checked = userSettings.autoTeamCollab;
+      setShowTrace.checked = userSettings.showTrace;
+      setImageSize.value = userSettings.imageSize;
+      applyUserAvatarToUI();
+      renderBotAvatarSettings();
+
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    }
+
+    settingsBtn.addEventListener('click', openSettingsModal);
+    railProfileBtn.addEventListener('click', openSettingsModal);
+    closeSettingsBtn.addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+
+    railSoundBtn.addEventListener('click', () => {
+      userSettings.soundEnabled = !userSettings.soundEnabled;
+      syncSoundIconUI();
+      saveUserDataToSupabase();
+      if (userSettings.soundEnabled) playNotificationTone();
+    });
+
+    saveProfileNameBtn.addEventListener('click', async () => {
+      const newName = setDisplayNameInput.value.trim();
+      if (!newName || !sb || !currentUser) return;
+      saveProfileNameBtn.disabled = true;
+      try {
+        await sb.from('profiles').update({ display_name: newName }).eq('id', currentUser.id);
+        await sb.auth.updateUser({ data: { display_name: newName } });
+        settingsStatus.textContent = 'อัปเดตชื่อแสดงผลเรียบร้อยแล้ว!';
       } catch (err) {
-        authError.textContent = err.message || String(err);
+        settingsStatus.textContent = `เกิดข้อผิดพลาด: ${err.message}`;
       } finally {
-        authSubmitBtn.disabled = false;
-        authSubmitBtn.textContent = isSignUp ? 'สมัครสมาชิกและรับ 50 เหรียญ' : 'เข้าสู่ระบบ';
+        saveProfileNameBtn.disabled = false;
       }
     });
 
-    if (sb) {
-      sb.auth.getSession().then(({ data }) => { if (data?.session) handleSession(data.session); });
-      sb.auth.onAuthStateChange((_event, session) => { handleSession(session); });
-    }
+    saveAllSettingsBtn.addEventListener('click', async () => {
+      userSettings = {
+        ...userSettings,
+        responseStyle: setResponseStyle.value,
+        customInstruction: setCustomInstruction.value.trim(),
+        autoTeamCollab: setAutoTeam.checked,
+        showTrace: setShowTrace.checked,
+        imageSize: setImageSize.value
+      };
+      await saveUserDataToSupabase();
+      settingsStatus.textContent = 'บันทึกการตั้งค่าและซิงค์ขึ้นคลาวด์แล้ว!';
+      setTimeout(() => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      }, 650);
+    });
 
-    topupBtn.addEventListener('click', function () {
-      if (!sb || !currentUser) return;
+    resetSettingsBtn.addEventListener('click', async () => {
+      userSettings = { ...DEFAULT_USER_SETTINGS };
+      await saveUserDataToSupabase();
+      openSettingsModal();
+      settingsStatus.textContent = 'รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้นแล้ว';
+    });
+
+    clearScreenChatBtn.addEventListener('click', () => {
+      document.getElementById('messages-box').innerHTML =
+        '<p class="py-10 text-center text-xs text-neutral-500">ล้างข้อความบนหน้าจอแล้ว (กดรีเฟรชด้านบนเพื่อโหลดประวัติเดิมกลับมาได้)</p>';
+      chatHistoryForAI = [];
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+
+    // จัดการ Modal เติมเหรียญ & ประวัติ
+    topupBtn.addEventListener('click', () => {
       topupStatus.textContent = '';
-      topupStatus.className = 'text-center text-xs text-emerald-400';
       topupModal.classList.remove('hidden');
       topupModal.classList.add('flex');
     });
 
     closeTopupBtn.addEventListener('click', () => {
-      if (!isTopupProcessing) {
-        topupModal.classList.add('hidden');
-        topupModal.classList.remove('flex');
-      }
+      topupModal.classList.add('hidden');
+      topupModal.classList.remove('flex');
     });
 
     topupModal.addEventListener('click', (e) => {
-      if (e.target === topupModal && !isTopupProcessing) {
+      if (e.target === topupModal) {
         topupModal.classList.add('hidden');
         topupModal.classList.remove('flex');
       }
     });
 
     topupPkgBtns.forEach((btn) => {
-      btn.addEventListener('click', async function () {
-        if (!sb || !currentUser || isTopupProcessing) return;
-        const totalCoins = Number(btn.dataset.total || 0);
-        const note = btn.dataset.note || `เติมเหรียญ ${totalCoins} เหรียญ`;
-        if (totalCoins <= 0) return;
+      btn.addEventListener('click', async () => {
+        if (isTopupProcessing || !currentUser) return;
+        const totalCoins = Number(btn.dataset.total);
+        const noteText = btn.dataset.note || 'เติมเหรียญสนทนา';
 
         isTopupProcessing = true;
-        topupPkgBtns.forEach((b) => (b.disabled = true));
+        topupPkgBtns.forEach(b => (b.disabled = true));
         topupStatus.className = 'text-center text-xs text-amber-300';
-        topupStatus.textContent = `กำลังเติม +${totalCoins} เหรียญ...`;
+        topupStatus.textContent = 'กำลังดำเนินการเติมเหรียญ...';
 
         try {
-          const { data, error } = await sb.rpc('topup_coins', { p_coins: totalCoins, p_note: note });
-          if (error) {
-            topupStatus.className = 'text-center text-xs text-red-400';
-            topupStatus.textContent = `เติมเหรียญไม่สำเร็จ: ${error.message}`;
-            return;
-          }
-          if (typeof data === 'number') updateBalanceUI(data);
-          topupStatus.className = 'text-center text-xs text-emerald-400';
-          topupStatus.textContent = `เติมสำเร็จ! ได้รับ +${totalCoins} เหรียญเรียบร้อยแล้ว`;
+          const { data: newBalance, error } = await sb.rpc('topup_coins', {
+            p_amount: totalCoins,
+            p_note: noteText
+          });
+
+          if (error) throw error;
+
+          updateBalanceUI(newBalance);
+          topupStatus.className = 'text-center text-xs font-semibold text-emerald-400';
+          topupStatus.textContent = `เติมสำเร็จ! ได้รับ ${totalCoins} เหรียญ (ยอดคงเหลือ ${newBalance} เหรียญ)`;
+
           setTimeout(() => {
             topupModal.classList.add('hidden');
             topupModal.classList.remove('flex');
-          }, 800);
+            topupStatus.textContent = '';
+          }, 1100);
         } catch (err) {
           topupStatus.className = 'text-center text-xs text-red-400';
-          topupStatus.textContent = `เกิดข้อผิดพลาด: ${err.message || err}`;
+          topupStatus.textContent = `เติมเหรียญไม่สำเร็จ: ${err.message}`;
         } finally {
           isTopupProcessing = false;
-          topupPkgBtns.forEach((b) => (b.disabled = false));
+          topupPkgBtns.forEach(b => (b.disabled = false));
         }
       });
     });
 
-    historyBtn.addEventListener('click', async function () {
-      if (!sb || !currentUser) return;
+    historyBtn.addEventListener('click', async () => {
+      if (!currentUser) return;
       historyModal.classList.remove('hidden');
       historyModal.classList.add('flex');
       historyList.innerHTML = '<p class="py-6 text-center text-neutral-400">กำลังโหลดประวัติ...</p>';
 
-      const { data: txs, error } = await sb
-        .from('transactions')
-        .select('*')
+      const { data, error } = await sb
+        .from('coin_transactions')
+        .select('amount, type, note, created_at')
         .eq('user_id', currentUser.id)
         .order('created_at', { ascending: false })
         .limit(20);
 
-      if (error) {
-        historyList.innerHTML = `<p class="py-6 text-center text-red-400">โหลดประวัติไม่สำเร็จ: ${error.message}</p>`;
-        return;
-      }
-      if (!txs || txs.length === 0) {
-        historyList.innerHTML = '<p class="py-6 text-center text-neutral-400">ยังไม่มีรายการธุรกรรม</p>';
+      if (error || !data || data.length === 0) {
+        historyList.innerHTML = '<p class="py-6 text-center text-neutral-400">ยังไม่มีประวัติธุรกรรมเหรียญ</p>';
         return;
       }
 
-      historyList.innerHTML = txs.map((tx) => {
-        const change = tx.coins_change ?? tx.amount ?? 0;
-        const isPositive = change > 0;
-        const label = tx.note || 'รายการเหรียญ';
-        const dateStr = tx.created_at
-          ? new Date(tx.created_at).toLocaleString('th-TH', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
-          : '';
-        return `
-          <div class="flex items-center justify-between py-2.5">
-            <div>
-              <p class="font-medium text-neutral-100">${escapeHtml(label)}</p>
-              <p class="text-[11px] text-neutral-500">${dateStr}</p>
-            </div>
-            <span class="font-bold ${isPositive ? 'text-emerald-400' : 'text-red-400'}">${isPositive ? `+${change}` : change} เหรียญ</span>
+      historyList.innerHTML = '';
+      data.forEach((tx) => {
+        const isPlus = tx.amount > 0;
+        const dateStr = new Date(tx.created_at).toLocaleString('th-TH', {
+          day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+        });
+
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between py-2.5';
+        row.innerHTML = `
+          <div>
+            <p class="font-medium text-neutral-200">${escapeHtml(tx.note || tx.type)}</p>
+            <p class="text-[11px] text-neutral-500">${dateStr}</p>
           </div>
+          <span class="font-bold ${isPlus ? 'text-emerald-400' : 'text-rose-400'}">
+            ${isPlus ? '+' : ''}${tx.amount} 🪙
+          </span>
         `;
-      }).join('');
+        historyList.appendChild(row);
+      });
     });
 
     closeHistoryBtn.addEventListener('click', () => {
@@ -2861,819 +2300,1081 @@
         historyModal.classList.remove('flex');
       }
     });
+    // =========================================================
+    // 6. ระบบ Authentication & โหลดข้อมูลเริ่มต้น
+    // =========================================================
+    let sb = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } else {
+        authError.textContent = 'ไม่สามารถโหลดไลบรารี Supabase ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้าเว็บ';
+      }
+    } catch (e) {
+      authError.textContent = `ตั้งค่าการเชื่อมต่อผิดพลาด: ${e.message}`;
+    }
 
-    document.getElementById('refresh-btn').addEventListener('click', () => { if (currentUser) initChat(); });
-    document.getElementById('logout-btn').addEventListener('click', async () => {
-      if (sb) {
-        settingsModal.classList.add('hidden');
-        settingsModal.classList.remove('flex');
-        await sb.auth.signOut();
-        handleSession(null);
+    toggleAuthBtn.addEventListener('click', () => {
+      isSignUp = !isSignUp;
+      authTitle.textContent = isSignUp ? 'สมัครสมาชิกใหม่' : 'เข้าสู่ระบบ';
+      authSubmitBtn.textContent = isSignUp ? 'สมัครสมาชิก (รับฟรี 20 เหรียญ)' : 'เข้าสู่ระบบ';
+      toggleAuthBtn.textContent = isSignUp ? 'มีบัญชีอยู่แล้ว? เข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครสมาชิกฟรี';
+      displayNameInput.classList.toggle('hidden', !isSignUp);
+      authError.textContent = '';
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      authError.textContent = '';
+      authSubmitBtn.disabled = true;
+      const originalBtnText = authSubmitBtn.textContent;
+      authSubmitBtn.textContent = 'กำลังดำเนินการ...';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const displayName = displayNameInput.value.trim();
+
+      try {
+        if (isSignUp) {
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: { data: { display_name: displayName || email.split('@')[0] } }
+          });
+          if (error) throw error;
+          if (data.session) await initApp(data.user);
+          else {
+            authError.className = 'text-center text-xs text-emerald-400';
+            authError.textContent = 'สมัครสมาชิกสำเร็จ! กรุณาตรวจสอบอีเมลเพื่อยืนยัน หรือลองเข้าสู่ระบบ';
+          }
+        } else {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await initApp(data.user);
+        }
+      } catch (err) {
+        authError.className = 'text-center text-xs text-red-400';
+        authError.textContent = err.message === 'Invalid login credentials'
+          ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'
+          : err.message;
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = originalBtnText;
       }
     });
 
-    function updateBalanceUI(amount) {
-      document.getElementById('coin-balance').textContent = `${amount} เหรียญ`;
-      document.getElementById('mobile-coin-pill').textContent = `🪙 ${amount}`;
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      if (sb) await sb.auth.signOut();
+      if (msgChannel && sb) sb.removeChannel(msgChannel);
+      if (walletChannel && sb) sb.removeChannel(walletChannel);
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+      chatScreen.classList.add('hidden');
+      chatScreen.classList.remove('flex');
+      authScreen.classList.remove('hidden');
+    });
+
+    async function initApp(user) {
+      currentUser = user;
+      authScreen.classList.add('hidden');
+      chatScreen.classList.remove('hidden');
+      chatScreen.classList.add('flex');
+
+      await loadUserDataFromSupabase();
+      await loadWallet();
+      subscribeWalletRealtime();
+      await loadFriends();
+      subscribeDeviceToPush(true);
     }
 
-    async function initChat() {
-      const balanceEl = document.getElementById('coin-balance');
-      balanceEl.textContent = 'กำลังโหลด...';
-      if (!currentUser || !sb) return;
+    document.getElementById('refresh-btn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      await loadWallet();
+      if (selectedFriend) await selectFriend(selectedFriend);
+    });
 
-      try {
-        await new Promise((r) => setTimeout(r, 250));
+    // =========================================================
+    // 7. จัดการยอดเหรียญ (Wallet) & รายชื่อเพื่อน (Friends)
+    // =========================================================
+    function updateBalanceUI(balance) {
+      const coinEl = document.getElementById('coin-balance');
+      coinEl.textContent = `${balance} เหรียญ`;
+      if (balance < MESSAGE_COST) coinEl.classList.add('text-red-400');
+      else coinEl.classList.remove('text-red-400');
 
-        const { data: myProfile } = await sb
-          .from('users')
-          .select('display_name, avatar_url')
-          .eq('id', currentUser.id)
-          .maybeSingle();
-
-        if (myProfile?.avatar_url) {
-          avatarStore.userAvatar = myProfile.avatar_url;
-          saveAvatarsToLocalCache();
-          syncUserAvatarUI();
-        }
-
-        const { data: wallet, error: walletErr } = await sb
-          .from('wallets')
-          .select('balance')
-          .eq('user_id', currentUser.id)
-          .maybeSingle();
-
-        if (walletErr || !wallet) balanceEl.textContent = '0 เหรียญ';
-        else updateBalanceUI(wallet.balance);
-
-        await Promise.all([fetchKeepMemosFromDB(), fetchPinnedMessagesFromDB()]);
-
-        if ('Notification' in window && Notification.permission === 'granted') {
-          subscribeDeviceToPush(true);
-        }
-
-        const { data: friends, error: friendsErr } = await sb
-          .from('users')
-          .select('*')
-          .neq('id', currentUser.id)
-          .order('display_name', { ascending: true });
-
-        if (!friendsErr) {
-          const realList = friends || [];
-          const groupRoom = realList.length > 0 ? [createTeamGroupVirtualFriend(realList)] : [];
-          cachedFriendsList = [...groupRoom, ...realList];
-          renderFriendsLists(cachedFriendsList);
-          if (cachedFriendsList.length > 0) {
-            const defaultTarget = realList[0] || cachedFriendsList[0];
-            selectFriend(defaultTarget);
-          }
-        }
-
-        if (walletChannel) {
-          try { walletChannel.unsubscribe(); } catch (_) {}
-        }
-        walletChannel = sb
-          .channel(`wallet-${currentUser.id}-${Date.now()}`)
-          .on(
-            'postgres_changes',
-            { event: '*', schema: 'public', table: 'wallets', filter: `user_id=eq.${currentUser.id}` },
-            (payload) => {
-              if (typeof payload.new?.balance === 'number') updateBalanceUI(payload.new.balance);
-            }
-          )
-          .subscribe();
-      } catch (_) {
-        balanceEl.textContent = '0 เหรียญ';
+      const mobileCoinPill = document.getElementById('mobile-coin-pill');
+      if (mobileCoinPill) {
+        mobileCoinPill.textContent = `🪙 ${balance}`;
       }
+    }
+
+    async function loadWallet() {
+      const { data, error } = await sb
+        .from('wallets')
+        .select('coin_balance')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      if (!error && data) {
+        updateBalanceUI(data.coin_balance);
+      } else {
+        await sb.from('wallets').upsert({ user_id: currentUser.id, coin_balance: 20 });
+        updateBalanceUI(20);
+      }
+    }
+
+    function subscribeWalletRealtime() {
+      if (walletChannel) sb.removeChannel(walletChannel);
+      walletChannel = sb
+        .channel(`wallet-${currentUser.id}`)
+        .on(
+          'postgres_changes',
+          { event: 'UPDATE', schema: 'public', table: 'wallets', filter: `user_id=eq.${currentUser.id}` },
+          (payload) => updateBalanceUI(payload.new.coin_balance)
+        )
+        .subscribe();
+    }
+
+    document.querySelectorAll('.cat-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab-btn').forEach(b => {
+          b.classList.remove('border-emerald-400', 'text-white');
+          b.classList.add('border-transparent', 'text-neutral-400');
+        });
+        btn.classList.add('border-emerald-400', 'text-white');
+        btn.classList.remove('border-transparent', 'text-neutral-400');
+        currentRoomCategory = btn.dataset.cat;
+        renderFriendsListUI(cachedFriendsList);
+      });
+    });
+
+    roomFilterInput.addEventListener('input', (e) => {
+      currentRoomKeyword = e.target.value.trim().toLowerCase();
+      renderFriendsListUI(cachedFriendsList);
+    });
+
+    function buildFriendAvatarHtml(friend, sizeClass = 'h-10 w-10') {
+      const avatarUrl = getBotAvatarUrl(friend);
+      if (avatarUrl) {
+        return `<img src="${avatarUrl}" alt="${escapeHtml(friend.name)}" class="${sizeClass} shrink-0 rounded-full object-cover border border-neutral-700" />`;
+      }
+      if (friend.is_group) {
+        return `<div class="${sizeClass} shrink-0 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-neutral-950 font-bold text-sm">ทีม</div>`;
+      }
+      const initial = escapeHtml((friend.name || 'A').charAt(0));
+      return `<div class="${sizeClass} shrink-0 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-emerald-400 font-bold text-sm">${initial}</div>`;
+    }
+
+    function renderFriendsListUI(friends) {
+      const mobileBar = document.getElementById('friends-bar');
+      const desktopList = document.getElementById('desktop-friends-list');
+      const badgeCount = document.getElementById('badge-friends-count');
+
+      mobileBar.innerHTML = '';
+      desktopList.innerHTML = '';
+
+      const filtered = friends.filter(f => {
+        if (currentRoomCategory === 'solo' && f.is_group) return false;
+        if (currentRoomCategory === 'group' && !f.is_group) return false;
+        if (currentRoomKeyword) {
+          const hay = `${f.name} ${f.role_title || ''}`.toLowerCase();
+          if (!hay.includes(currentRoomKeyword)) return false;
+        }
+        return true;
+      });
+
+      if (badgeCount) badgeCount.textContent = String(friends.length);
+
+      filtered.forEach((friend) => {
+        const isActive = selectedFriend && selectedFriend.id === friend.id;
+
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.className = `friend-chip flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+          isActive
+            ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300'
+            : 'border-neutral-800 bg-neutral-950 text-neutral-300'
+        }`;
+        mBtn.innerHTML = `${buildFriendAvatarHtml(friend, 'h-5 w-5')} <span>${escapeHtml(friend.name)}</span>`;
+        mBtn.onclick = () => selectFriend(friend);
+        mobileBar.appendChild(mBtn);
+
+        const dBtn = document.createElement('button');
+        dBtn.type = 'button';
+        dBtn.className = `flex w-full items-center gap-3 px-4 py-3 text-left transition ${
+          isActive ? 'bg-neutral-800/90 border-l-2 border-emerald-400' : 'hover:bg-neutral-800/40'
+        }`;
+        dBtn.innerHTML = `
+          ${buildFriendAvatarHtml(friend, 'h-11 w-11')}
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <p class="truncate text-xs font-bold text-white">${escapeHtml(friend.name)}</p>
+              ${friend.is_group ? '<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-300">กลุ่ม</span>' : ''}
+            </div>
+            <p class="mt-0.5 truncate text-[11px] text-neutral-400">${escapeHtml(friend.role_title || 'ผู้ช่วยส่วนตัว AI')}</p>
+          </div>
+        `;
+        dBtn.onclick = () => {
+          selectFriend(friend);
+          closeMobileChatsDrawer();
+        };
+        desktopList.appendChild(dBtn);
+      });
+    }
+
+    async function loadFriends() {
+      const { data: friends, error } = await sb
+        .from('ai_friends')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      if (error || !friends || friends.length === 0) return;
+
+      cachedFriendsList = friends;
+      if (!selectedFriend) selectedFriend = friends[0];
+      renderFriendsListUI(friends);
+      await selectFriend(selectedFriend);
     }
 
     async function selectFriend(friend) {
       selectedFriend = friend;
-      closeMobileSidebar();
-      setMobileBottomTabActive('chats');
-      chatHistoryForAI = [];
-      clearAttachments();
-      updateActiveFriendButton(friend.id);
-      renderPinnedBanner();
+      renderFriendsListUI(cachedFriendsList);
+      updateAgentMenuHighlight();
+      setUnreadBadgeCount(0);
+      hideInAppToast();
 
-      const persona = getPersonaConfig(friend);
-      msgInput.placeholder = persona.placeholder;
+      const headerAvatar = document.getElementById('active-chat-avatar');
+      const avatarUrl = getBotAvatarUrl(friend);
+      if (avatarUrl) {
+        headerAvatar.innerHTML = `<img src="${avatarUrl}" class="h-full w-full object-cover" />`;
+      } else if (friend.is_group) {
+        headerAvatar.textContent = '👥';
+      } else {
+        headerAvatar.textContent = (friend.name || '🤖').charAt(0);
+      }
 
-      const botAvatar = getBotAvatarUrl(friend);
-      const headerAvatarBox = document.getElementById('active-chat-avatar');
-      headerAvatarBox.innerHTML = botAvatar
-        ? `<img src="${botAvatar}" alt="" class="h-full w-full object-cover" />`
-        : `<span>${getDefaultBotEmoji(friend.display_name)}</span>`;
-      document.getElementById('active-chat-name').textContent = friend.display_name;
-      document.getElementById('active-chat-subtitle').textContent = `${persona.roleBadge} • ${friend.bio || 'พร้อมช่วยงานเสมอ'}`;
+      document.getElementById('active-chat-name').textContent = friend.name;
+      document.getElementById('active-chat-subtitle').textContent = friend.is_group
+        ? 'กลุ่มผู้ช่วย AI • 3 คนช่วยกันวิเคราะห์และทำงานร่วมกัน'
+        : `${friend.role_title} • ${friend.specialty || 'พร้อมช่วยงานเสมอ'}`;
 
-      const avatarBadgeHtml = botAvatar
-        ? `<img src="${botAvatar}" alt="${escapeHtml(friend.display_name)}" class="mx-auto mb-2 h-14 w-14 rounded-full border-2 border-white/20 object-cover shadow-lg" />`
-        : `<div class="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-black/30 text-3xl shadow-inner">${getDefaultBotEmoji(friend.display_name)}</div>`;
+      updatePinnedBannerUI();
 
       const box = document.getElementById('messages-box');
-      const welcomeCard = document.createElement('div');
-      welcomeCard.className = `mx-auto max-w-lg rounded-3xl border ${persona.badgeColor} p-4 text-center text-xs shadow-lg backdrop-blur-sm`;
-      welcomeCard.innerHTML = `
-        ${avatarBadgeHtml}
-        <span class="inline-block rounded-full bg-black/30 px-3 py-0.5 text-[10px] font-semibold tracking-wide mb-1.5">${escapeHtml(persona.roleBadge)}</span>
-        <h3 class="text-sm font-bold text-white">${escapeHtml(friend.display_name)}</h3>
-        <p class="mt-0.5 opacity-85">${escapeHtml(friend.bio || '')}</p>
-      `;
+      box.innerHTML = '<p class="text-center text-xs text-neutral-500 py-8">กำลังโหลดประวัติการสนทนา...</p>';
 
-      if (Array.isArray(persona.quickPrompts) && persona.quickPrompts.length > 0) {
-        const chipsWrap = document.createElement('div');
-        chipsWrap.className = 'mt-3 flex flex-wrap justify-center gap-1.5';
-        persona.quickPrompts.forEach((promptText) => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-[11px] font-medium text-neutral-100 transition hover:scale-[1.02] hover:border-emerald-400/60 hover:bg-emerald-500/20';
-          chip.textContent = promptText;
-          chip.addEventListener('click', () => {
-            msgInput.value = promptText.replace(/^[^\s]+\s/, '');
-            msgInput.focus();
-          });
-          chipsWrap.appendChild(chip);
-        });
-        welcomeCard.appendChild(chipsWrap);
-      }
-
-      box.innerHTML = '';
-      box.appendChild(welcomeCard);
-
-      if (friend.isVirtualGroup) {
-        if (msgChannel) {
-          try { msgChannel.unsubscribe(); } catch (_) {}
-        }
-        return;
-      }
-
-      const { data: msgs, error: msgsErr } = await sb
+      const { data: messages } = await sb
         .from('messages')
         .select('*')
-        .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${friend.id}),and(sender_id.eq.${friend.id},receiver_id.eq.${currentUser.id})`)
-        .order('created_at', { ascending: true });
+        .eq('user_id', currentUser.id)
+        .eq('friend_id', friend.id)
+        .order('created_at', { ascending: true })
+        .limit(60);
 
-      if (msgsErr) {
-        box.innerHTML += `<p class="text-xs text-red-400">โหลดข้อความไม่สำเร็จ: ${msgsErr.message}</p>`;
-        return;
-      }
+      box.innerHTML = '';
+      chatHistoryForAI = [];
 
-      (msgs || []).forEach((m) => {
-        renderMessage(m);
-        chatHistoryForAI.push({
-          role: m.sender_id === currentUser.id ? 'user' : 'model',
-          parts: [{ text: m.content }]
+      if (!messages || messages.length === 0) {
+        const welcomeText = friend.is_group
+          ? 'สวัสดีครับ! พวกเราทีมผู้ช่วยทั้ง 3 คนพร้อมลุยงานแล้ว พิมพ์โจทย์หรือแนบรูป/ไฟล์มาให้ช่วยได้เลยครับ'
+          : `สวัสดีครับ! ผม/หนู ${friend.name} (${friend.role_title}) ยินดีที่ได้ช่วยงานครับ พิมพ์หรือแนบไฟล์มาได้เลย`;
+        renderMessage({
+          sender_type: 'ai',
+          sender_name: friend.name,
+          content: welcomeText
         });
-      });
-
-      if (msgChannel) {
-        try { msgChannel.unsubscribe(); } catch (_) {}
+      } else {
+        messages.forEach((m) => {
+          renderMessage(m);
+          chatHistoryForAI.push({
+            role: m.sender_type === 'user' ? 'user' : 'assistant',
+            content: m.sender_type === 'ai' && m.sender_name
+              ? `[${m.sender_name}]: ${m.content}`
+              : m.content
+          });
+        });
       }
+
+      if (msgChannel) sb.removeChannel(msgChannel);
       msgChannel = sb
-        .channel(`chat-${currentUser.id}-${friend.id}-${Date.now()}`)
+        .channel(`room-${currentUser.id}-${friend.id}`)
         .on(
           'postgres_changes',
-          { event: 'INSERT', schema: 'public', table: 'messages' },
+          { event: 'INSERT', schema: 'public', table: 'messages', filter: `user_id=eq.${currentUser.id}` },
           (payload) => {
             const msg = payload.new;
-            const isPair =
-              (msg.sender_id === currentUser.id && msg.receiver_id === friend.id) ||
-              (msg.sender_id === friend.id && msg.receiver_id === currentUser.id);
-            if (isPair && !document.getElementById(`msg-${msg.id}`)) {
-              if (msg.sender_id === currentUser.id && document.querySelector('[data-pending-user-msg="1"]')) {
-                const pendingEl = document.querySelector('[data-pending-user-msg="1"]');
-                pendingEl.id = `msg-${msg.id}`;
-                pendingEl.removeAttribute('data-pending-user-msg');
-                return;
+            if (msg.friend_id !== selectedFriend.id) {
+              const otherFriend = cachedFriendsList.find(f => f.id === msg.friend_id);
+              if (otherFriend && msg.sender_type === 'ai') {
+                showInAppNotificationBanner({
+                  title: `${msg.sender_name || otherFriend.name} ส่งข้อความใหม่`,
+                  body: msg.content,
+                  avatarUrl: getBotAvatarUrl(otherFriend),
+                  targetFriend: otherFriend,
+                  incrementBadge: true,
+                });
               }
-              renderMessage(msg);
+              return;
             }
+            if (msg.id && document.querySelector(`[data-msg-id="${msg.id}"]`)) return;
+            renderMessage(msg);
           }
         )
         .subscribe();
     }
 
-    function parseGeneratedFiles(rawText) {
+    // =========================================================
+    // 8. การจัดการไฟล์แนบ & Markdown & ดาวน์โหลดไฟล์
+    // =========================================================
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function extractDownloadableFiles(rawText) {
       const files = [];
-      const regex = /\[DOWNLOAD_FILE:([^\]]+)\]\s*([\s\S]*?)\s*\[\/DOWNLOAD_FILE\]/g;
-      const cleanText = rawText.replace(regex, (_match, filename, fileContent) => {
-        files.push({ filename: String(filename).trim(), content: String(fileContent).trim() });
-        return '';
-      }).trim();
+      const regex = /\[DOWNLOAD_FILE:([^:\]]+):([^\]]+)\]([\s\S]*?)\[\/DOWNLOAD_FILE\]/g;
+      let cleanText = String(rawText || '');
+      let match;
+
+      while ((match = regex.exec(rawText)) !== null) {
+        files.push({
+          filename: match[1].trim(),
+          mimeType: match[2].trim(),
+          content: match[3].trim()
+        });
+      }
+      cleanText = cleanText.replace(regex, '').trim();
       return { cleanText, files };
     }
 
-    function renderMessage(msg, extra = {}) {
-      if (msg.id && document.getElementById(`msg-${msg.id}`)) return;
-      const box = document.getElementById('messages-box');
-      const isMine = msg.sender_id === currentUser.id;
+    function triggerDownloadGeneratedFile(filename, mimeType, content) {
+      const isHtml = filename.toLowerCase().endsWith('.html');
+      const finalContent = isHtml ? content : `\uFEFF${content}`;
+      const blob = new Blob([finalContent], { type: `${mimeType};charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
 
-      const wrapper = document.createElement('div');
-      if (msg.id) wrapper.id = `msg-${msg.id}`;
-      if (extra.isPendingUserMsg) wrapper.setAttribute('data-pending-user-msg', '1');
-      wrapper.dataset.msgItem = '1';
-      wrapper.className = `msg-animate group flex items-end gap-2.5 ${isMine ? 'justify-end' : 'justify-start'}`;
+    function openHtmlPreviewInNewTab(htmlContent) {
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    }
 
-      const avatarEl = document.createElement('div');
-      avatarEl.className = 'h-7 w-7 shrink-0 overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 flex items-center justify-center mb-1 shadow-sm';
-      if (isMine) {
-        avatarEl.innerHTML = avatarStore.userAvatar
-          ? `<img src="${avatarStore.userAvatar}" alt="Me" class="h-full w-full object-cover" />`
-          : `<span class="text-xs">👤</span>`;
-      } else if (extra.customSpeakerAvatar !== undefined || extra.customSpeakerEmoji) {
-        avatarEl.innerHTML = extra.customSpeakerAvatar
-          ? `<img src="${extra.customSpeakerAvatar}" alt="Speaker" class="h-full w-full object-cover" />`
-          : `<span class="text-xs">${extra.customSpeakerEmoji}</span>`;
-      } else {
-        const botUrl = getBotAvatarUrl(selectedFriend);
-        avatarEl.innerHTML = botUrl
-          ? `<img src="${botUrl}" alt="AI" class="h-full w-full object-cover" />`
-          : `<span class="text-xs">${getDefaultBotEmoji(selectedFriend?.display_name)}</span>`;
+    function renderMarkdownContent(rawText) {
+      if (window.marked && window.DOMPurify) {
+        marked.setOptions({ breaks: true, gfm: true });
+        const rawHtml = marked.parse(String(rawText || ''));
+        return DOMPurify.sanitize(rawHtml);
       }
+      return escapeHtml(rawText).replace(/\n/g, '<br>');
+    }
 
-      const contentCol = document.createElement('div');
-      contentCol.className = `flex max-w-[85%] sm:max-w-[76%] flex-col ${isMine ? 'items-end' : 'items-start'}`;
-
-      if (!isMine && extra.customSpeakerName) {
-        const speakerLabel = document.createElement('span');
-        speakerLabel.className = `mb-1 ml-1 text-[11px] font-bold ${extra.customSpeakerBadgeClass || 'text-emerald-300'}`;
-        speakerLabel.textContent = extra.customSpeakerName;
-        contentCol.appendChild(speakerLabel);
-      }
-
-      if (extra.isSticker) {
-        const stickerBubble = document.createElement('div');
-        stickerBubble.className = 'px-2 py-1 text-4xl select-none';
-        stickerBubble.textContent = msg.content;
-        contentCol.appendChild(stickerBubble);
-        wrapper.appendChild(contentCol);
-        wrapper.appendChild(avatarEl);
-        box.appendChild(wrapper);
-        box.scrollTop = box.scrollHeight;
-        return;
-      }
-
-      const bubble = document.createElement('div');
-      bubble.className = `w-full px-4 py-2.5 text-sm shadow-md ${
-        extra.isErrorNotice
-          ? 'rounded-2xl border border-amber-500/50 bg-amber-950/45 text-amber-200 whitespace-pre-wrap'
-          : isMine
-            ? 'rounded-2xl rounded-br-sm bg-gradient-to-br from-emerald-600 to-teal-600 text-white whitespace-pre-wrap shadow-emerald-950/30'
-            : 'ai-bubble-card rounded-2xl rounded-bl-sm border border-neutral-800 bg-neutral-900/90 text-neutral-100'
-      }`;
-
-      if (userSettings.showTrace && !isMine && Array.isArray(extra.agentSteps) && extra.agentSteps.length > 0) {
-        const traceBox = document.createElement('div');
-        traceBox.className = 'mb-2 rounded-xl border border-neutral-700/70 bg-neutral-950/75 px-2.5 py-1.5 text-[11px] text-neutral-300 space-y-0.5';
-        extra.agentSteps.forEach((step) => {
-          const line = document.createElement('div');
-          line.textContent = step;
-          traceBox.appendChild(line);
-        });
-        bubble.appendChild(traceBox);
-      }
-
-      const attachedList = Array.isArray(extra.localAttachments) ? extra.localAttachments : [];
-      if (attachedList.length > 0) {
-        const images = attachedList.filter((a) => a.isImage && a.dataUrl);
-        const docs = attachedList.filter((a) => !a.isImage);
-
-        if (images.length > 0) {
-          const imgGrid = document.createElement('div');
-          imgGrid.className = images.length === 1 ? 'mb-2' : 'mb-2 grid grid-cols-2 gap-1.5';
-          images.forEach((att) => {
-            const img = document.createElement('img');
-            img.src = att.dataUrl;
-            img.alt = att.name;
-            img.className = images.length === 1
-              ? 'max-h-48 rounded-xl border border-emerald-400/30 object-contain'
-              : 'h-28 w-full rounded-xl border border-emerald-400/30 object-cover';
-            imgGrid.appendChild(img);
-          });
-          bubble.appendChild(imgGrid);
+    function enhanceCodeBlocks(containerEl) {
+      containerEl.querySelectorAll('pre').forEach((preEl) => {
+        if (preEl.parentElement && preEl.parentElement.classList.contains('code-block-wrapper')) return;
+        const codeEl = preEl.querySelector('code');
+        if (window.hljs && codeEl) {
+          try { hljs.highlightElement(codeEl); } catch (_) {}
         }
 
-        if (docs.length > 0) {
-          const docStack = document.createElement('div');
-          docStack.className = 'mb-2 space-y-1';
-          docs.forEach((att) => {
-            const badge = document.createElement('div');
-            badge.className = 'flex items-center gap-1.5 rounded-lg bg-black/25 px-2.5 py-1 text-xs';
-            badge.innerHTML = `<span>${att.name.endsWith('.pdf') ? '📕' : '📎'}</span><span class="truncate max-w-[210px]">${escapeHtml(att.name)}</span>`;
-            docStack.appendChild(badge);
-          });
-          bubble.appendChild(docStack);
-        }
-      }
+        const langClass = codeEl ? Array.from(codeEl.classList).find(c => c.startsWith('language-')) : '';
+        const langName = langClass ? langClass.replace('language-', '').toUpperCase() : 'CODE';
 
-      if (extra.generatedImageUrl) {
-        const imgWrap = document.createElement('div');
-        imgWrap.className = 'mb-2 space-y-2';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper';
 
-        const loadingHint = document.createElement('div');
-        loadingHint.className = 'flex items-center gap-2 rounded-xl border border-amber-500/40 bg-neutral-950/90 px-3 py-4 text-xs text-amber-300';
-        loadingHint.textContent = '🎨 AI Worker กำลังเรนเดอร์ภาพส่งกลับมาให้ทีมผู้ช่วย...';
-        imgWrap.appendChild(loadingHint);
+        const header = document.createElement('div');
+        header.className = 'code-block-header';
+        header.innerHTML = `<span class="text-[10px] font-bold tracking-wider text-neutral-400">${escapeHtml(langName)}</span>`;
 
-        const img = document.createElement('img');
-        img.alt = 'AI Generated Image';
-        img.className = 'hidden max-h-72 w-full rounded-xl border border-neutral-700 object-contain bg-black/40';
-
-        const dlImgBtn = document.createElement('button');
-        dlImgBtn.type = 'button';
-        dlImgBtn.disabled = true;
-        dlImgBtn.className = 'flex w-full items-center justify-center gap-1.5 rounded-xl bg-neutral-700 px-3 py-1.5 text-xs font-semibold text-neutral-400 cursor-not-allowed';
-        dlImgBtn.textContent = '⏳ รอรูปภาพโหลดครบ 100%...';
-
-        let finalBlobUrl = '';
-        let attempt = 0;
-        const maxAttempts = 8;
-
-        async function loadRealImageUntilDone() {
-          attempt++;
-          try {
-            const sep = extra.generatedImageUrl.includes('?') ? '&' : '?';
-            const fetchUrl = attempt === 1
-              ? extra.generatedImageUrl
-              : `${extra.generatedImageUrl}${sep}_r=${attempt}_${Date.now()}`;
-            const res = await fetch(fetchUrl);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const blob = await res.blob();
-            if (blob.size < 45000 && attempt < maxAttempts) {
-              loadingHint.textContent = `⏳ คิวสร้างภาพฟรีเต็มชั่วคราว กำลังรอคิวอัตโนมัติ (รอบที่ ${attempt}/${maxAttempts})...`;
-              setTimeout(loadRealImageUntilDone, 6500);
-              return;
-            }
-            finalBlobUrl = URL.createObjectURL(blob);
-            img.src = finalBlobUrl;
-            loadingHint.remove();
-            img.classList.remove('hidden');
-
-            dlImgBtn.disabled = false;
-            dlImgBtn.className = 'flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-semibold text-neutral-950 hover:bg-amber-400 cursor-pointer';
-            dlImgBtn.textContent = '⬇️ บันทึกรูปภาพลงเครื่อง (100%)';
-            box.scrollTop = box.scrollHeight;
-          } catch (_) {
-            if (attempt < maxAttempts) {
-              loadingHint.textContent = `⏳ กำลังเชื่อมต่อ AI Worker สร้างภาพ (รอบที่ ${attempt}/${maxAttempts})...`;
-              setTimeout(loadRealImageUntilDone, 6500);
-            } else {
-              img.src = extra.generatedImageUrl;
-              img.onload = () => {
-                loadingHint.remove();
-                img.classList.remove('hidden');
-                dlImgBtn.disabled = false;
-                dlImgBtn.className = 'flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-semibold text-neutral-950 hover:bg-amber-400';
-                dlImgBtn.textContent = '⬇️ บันทึกรูปภาพลงเครื่อง (100%)';
-              };
-            }
-          }
-        }
-
-        loadRealImageUntilDone();
-        imgWrap.appendChild(img);
-        dlImgBtn.addEventListener('click', () => {
-          downloadGeneratedImage(finalBlobUrl || extra.generatedImageUrl, `ai-image-${Date.now()}.jpg`, dlImgBtn);
-        });
-        imgWrap.appendChild(dlImgBtn);
-        bubble.appendChild(imgWrap);
-      }
-
-      const { cleanText, files } = parseGeneratedFiles(msg.content || '');
-      if (cleanText) {
-        const textNode = document.createElement('div');
-        if (isMine || extra.isErrorNotice) {
-          textNode.textContent = cleanText;
-        } else {
-          textNode.className = 'md-content';
-          textNode.innerHTML = renderMarkdownSafe(cleanText);
-          enhanceCodeBlocks(textNode);
-        }
-        bubble.appendChild(textNode);
-      }
-
-      if (!isMine && Array.isArray(extra.sources) && extra.sources.length > 0) {
-        const srcBox = document.createElement('div');
-        srcBox.className = 'mt-2.5 border-t border-neutral-700/80 pt-2 space-y-1.5';
-        const srcTitle = document.createElement('p');
-        srcTitle.className = 'text-[10px] font-semibold text-cyan-300';
-        srcTitle.textContent = '🔗 แหล่งข้อมูลอ้างอิงจากอินเทอร์เน็ต:';
-        srcBox.appendChild(srcTitle);
-
-        const linkList = document.createElement('div');
-        linkList.className = 'flex flex-wrap gap-1.5';
-        extra.sources.forEach((s) => {
-          const a = document.createElement('a');
-          a.href = s.uri;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.className = 'inline-flex items-center gap-1 rounded-lg border border-cyan-500/30 bg-cyan-950/30 px-2 py-1 text-[10px] text-cyan-200 hover:bg-cyan-900/50 max-w-[220px] truncate';
-          a.textContent = `🌐 ${s.title}`;
-          linkList.appendChild(a);
-        });
-        srcBox.appendChild(linkList);
-        bubble.appendChild(srcBox);
-      }
-
-      files.forEach((f) => {
-        const fileCard = document.createElement('div');
-        fileCard.className = 'mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-700 bg-neutral-950/90 p-2.5';
-
-        const info = document.createElement('div');
-        info.className = 'flex items-center gap-2 overflow-hidden';
-        info.innerHTML = `
-          <span class="text-lg">📄</span>
-          <div class="truncate">
-            <p class="truncate text-xs font-semibold text-white">${escapeHtml(f.filename)}</p>
-            <p class="text-[10px] text-emerald-400">ส่งกลับจาก AI Worker • สมบูรณ์ 100%</p>
-          </div>
-        `;
-
-        const btnGroup = document.createElement('div');
-        btnGroup.className = 'flex items-center gap-1.5 shrink-0';
-
-        if (f.filename.toLowerCase().endsWith('.html')) {
-          const previewBtn = document.createElement('button');
-          previewBtn.type = 'button';
-          previewBtn.className = 'rounded-lg bg-sky-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-500';
-          previewBtn.textContent = 'เปิดดูเว็บ';
-          previewBtn.addEventListener('click', () => previewHtmlContent(f.content));
-          btnGroup.appendChild(previewBtn);
-        }
-
-        const dlBtn = document.createElement('button');
-        dlBtn.type = 'button';
-        dlBtn.className = 'rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500';
-        dlBtn.textContent = 'ดาวน์โหลด';
-        dlBtn.addEventListener('click', () => downloadTextFile(f.filename, f.content));
-        btnGroup.appendChild(dlBtn);
-
-        fileCard.appendChild(info);
-        fileCard.appendChild(btnGroup);
-        bubble.appendChild(fileCard);
-      });
-
-      contentCol.appendChild(bubble);
-
-      const metaRow = document.createElement('div');
-      metaRow.className = 'mt-1 flex items-center gap-2 text-[10px] text-neutral-500';
-
-      if (isMine && msg.coins_charged > 0) {
-        const costSpan = document.createElement('span');
-        costSpan.textContent = `-${msg.coins_charged} เหรียญ`;
-        metaRow.appendChild(costSpan);
-      }
-
-      if (cleanText && !extra.isErrorNotice) {
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
-        copyBtn.className = 'hover:text-neutral-200';
-        copyBtn.textContent = '📋 คัดลอก';
-        copyBtn.addEventListener('click', () => {
-          navigator.clipboard?.writeText(cleanText);
-          copyBtn.textContent = '✅ คัดลอกแล้ว';
-          setTimeout(() => (copyBtn.textContent = '📋 คัดลอก'), 1200);
+        copyBtn.className = 'rounded bg-neutral-800 px-2 py-0.5 text-[10px] font-medium text-neutral-300 hover:bg-neutral-700 hover:text-white transition';
+        copyBtn.textContent = 'คัดลอกโค้ด';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(codeEl ? codeEl.textContent : preEl.textContent);
+            copyBtn.textContent = 'คัดลอกแล้ว!';
+            copyBtn.classList.add('text-emerald-400');
+            setTimeout(() => {
+              copyBtn.textContent = 'คัดลอกโค้ด';
+              copyBtn.classList.remove('text-emerald-400');
+            }, 1500);
+          } catch (_) {}
         });
-        metaRow.appendChild(copyBtn);
 
-        const keepBtn = document.createElement('button');
-        keepBtn.type = 'button';
-        keepBtn.className = 'hover:text-amber-300';
-        keepBtn.textContent = '🔖 เก็บโน้ต';
-        keepBtn.addEventListener('click', async () => {
-          const srcName = isMine
-            ? 'ข้อความของฉัน'
-            : (extra.customSpeakerName || selectedFriend?.display_name || 'AI');
-          await addToKeepMemo(cleanText, srcName);
-          keepBtn.textContent = '✅ บันทึกแล้ว';
-          setTimeout(() => (keepBtn.textContent = '🔖 เก็บโน้ต'), 1400);
-        });
-        metaRow.appendChild(keepBtn);
+        header.appendChild(copyBtn);
+        preEl.parentNode.insertBefore(wrapper, preEl);
+        wrapper.appendChild(header);
+        wrapper.appendChild(preEl);
+      });
+    }
 
-        const pinBtn = document.createElement('button');
-        pinBtn.type = 'button';
-        pinBtn.className = 'hover:text-sky-300';
-        pinBtn.textContent = '📌 ปักหมุด';
-        pinBtn.addEventListener('click', () => pinMessageForCurrentFriend(cleanText));
-        metaRow.appendChild(pinBtn);
+    function renderMessage(msg, extraPreviewList = null) {
+      const box = document.getElementById('messages-box');
+      const isUser = msg.sender_type === 'user';
+      const senderLabel = isUser ? 'คุณ' : (msg.sender_name || selectedFriend?.name || 'AI');
+
+      const row = document.createElement('div');
+      row.setAttribute('data-msg-row', '1');
+      if (msg.id) row.setAttribute('data-msg-id', msg.id);
+      row.className = `msg-animate flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'}`;
+
+      if (!isUser) {
+        const botAvatarUrl = getBotAvatarBySenderName(senderLabel) || getBotAvatarUrl(selectedFriend);
+        const avatarEl = document.createElement('div');
+        avatarEl.className = 'mb-1 h-7 w-7 shrink-0 overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 flex items-center justify-center text-xs font-bold text-emerald-400';
+        avatarEl.innerHTML = botAvatarUrl
+          ? `<img src="${botAvatarUrl}" class="h-full w-full object-cover" />`
+          : escapeHtml(senderLabel.charAt(0));
+        row.appendChild(avatarEl);
       }
 
-      contentCol.appendChild(metaRow);
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex max-w-[82%] sm:max-w-[74%] flex-col ${isUser ? 'items-end' : 'items-start'}`;
 
-      if (isMine) {
-        wrapper.appendChild(contentCol);
-        wrapper.appendChild(avatarEl);
+      const nameTag = document.createElement('span');
+      nameTag.className = 'mb-1 px-1 text-[10px] text-neutral-400';
+      nameTag.textContent = senderLabel;
+      wrapper.appendChild(nameTag);
+
+      const bubble = document.createElement('div');
+      bubble.className = `rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${
+        isUser
+          ? 'bg-emerald-600 text-white rounded-br-sm'
+          : 'ai-bubble-card bg-neutral-900 border border-neutral-800 text-neutral-100 rounded-bl-sm'
+      }`;
+
+      if (extraPreviewList && Array.isArray(extraPreviewList) && extraPreviewList.length > 0) {
+        const mediaGrid = document.createElement('div');
+        mediaGrid.className = `mb-2 grid gap-1.5 ${extraPreviewList.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`;
+
+        extraPreviewList.forEach(item => {
+          if (item.isImage && item.dataUrl) {
+            const img = document.createElement('img');
+            img.src = item.dataUrl;
+            img.alt = item.name;
+            img.className = 'max-h-48 w-full rounded-xl object-cover border border-white/15';
+            mediaGrid.appendChild(img);
+          } else {
+            const badge = document.createElement('div');
+            badge.className = 'flex items-center gap-1.5 rounded-lg bg-black/25 px-2.5 py-1.5 text-xs';
+            badge.innerHTML = `<span>${item.isVideo ? '🎬' : '📎'}</span><span class="truncate max-w-[140px]">${escapeHtml(item.name)}</span>`;
+            mediaGrid.appendChild(badge);
+          }
+        });
+        bubble.appendChild(mediaGrid);
+      }
+
+      if (isUser) {
+        const textP = document.createElement('p');
+        textP.className = 'whitespace-pre-wrap break-words leading-relaxed';
+        textP.textContent = msg.content;
+        bubble.appendChild(textP);
       } else {
-        wrapper.appendChild(avatarEl);
-        wrapper.appendChild(contentCol);
+        const { cleanText, files } = extractDownloadableFiles(msg.content);
+
+        const mdDiv = document.createElement('div');
+        mdDiv.className = 'md-content break-words';
+        mdDiv.innerHTML = renderMarkdownContent(cleanText || (files.length > 0 ? 'จัดเตรียมไฟล์ผลงานให้เรียบร้อยแล้วครับ กดปุ่มด้านล่างเพื่อเปิดดูหรือดาวน์โหลดได้เลย:' : ''));
+        enhanceCodeBlocks(mdDiv);
+        bubble.appendChild(mdDiv);
+
+        if (files.length > 0) {
+          const filesContainer = document.createElement('div');
+          filesContainer.className = 'mt-3 space-y-2 border-t border-neutral-800 pt-2.5';
+
+          files.forEach(f => {
+            const isHtmlFile = f.filename.toLowerCase().endsWith('.html');
+            const fileCard = document.createElement('div');
+            fileCard.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-2.5';
+
+            fileCard.innerHTML = `
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-lg">${isHtmlFile ? '🌐' : '📊'}</span>
+                <div class="truncate">
+                  <p class="truncate text-xs font-bold text-emerald-300">${escapeHtml(f.filename)}</p>
+                  <p class="text-[10px] text-neutral-400">${isHtmlFile ? 'ไฟล์เว็บแอปพร้อมรันทันที' : 'ไฟล์เอกสารพร้อมใช้งาน'}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isHtmlFile ? '<button type="button" class="preview-html-btn rounded-lg bg-sky-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-sky-500 transition">▶ เปิดดูหน้าเว็บ</button>' : ''}
+                <button type="button" class="dl-file-btn rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-500 transition">⬇ ดาวน์โหลด</button>
+              </div>
+            `;
+
+            if (isHtmlFile) {
+              fileCard.querySelector('.preview-html-btn').addEventListener('click', () => {
+                openHtmlPreviewInNewTab(f.content);
+              });
+            }
+            fileCard.querySelector('.dl-file-btn').addEventListener('click', () => {
+              triggerDownloadGeneratedFile(f.filename, f.mimeType, f.content);
+            });
+
+            filesContainer.appendChild(fileCard);
+          });
+
+          bubble.appendChild(filesContainer);
+        }
       }
 
-      box.appendChild(wrapper);
+      wrapper.appendChild(bubble);
+
+      const actionBar = document.createElement('div');
+      actionBar.className = 'mt-1 flex items-center gap-2 px-1 text-[10px] text-neutral-500';
+      actionBar.innerHTML = `
+        <button type="button" class="copy-msg-btn hover:text-neutral-300 transition" title="คัดลอกข้อความ">📋 คัดลอก</button>
+        <button type="button" class="keep-msg-btn hover:text-amber-300 transition" title="บันทึกเข้า Keep">🔖 Keep</button>
+        <button type="button" class="pin-msg-btn hover:text-sky-300 transition" title="ปักหมุดด้านบนห้อง">📌 ปักหมุด</button>
+      `;
+
+      actionBar.querySelector('.copy-msg-btn').addEventListener('click', async (e) => {
+        try {
+          await navigator.clipboard.writeText(msg.content);
+          e.target.textContent = '✓ คัดลอกแล้ว';
+          setTimeout(() => (e.target.textContent = '📋 คัดลอก'), 1400);
+        } catch (_) {}
+      });
+
+      actionBar.querySelector('.keep-msg-btn').addEventListener('click', (e) => {
+        saveMessageToKeep(msg.content, senderLabel);
+        e.target.textContent = '✓ บันทึกแล้ว';
+        e.target.classList.add('text-amber-400');
+        setTimeout(() => {
+          e.target.textContent = '🔖 Keep';
+          e.target.classList.remove('text-amber-400');
+        }, 1600);
+      });
+
+      actionBar.querySelector('.pin-msg-btn').addEventListener('click', () => {
+        if (!selectedFriend) return;
+        pinnedMap[selectedFriend.id] = `${senderLabel}: ${msg.content}`;
+        saveUserDataToSupabase();
+        updatePinnedBannerUI();
+      });
+
+      wrapper.appendChild(actionBar);
+      row.appendChild(wrapper);
+
+      if (isUser && avatarStore.userAvatar) {
+        const uAvatarEl = document.createElement('div');
+        uAvatarEl.className = 'mb-1 h-7 w-7 shrink-0 overflow-hidden rounded-full border border-emerald-500/50 bg-neutral-800';
+        uAvatarEl.innerHTML = `<img src="${avatarStore.userAvatar}" class="h-full w-full object-cover" />`;
+        row.appendChild(uAvatarEl);
+      }
+
+      box.appendChild(row);
       box.scrollTop = box.scrollHeight;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+    function showTyping(name) {
+      const box = document.getElementById('messages-box');
+      const div = document.createElement('div');
+      div.id = 'typing-indicator';
+      div.className = 'msg-animate flex items-center gap-2 text-xs text-neutral-400';
+      div.innerHTML = `
+        <span class="rounded-2xl border border-neutral-800 bg-neutral-900 px-3.5 py-2 flex items-center gap-2">
+          <span>${escapeHtml(name)}</span>
+          <span class="flex items-center gap-1 text-emerald-400">
+            <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+          </span>
+        </span>
+      `;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function removeTyping() {
+      const el = document.getElementById('typing-indicator');
+      if (el) el.remove();
+    }
+    // =========================================================
+    // 9. ระบบตรวจจับคำสั่งค้นหาเว็บ, สร้างรูป, ทำงานร่วมกันเป็นทีม
+    // =========================================================
+    function detectTeamCollaborationIntent(text) {
+      const t = String(text || '').trim().toLowerCase();
+      if (!t) return false;
+
+      const explicitTriggers = [
+        'ทั้ง 3 คน', 'ทั้งสามคน', 'ช่วยกันทั้งทีม', 'ประชุมทีม',
+        'แบ่งงานกัน', 'ร่วมมือกัน', 'ปรึกษาทีม', 'ทีมช่วยกัน',
+        'พี่วิน เจ๊ปุ๊ก น้องมะลิ', 'พี่วิน น้องมะลิ เจ๊ปุ๊ก'
+      ];
+      if (explicitTriggers.some(kw => t.includes(kw))) return true;
+
+      if (userSettings.autoTeamCollab) {
+        const projectKeywords = [
+          'วางแผนโปรเจกต์', 'แผนธุรกิจ', 'launch สินค้า', 'เปิดร้าน',
+          'แคมเปญการตลาด', 'ออกแบบระบบ', 'ทำแอพ', 'ทำแอป', 'สร้างระบบ',
+          'วิเคราะห์รอบด้าน', 'วิเคราะห์ครบวงจร', 'โปรเจกต์ใหม่'
+        ];
+        if (projectKeywords.some(kw => t.includes(kw))) return true;
+      }
+
+      return false;
+    }
+
+    function detectWebSearchIntent(text) {
+      const t = String(text || '').trim().toLowerCase();
+      if (!t) return false;
+      const searchKeywords = [
+        'ค้นหา', 'เสิร์ช', 'search', 'หาข้อมูล', 'ข่าวล่าสุด', 'อัพเดทล่าสุด', 'อัปเดตล่าสุด',
+        'ราคาวันนี้', 'ราคาทอง', 'ราคาน้ำมัน', 'หุ้น', 'crypto', 'บิทคอยน์',
+        'พยากรณ์อากาศ', 'ฝนตกไหม', 'ผลบอล', 'ผลรางวัล', 'หวย',
+        'วันนี้วันที่', 'ปี 2026', 'ปีนี้', 'ล่าสุด', 'ตอนนี้', 'ปัจจุบัน', 'รีวิวล่าสุด'
+      ];
+      return searchKeywords.some(kw => t.includes(kw));
+    }
+
+    function detectImageGenIntent(text) {
+      const t = String(text || '').trim().toLowerCase();
+      if (!t) return false;
+      const keywords = [
+        'สร้างรูป', 'วาดรูป', 'เจนรูป', 'ออกแบบรูป', 'ทำรูป',
+        'สร้างภาพ', 'วาดภาพ', 'เจนภาพ', 'ออกแบบโลโก้', 'ทำภาพ',
+        'generate image', 'draw ', 'create image', 'ขอรูปภาพ', 'ขอภาพ'
+      ];
+      return keywords.some(kw => t.includes(kw));
+    }
+
+    async function extractImagePromptWithAI(userText, history) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/${EDGE_FUNCTION_NAME}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'apikey': SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({
+            systemPrompt: 'You are an expert AI image prompt translator. Convert the user request (which may be in Thai) into a vivid, detailed English image generation prompt suitable for Flux/Stable Diffusion. Output ONLY the English prompt text with no quotes, no explanation, and no markdown.',
+            messages: [
+              ...history.slice(-2),
+              { role: 'user', content: userText }
+            ]
+          })
+        });
+        if (!res.ok) return userText;
+        const data = await res.json();
+        const cleaned = (data.reply || '').trim().replace(/^["']|["']$/g, '');
+        return cleaned || userText;
+      } catch (_) {
+        return userText;
+      }
+    }
+
+    function parseImageDimensions() {
+      const parts = (userSettings.imageSize || '768x768').split('x');
+      return {
+        width: Number(parts[0]) || 768,
+        height: Number(parts[1]) || 768
+      };
+    }
+
+    function renderGeneratedImageCard(englishPrompt, thaiUserText, senderName) {
+      const box = document.getElementById('messages-box');
+      const seed = Math.floor(Math.random() * 999999);
+      const encodedPrompt = encodeURIComponent(englishPrompt);
+      const dims = parseImageDimensions();
+
+      const primaryUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${dims.width}&height=${dims.height}&seed=${seed}&nologo=true&model=flux`;
+      const fallbackUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&seed=${seed + 1}&nologo=true`;
+
+      const row = document.createElement('div');
+      row.className = 'msg-animate flex flex-col items-start';
+
+      const nameTag = document.createElement('span');
+      nameTag.className = 'mb-1 px-1 text-[10px] text-neutral-400';
+      nameTag.textContent = `${senderName} • สตูดิโอสร้างภาพ AI (${dims.width}x${dims.height})`;
+      row.appendChild(nameTag);
+
+      const card = document.createElement('div');
+      card.className = 'max-w-[85%] sm:max-w-[72%] overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 p-2.5 shadow-lg';
+
+      const statusLine = document.createElement('p');
+      statusLine.className = 'mb-2 text-xs text-amber-300 flex items-center gap-1.5';
+      statusLine.innerHTML = '<span>🎨 กำลังวาดภาพตามคำสั่ง... (รอประมาณ 5-12 วินาที)</span>';
+      card.appendChild(statusLine);
+
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'relative overflow-hidden rounded-xl bg-neutral-950 min-h-[200px] flex items-center justify-center';
+
+      const img = document.createElement('img');
+      img.alt = thaiUserText;
+      img.className = 'w-full max-h-80 object-contain rounded-xl transition-opacity duration-300 opacity-0';
+      let triedFallback = false;
+      let retryCount = 0;
+
+      img.onload = () => {
+        img.classList.remove('opacity-0');
+        statusLine.className = 'mb-2 text-xs text-emerald-400';
+        statusLine.textContent = `✨ สร้างภาพเสร็จแล้ว: "${thaiUserText}"`;
+        dlBtn.classList.remove('hidden');
+      };
+
+      img.onerror = () => {
+        if (!triedFallback) {
+          triedFallback = true;
+          statusLine.textContent = '⏳ เซิร์ฟเวอร์ภาพกำลังประมวลผล กำลังลองเชื่อมต่ออีกครั้ง...';
+          setTimeout(() => { img.src = fallbackUrl; }, 1800);
+        } else if (retryCount < 2) {
+          retryCount++;
+          statusLine.textContent = `⏳ กำลังเรนเดอร์ภาพ (รอบที่ ${retryCount + 1})...`;
+          setTimeout(() => {
+            img.src = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&seed=${seed + retryCount + 5}&nologo=true`;
+          }, 2500);
+        } else {
+          statusLine.className = 'mb-1 text-xs text-rose-400';
+          statusLine.textContent = '⚠️ ระบบสร้างภาพภายนอกกำลังมีผู้ใช้งานหนาแน่นชั่วคราว กรุณากดปุ่ม "ลองสร้างใหม่" ด้านล่าง';
+          retryBtn.classList.remove('hidden');
+        }
+      };
+
+      imgWrap.appendChild(img);
+      card.appendChild(imgWrap);
+
+      const footer = document.createElement('div');
+      footer.className = 'mt-2 flex items-center justify-between gap-2 text-[11px]';
+
+      const promptCaption = document.createElement('span');
+      promptCaption.className = 'truncate text-neutral-500 max-w-[180px]';
+      promptCaption.title = englishPrompt;
+      promptCaption.textContent = `Prompt: ${englishPrompt}`;
+      footer.appendChild(promptCaption);
+
+      const btnGroup = document.createElement('div');
+      btnGroup.className = 'flex items-center gap-1.5';
+
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'hidden rounded-lg bg-amber-600 px-2.5 py-1 font-semibold text-white hover:bg-amber-500';
+      retryBtn.textContent = '🔄 ลองสร้างใหม่';
+      retryBtn.onclick = () => {
+        retryBtn.classList.add('hidden');
+        triedFallback = false;
+        retryCount = 0;
+        statusLine.className = 'mb-2 text-xs text-amber-300';
+        statusLine.textContent = '🎨 กำลังวาดภาพใหม่...';
+        img.src = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${dims.width}&height=${dims.height}&seed=${Math.floor(Math.random() * 999999)}&nologo=true`;
+      };
+
+      const dlBtn = document.createElement('a');
+      dlBtn.href = primaryUrl;
+      dlBtn.target = '_blank';
+      dlBtn.download = `ai-art-${seed}.jpg`;
+      dlBtn.className = 'hidden rounded-lg bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-500';
+      dlBtn.textContent = '⬇ เปิด/บันทึกรูป';
+
+      btnGroup.appendChild(retryBtn);
+      btnGroup.appendChild(dlBtn);
+      footer.appendChild(btnGroup);
+      card.appendChild(footer);
+
+      row.appendChild(card);
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+
+      img.src = primaryUrl;
     }
 
     // =========================================================
-    // 11. เชื่อมต่อ Edge Function
+    // 10. ส่งข้อความ + แนบหลายไฟล์ + ประสานงาน 3 คน + หักเหรียญ
     // =========================================================
-    async function generateAIReply(userText, botFriend, attachmentsList, dbTargetFriendId, dbMessageContent) {
-      const userParts = [];
-      const list = Array.isArray(attachmentsList) ? attachmentsList : [];
+    function buildStyleInstructionText() {
+      const styleMap = {
+        balanced: 'ตอบอย่างเป็นธรรมชาติ ชัดเจน ครบถ้วน และเป็นกันเอง',
+        concise: 'ตอบแบบกระชับ ตรงประเด็นที่สุด เน้นสรุปเป็นข้อสั้นๆ ไม่ยืดเยื้อ',
+        detailed: 'ตอบแบบละเอียดเชิงลึก อธิบายเหตุผลและขั้นตอนอย่างครบถ้วนสมบูรณ์',
+        creative: 'ตอบด้วยไอเดียสร้างสรรค์ สนุกสนาน มีมุมมองแปลกใหม่น่าตื่นเต้น'
+      };
+      const baseStyle = styleMap[userSettings.responseStyle] || styleMap.balanced;
+      const custom = userSettings.customInstruction ? `\nคำสั่งเพิ่มเติมจากผู้ใช้: ${userSettings.customInstruction}` : '';
+      return `\n[สไตล์การตอบที่ผู้ใช้ต้องการ]: ${baseStyle}${custom}`;
+    }
 
-      for (const att of list) {
-        if (att && att.base64) {
-          userParts.push({ inlineData: { mimeType: att.mimeType, data: att.base64 } });
-        }
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedFriend || !currentUser || !sb) return;
+
+      const text = msgInput.value.trim();
+      const attachmentsToSend = [...currentAttachments];
+      if (!text && attachmentsToSend.length === 0) return;
+
+      const errBox = document.getElementById('chat-error');
+      errBox.classList.add('hidden');
+      msgInput.value = '';
+      currentAttachments = [];
+      renderAttachmentPreviews();
+      chatSubmitBtn.disabled = true;
+
+      let displayUserText = text;
+      if (!displayUserText && attachmentsToSend.length > 0) {
+        displayUserText = `[แนบไฟล์ ${attachmentsToSend.length} รายการ: ${attachmentsToSend.map(a => a.name).join(', ')}]`;
       }
 
-      const effectiveText = botFriend.isVirtualGroup && userText && !userText.includes('ให้ทีม')
-        ? `ให้ทีมช่วยกันวางแผนและดำเนินการเรื่อง: ${userText}`
-        : userText;
-
-      const fileNamesSummary = list.map((a) => a.name).join(', ');
-      const promptText = effectiveText
-        || (list.length > 0 ? `ช่วยวิเคราะห์ไฟล์ทั้ง ${list.length} รายการนี้ (${fileNamesSummary}) ให้หน่อย` : 'สวัสดี');
-      userParts.push({ text: promptText });
-
-      const requestContents = [
-        ...chatHistoryForAI.slice(-8),
-        { role: 'user', parts: userParts }
-      ];
-
-      chatHistoryForAI.push({
-        role: 'user',
-        parts: [{ text: list.length > 0 ? `[แนบ ${list.length} ไฟล์: ${fileNamesSummary}] ${promptText}` : promptText }]
-      });
-      if (chatHistoryForAI.length > 10) chatHistoryForAI = chatHistoryForAI.slice(-10);
-
-      const effectiveSettings = botFriend.isVirtualGroup
-        ? { ...userSettings, autoTeamCollab: true }
-        : userSettings;
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 120000);
+      renderMessage({ sender_type: 'user', content: displayUserText }, attachmentsToSend);
+      showTyping(selectedFriend.is_group ? 'ทีมผู้ช่วยกำลังประสานงาน...' : `${selectedFriend.name} กำลังคิด...`);
 
       try {
-        const { data: sessionData } = await sb.auth.getSession();
-        const accessToken = sessionData?.session?.access_token || SUPABASE_ANON_KEY;
+        const { data: newBalance, error: coinErr } = await sb.rpc('spend_coins', {
+          p_amount: MESSAGE_COST,
+          p_note: `ส่งข้อความถึง ${selectedFriend.name}`
+        });
 
-        const res = await fetch(`${SUPABASE_URL}/functions/v1/${EDGE_FUNCTION_NAME}`, {
+        if (coinErr) {
+          removeTyping();
+          errBox.textContent = coinErr.message.includes('INSUFFICIENT_COINS')
+            ? 'เหรียญของคุณไม่พอ (ต้องใช้ 2 เหรียญ) กรุณากดปุ่ม "+ เติมเหรียญ" ด้านบน'
+            : `เกิดข้อผิดพลาดในการหักเหรียญ: ${coinErr.message}`;
+          errBox.classList.remove('hidden');
+          chatSubmitBtn.disabled = false;
+          return;
+        }
+        updateBalanceUI(newBalance);
+
+        const attachmentSummary = attachmentsToSend.length > 0
+          ? ` [แนบ ${attachmentsToSend.length} ไฟล์: ${attachmentsToSend.map(a => a.name).join(', ')}]`
+          : '';
+        const savedUserContent = (text || 'ช่วยวิเคราะห์ไฟล์ที่แนบมานี้หน่อย') + attachmentSummary;
+
+        const { data: insertedUserMsg } = await sb
+          .from('messages')
+          .insert({
+            user_id: currentUser.id,
+            friend_id: selectedFriend.id,
+            sender_type: 'user',
+            content: savedUserContent
+          })
+          .select('id')
+          .single();
+
+        if (insertedUserMsg) {
+          const lastUserRow = document.querySelector('#messages-box > div:last-of-type');
+          if (lastUserRow && !lastUserRow.id) lastUserRow.setAttribute('data-msg-id', insertedUserMsg.id);
+        }
+
+        const promptTextForAI = text || 'ช่วยดูและวิเคราะห์ไฟล์ทั้งหมดที่แนบมานี้อย่างละเอียด';
+        chatHistoryForAI.push({ role: 'user', content: promptTextForAI });
+
+        const isImageRequest = attachmentsToSend.length === 0 && detectImageGenIntent(promptTextForAI);
+        if (isImageRequest) {
+          const now = Date.now();
+          if (now - lastImageGenTime < 4000) {
+            await new Promise(r => setTimeout(r, 4000 - (now - lastImageGenTime)));
+          }
+          lastImageGenTime = Date.now();
+
+          const englishPrompt = await extractImagePromptWithAI(promptTextForAI, chatHistoryForAI);
+          removeTyping();
+
+          const responderName = selectedFriend.is_group ? 'เจ๊ปุ๊ก' : selectedFriend.name;
+          renderGeneratedImageCard(englishPrompt, promptTextForAI, responderName);
+          playNotificationTone();
+
+          const savedReplyText = `🎨 สร้างรูปภาพตามคำสั่ง "${promptTextForAI}" เรียบร้อยแล้ว (Prompt: ${englishPrompt})`;
+          await sb.from('messages').insert({
+            user_id: currentUser.id,
+            friend_id: selectedFriend.id,
+            sender_type: 'ai',
+            sender_name: responderName,
+            content: savedReplyText
+          });
+
+          chatHistoryForAI.push({ role: 'assistant', content: `[${responderName}]: ${savedReplyText}` });
+          chatSubmitBtn.disabled = false;
+          msgInput.focus();
+          return;
+        }
+
+        const isTeamCollabMode = selectedFriend.is_group || detectTeamCollaborationIntent(promptTextForAI);
+        const isWebSearchMode = detectWebSearchIntent(promptTextForAI);
+
+        if (isTeamCollabMode && !selectedFriend.is_group) {
+          removeTyping();
+          showTyping('🤝 เรียกประชุมทีม พี่วิน • เจ๊ปุ๊ก • น้องมะลิ ช่วยกันทำงาน...');
+        } else if (isWebSearchMode) {
+          removeTyping();
+          showTyping('🌐 กำลังค้นหาข้อมูลล่าสุดจากอินเทอร์เน็ต...');
+        }
+
+        const fileCapInstruction = `
+[ความสามารถพิเศษในการสร้างไฟล์และเว็บแอป]:
+หากผู้ใช้ขอให้สร้างไฟล์เอกสาร ตารางข้อมูล Excel/CSV หรือสร้างเว็บแอป/โค้ด HTML ให้คุณสร้างเนื้อหาฉบับสมบูรณ์ 100% ใช้งานได้จริงทันที แล้วครอบด้วยแท็กพิเศษนี้ท้ายคำตอบเสมอ:
+- กรณีสร้างเว็บแอป/หน้าเว็บ HTML:
+[DOWNLOAD_FILE:index.html:text/html]
+<!DOCTYPE html>
+...โค้ด HTML/CSS/JS ฉบับเต็มที่เปิดใช้งานได้ทันที...
+[/DOWNLOAD_FILE]
+- กรณีสร้างตารางข้อมูล/Excel CSV:
+[DOWNLOAD_FILE:data.csv:text/csv]
+หัวคอลัมน์1,หัวคอลัมน์2
+ข้อมูล1,ข้อมูล2
+[/DOWNLOAD_FILE]
+`;
+
+        const systemPrompt = isTeamCollabMode
+          ? `นี่คือโหมด "ประสานงานทีมผู้ช่วยส่วนตัว AI ทั้ง 3 คนร่วมกัน" (Multi-Agent Collaboration) เพื่อช่วยผู้ใช้คนสำคัญให้สำเร็จอย่างมืออาชีพ:
+สมาชิกในทีมประกอบด้วย:
+1. "พี่วิน" (นักวางแผนกลยุทธ์ โครงสร้างระบบ การเงิน และเขียนโค้ด — สุขุม รอบคอบ เป็นขั้นเป็นตอน)
+2. "เจ๊ปุ๊ก" (ครีเอทีฟ การตลาด ไอเดียไวรัล คอนเทนต์ — สนุก มีพลัง คิดนอกกรอบ)
+3. "น้องมะลิ" (เลขาส่วนตัว สรุปข้อมูล จัดทำเอกสาร ไฟล์ CSV/HTML และเช็กลิสต์ — สุภาพ เรียบร้อย ใส่ใจรายละเอียด)
+
+กฎการทำงานร่วมกัน:
+- ให้วิเคราะห์โจทย์ของผู้ใช้ แล้วแบ่งหน้าที่กันตอบอย่างชัดเจนเป็นธรรมชาติ ขึ้นต้นแต่ละย่อหน้าของแต่ละคนด้วย [ชื่อผู้ช่วย]: เช่น
+[พี่วิน]: (วางแผนโครงสร้าง/ขั้นตอนหลัก/งบประมาณ)
+[เจ๊ปุ๊ก]: (เสนอไอเดียสร้างสรรค์/จุดขาย/การสื่อสาร)
+[น้องมะลิ]: (สรุปเป็น Action Plan เช็กลิสต์ หรือสร้างไฟล์ผลงานให้พร้อมใช้ทันที)
+- ห้ามพูดซ้ำกัน แต่ละคนต้องต่อยอดงานจากเพื่อนร่วมทีมให้สมบูรณ์ขึ้น${buildStyleInstructionText()}${fileCapInstruction}`
+          : `คุณชื่อ "${selectedFriend.name}" บทบาทคือ "${selectedFriend.role_title}" บุคลิกของคุณคือ: ${selectedFriend.personality}
+ให้ตอบกลับในฐานะผู้ช่วยส่วนตัวคนสนิทที่เป็นธรรมชาติ อบอุ่น ฉลาดหลักแหลม และช่วยแก้ปัญหาได้จริง${buildStyleInstructionText()}${fileCapInstruction}`;
+
+        const apiAttachments = attachmentsToSend.map(a => ({
+          name: a.name,
+          mimeType: a.mimeType,
+          base64: a.base64
+        }));
+
+        const aiRes = await fetch(`${SUPABASE_URL}/functions/v1/${EDGE_FUNCTION_NAME}`, {
           method: 'POST',
-          signal: controller.signal,
           headers: {
             'Content-Type': 'application/json',
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${accessToken}`
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'apikey': SUPABASE_ANON_KEY
           },
           body: JSON.stringify({
-            friendName: botFriend.isVirtualGroup ? 'น้องมะลิ' : botFriend.display_name,
-            friendId: dbTargetFriendId,
-            userMessageContent: dbMessageContent,
-            contents: requestContents,
-            userSettings: effectiveSettings
+            systemPrompt,
+            messages: chatHistoryForAI.slice(-10),
+            attachments: apiAttachments,
+            enableWebSearch: isWebSearchMode
           })
         });
 
-        clearTimeout(timeoutId);
+        const aiData = await aiRes.json();
+        removeTyping();
 
-        const textBody = await res.text();
-        let data = {};
-        try { data = JSON.parse(textBody); } catch (_) {
-          return {
-            isError: true,
-            text: `ขออภัยค่ะ เซิร์ฟเวอร์ตอบกลับผิดรูปแบบ (HTTP ${res.status}): ${textBody.slice(0, 100)}`
-          };
+        if (!aiRes.ok || aiData.error) {
+          throw new Error(aiData.error || 'AI ไม่สามารถตอบกลับได้ในขณะนี้');
         }
 
-        if (!res.ok || data?.isError) {
-          return {
-            isError: true,
-            code: data?.code,
-            refunded: Boolean(data?.refunded),
-            newBalance: typeof data?.newBalance === 'number' ? data.newBalance : null,
-            text: data?.error || data?.message || `HTTP ${res.status}`
-          };
-        }
+        const rawReply = aiData.reply || '...';
+        playNotificationTone();
 
-        const replyText = data?.reply || 'เรียบร้อยแล้วค่ะ!';
-        chatHistoryForAI.push({ role: 'model', parts: [{ text: replyText }] });
-
-        const generatedImageUrl = data?.imageUrl
-          ? data.imageUrl
-          : (data?.imageBase64 ? `data:${data.imageMimeType || 'image/png'};base64,${data.imageBase64}` : null);
-
-        return {
-          isError: false,
-          text: replyText,
-          generatedImageUrl,
-          agentSteps: data?.agentSteps || [],
-          sources: data?.sources || [],
-          newBalance: typeof data?.newBalance === 'number' ? data.newBalance : null
-        };
-      } catch (err) {
-        clearTimeout(timeoutId);
-        if (err.name === 'AbortError') {
-          return { isError: true, text: 'ขออภัยค่ะ เชื่อมต่อเซิร์ฟเวอร์ AI นานเกินไป (เกิน 2 นาที)' };
-        }
-        return { isError: true, text: `เชื่อมต่อ Edge Function ไม่สำเร็จ (${err.message || String(err)})` };
-      }
-    }
-
-    chatForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (!sb || chatSubmitBtn.disabled) return;
-
-      const errBox = document.getElementById('chat-error');
-      const rawText = msgInput.value.trim();
-      const attachmentsToSend = [...currentAttachments];
-
-      if (!rawText && attachmentsToSend.length === 0) return;
-      if (!selectedFriend) {
-        errBox.textContent = 'ยังไม่ได้เลือกผู้ช่วยส่วนตัว';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      const dbTargetFriendId = getRealFriendIdForDB(selectedFriend);
-
-      const isTeamCmd = selectedFriend.isVirtualGroup || (userSettings.autoTeamCollab && [
-        "ให้ทีม", "ช่วยกัน", "ประสานงาน", "ประชุมทีม", "ร่วมมือกัน",
-        "ส่งต่องาน", "ทั้ง 3 คน", "ทั้งสามคน", "team", "วางแผนและสร้าง",
-        "ทำโปรเจกต์", "สร้างแคมเปญ", "วางแผนธุรกิจ"
-      ].some((t) => rawText.toLowerCase().includes(t)));
-
-      const isImgCmd = attachmentsToSend.length === 0 && !isTeamCmd && [
-        "สร้างรูป", "สร้างภาพ", "สร้างไฟล์รูป", "ทำรูป", "ทำภาพ",
-        "วาดรูป", "วาดภาพ", "เจนรูป", "เจนภาพ", "gen รูป", "gen ภาพ",
-        "ออกแบบโลโก้", "สร้างโลโก้", "วาดโลโก้"
-      ].some((t) => rawText.toLowerCase().includes(t));
-
-      if (isImgCmd) {
-        const elapsedSec = Math.floor((Date.now() - lastImageGenTime) / 1000);
-        if (elapsedSec < 45) {
-          errBox.textContent = `⏳ ระบบสร้างภาพฟรีจำกัด 1 รูปทุก 45 วินาที กรุณารออีก ${45 - elapsedSec} วินาทีแล้วกดส่งอีกครั้ง (ยังไม่หักเหรียญ)`;
-          errBox.classList.remove('hidden');
-          return;
-        }
-        lastImageGenTime = Date.now();
-      }
-
-      const attachmentHeader = attachmentsToSend.length > 0
-        ? `[แนบ ${attachmentsToSend.length} ไฟล์: ${attachmentsToSend.map((a) => a.name).join(', ')}]`
-        : '';
-
-      const dbMessageContent = attachmentHeader
-        ? (rawText ? `${attachmentHeader}\n${rawText}` : attachmentHeader)
-        : rawText;
-
-      errBox.classList.add('hidden');
-      chatSubmitBtn.disabled = true;
-      chatSubmitBtn.textContent = 'กำลังส่ง...';
-
-      const tempUserMsgId = `local-user-${Date.now()}`;
-      renderMessage(
-        {
-          id: tempUserMsgId,
-          sender_id: currentUser.id,
-          content: dbMessageContent,
-          coins_charged: MESSAGE_COST
-        },
-        { localAttachments: attachmentsToSend, isPendingUserMsg: true }
-      );
-      msgInput.value = '';
-      clearAttachments();
-
-      try {
-        const activeChatTarget = selectedFriend;
-        const persona = getPersonaConfig(activeChatTarget);
-        if (persona.isAI) {
-          const friendName = activeChatTarget.display_name || 'AI';
-          const typingId = `typing-${Date.now()}`;
+        if (userSettings.showTrace && Array.isArray(aiData.agentTrace) && aiData.agentTrace.length > 0) {
           const box = document.getElementById('messages-box');
+          const traceDiv = document.createElement('div');
+          traceDiv.className = 'my-1 px-2 text-[10px] text-neutral-500 italic';
+          traceDiv.textContent = `🔍 ขั้นตอนการทำงาน: ${aiData.agentTrace.join(' → ')}`;
+          box.appendChild(traceDiv);
+        }
 
-          const typingDiv = document.createElement('div');
-          typingDiv.id = typingId;
-          typingDiv.className = 'msg-animate flex items-center gap-2.5 rounded-2xl border border-purple-500/30 bg-neutral-900/90 px-4 py-2.5 text-xs text-purple-300 shadow-md w-fit max-w-[85%]';
-          typingDiv.innerHTML = `
-            <span class="flex items-center gap-1 text-emerald-400">
-              <span class="typing-dot"></span>
-              <span class="typing-dot"></span>
-              <span class="typing-dot"></span>
-            </span>
-            <span>${
-              isTeamCmd
-                ? 'ทีมผู้ช่วยทั้ง 3 คน (พี่วิน → เจ๊ปุ๊ก → น้องมะลิ) กำลังประสานงาน...'
-                : `${escapeHtml(friendName)} กำลังคิดคำตอบ...`
-            }</span>
-          `;
-          box.appendChild(typingDiv);
-          box.scrollTop = box.scrollHeight;
+        const lines = rawReply.split('\n').filter(line => line.trim() !== '');
+        const groupReplies = [];
 
-          const aiResult = await generateAIReply(
-            rawText,
-            activeChatTarget,
-            attachmentsToSend,
-            dbTargetFriendId,
-            dbMessageContent
-          );
-          document.getElementById(typingId)?.remove();
+        if (isTeamCollabMode) {
+          let currentSender = 'พี่วิน';
+          let currentBuffer = [];
 
-          if (typeof aiResult.newBalance === 'number') {
-            updateBalanceUI(aiResult.newBalance);
-          }
-
-          if (aiResult.isError) {
-            if (aiResult.code === 'INSUFFICIENT_COINS') {
-              document.getElementById(tempUserMsgId)?.remove();
-              errBox.textContent = 'เหรียญไม่เพียงพอ กรุณาเติมเหรียญก่อนส่งข้อความ';
-              errBox.classList.remove('hidden');
-              return;
-            }
-
-            const refundNotice = aiResult.refunded
-              ? `\n\n💰 ระบบได้คืน ${MESSAGE_COST} เหรียญเข้ากระเป๋าให้เรียบร้อยแล้วค่ะ`
-              : '';
-
-            renderMessage(
-              {
-                id: `err-${Date.now()}`,
-                sender_id: dbTargetFriendId,
-                content: `ขออภัยค่ะ ระบบ AI ขัดข้อง (${aiResult.text})${refundNotice}`,
-                coins_charged: 0
-              },
-              { isErrorNotice: true }
-            );
-            return;
-          }
-
-          playNotificationTone();
-          const isViewingThisChat =
-        selectedFriend &&
-        (selectedFriend.id === activeChatTarget.id ||
-          getRealFriendIdForDB(selectedFriend) === dbTargetFriendId) &&
-        document.visibilityState === "visible";
-
-      showInAppNotificationBanner({
-        title: `${activeChatTarget.display_name || "ผู้ช่วย AI"} ตอบกลับแล้ว`,
-        body: aiResult.text,
-        avatarUrl: getBotAvatarUrl(activeChatTarget),
-        targetFriend: activeChatTarget,
-        incrementBadge: !isViewingThisChat,
-      });
-          
-          const teamSplits = isTeamCmd ? splitTeamGroupMessages(aiResult.text) : null;
-          if (teamSplits && teamSplits.length > 0) {
-            teamSplits.forEach((part, idx) => {
-              const isLast = idx === teamSplits.length - 1;
-              renderMessage(
-                {
-                  id: `team-${Date.now()}-${idx}`,
-                  sender_id: dbTargetFriendId,
-                  content: part.text,
-                  coins_charged: 0
-                },
-                {
-                  customSpeakerName: part.speakerName,
-                  customSpeakerEmoji: part.emoji,
-                  customSpeakerAvatar: getMemberAvatarByKeyword(part.matchKey),
-                  customSpeakerBadgeClass: part.badgeClass,
-                  generatedImageUrl: isLast ? aiResult.generatedImageUrl : null,
-                  agentSteps: idx === 0 ? aiResult.agentSteps : [],
-                  sources: isLast ? aiResult.sources : []
-                }
-              );
-            });
-          } else {
-            renderMessage(
-              {
-                id: `ai-${Date.now()}`,
-                sender_id: dbTargetFriendId,
-                content: aiResult.text,
-                coins_charged: 0
-              },
-              {
-                generatedImageUrl: aiResult.generatedImageUrl,
-                agentSteps: aiResult.agentSteps,
-                sources: aiResult.sources
+          for (const line of lines) {
+            const match = line.match(/^\[(พี่วิน|เจ๊ปุ๊ก|น้องมะลิ)\]\s*:?\s*(.*)/);
+            if (match) {
+              if (currentBuffer.length > 0) {
+                groupReplies.push({ sender: currentSender, text: currentBuffer.join('\n').trim() });
               }
-            );
+              currentSender = match[1];
+              currentBuffer = match[2] ? [match[2]] : [];
+            } else {
+              currentBuffer.push(line);
+            }
+          }
+          if (currentBuffer.length > 0) {
+            groupReplies.push({ sender: currentSender, text: currentBuffer.join('\n').trim() });
+          }
+        }
+
+        if (isTeamCollabMode && groupReplies.length > 1) {
+          for (const item of groupReplies) {
+            if (!item.text) continue;
+            await sb.from('messages').insert({
+              user_id: currentUser.id,
+              friend_id: selectedFriend.id,
+              sender_type: 'ai',
+              sender_name: item.sender,
+              content: item.text
+            });
+            chatHistoryForAI.push({ role: 'assistant', content: `[${item.sender}]: ${item.text}` });
+          }
+          const lastItem = groupReplies[groupReplies.length - 1];
+          if (document.hidden || !document.hasFocus()) {
+            showInAppNotificationBanner({
+              title: `ทีมผู้ช่วย (${groupReplies.length} ข้อความ) ตอบกลับแล้ว`,
+              body: lastItem ? `${lastItem.sender}: ${lastItem.text}` : rawReply,
+              avatarUrl: getBotAvatarBySenderName(lastItem?.sender) || getBotAvatarUrl(selectedFriend),
+              targetFriend: selectedFriend,
+              incrementBadge: true,
+            });
+          }
+        } else {
+          const cleanSingleReply = rawReply.replace(/^\[(พี่วิน|เจ๊ปุ๊ก|น้องมะลิ)\]\s*:?\s*/, '');
+          const senderName = selectedFriend.is_group ? 'พี่วิน' : selectedFriend.name;
+          await sb.from('messages').insert({
+            user_id: currentUser.id,
+            friend_id: selectedFriend.id,
+            sender_type: 'ai',
+            sender_name: senderName,
+            content: cleanSingleReply
+          });
+          chatHistoryForAI.push({ role: 'assistant', content: cleanSingleReply });
+          if (document.hidden || !document.hasFocus()) {
+            showInAppNotificationBanner({
+              title: `${senderName} ตอบกลับแล้ว`,
+              body: cleanSingleReply,
+              avatarUrl: getBotAvatarBySenderName(senderName) || getBotAvatarUrl(selectedFriend),
+              targetFriend: selectedFriend,
+              incrementBadge: true,
+            });
           }
         }
       } catch (err) {
-        errBox.textContent = `เกิดข้อผิดพลาด: ${err.message || err}`;
+        removeTyping();
+        errBox.textContent = `เกิดข้อผิดพลาด: ${err.message}`;
         errBox.classList.remove('hidden');
       } finally {
         chatSubmitBtn.disabled = false;
-        chatSubmitBtn.textContent = `ส่ง (${MESSAGE_COST})`;
+        msgInput.focus();
       }
     });
+
+    // =========================================================
+    // 11. ตรวจสอบ Session อัตโนมัติเมื่อเปิดหน้าเว็บ
+    // =========================================================
+    (async () => {
+      applyUserAvatarToUI();
+      syncSoundIconUI();
+      if (!sb) return;
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        await initApp(session.user);
+      }
+    })();
   </script>
 </body>
 </html>
