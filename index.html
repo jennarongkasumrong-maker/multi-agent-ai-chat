@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ระบบผู้ช่วยส่วนตัว Multi-Agent AI</title>
+  <title>ผู้ช่วยส่วนตัว Multi-Agent AI</title>
 
   <!-- PWA & Mobile App Meta -->
   <meta name="theme-color" content="#09090b" />
@@ -113,6 +113,7 @@
     body.light-theme #chat-screen { background-color: #f4f4f5 !important; }
     body.light-theme aside,
     body.light-theme header,
+    body.light-theme nav,
     body.light-theme #messages-box,
     body.light-theme .bg-neutral-900,
     body.light-theme .bg-neutral-900\/90,
@@ -188,7 +189,7 @@
   </div>
 
   <!-- =========================================================
-       หน้าหลักห้องแชท (CHAT SCREEN)
+       หน้าหลักห้องแชท (CHAT SCREEN - รองรับ PC + มือถือ)
        ========================================================= -->
   <div id="chat-screen" class="hidden h-[100dvh] w-full overflow-hidden">
 
@@ -238,12 +239,13 @@
       </div>
     </aside>
 
-    <!-- แถบรายชื่อห้องแชท (Desktop Sidebar) -->
-    <aside class="hidden md:flex w-72 shrink-0 flex-col border-r border-neutral-800 bg-neutral-900/95">
+    <!-- แถบรายชื่อห้องแชท (PC แสดงตลอด / มือถือเปิดเป็นลิ้นชักเต็มพื้นที่ได้) -->
+    <aside id="friends-sidebar"
+      class="hidden md:flex w-72 shrink-0 flex-col border-r border-neutral-800 bg-neutral-900/95">
       <div class="border-b border-neutral-800 p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <h2 class="text-sm font-extrabold text-white">ห้องแชทผู้ช่วย</h2>
+            <h2 class="text-sm font-extrabold text-white">แชท & ผู้ช่วย</h2>
             <span id="badge-friends-count"
               class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">0</span>
           </div>
@@ -257,11 +259,25 @@
               <span>🪙</span>
               <span id="coin-balance">0 เหรียญ</span>
             </button>
+            <button id="mobile-close-sidebar-btn" type="button" title="ปิดรายชื่อ"
+              class="md:hidden rounded-lg border border-neutral-700 bg-neutral-800 px-2 py-1 text-[10px] text-neutral-300 hover:text-white">
+              ✕
+            </button>
           </div>
         </div>
 
-        <input id="room-filter-input" type="text" placeholder="ค้นหาชื่อผู้ช่วยหรือความสามารถ..."
+        <input id="room-filter-input" type="text" placeholder="ค้นหาข้อความและห้องแชท..."
           class="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:border-emerald-500 focus:outline-none" />
+
+        <!-- ทางลัด Keep Memo สไตล์ PC / มือถือ -->
+        <button id="sidebar-keep-shortcut" type="button"
+          class="flex w-full items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-3 py-2 text-left transition hover:bg-emerald-950/35">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-sm text-neutral-950 font-bold">🔖</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-emerald-300 truncate">Keep Memo</p>
+            <p class="text-[10px] text-neutral-400 truncate">บันทึกช่วยจำ & โน้ตสำคัญ</p>
+          </div>
+        </button>
 
         <div class="flex border-b border-neutral-800 text-[11px] font-semibold">
           <button type="button" data-cat="all"
@@ -278,15 +294,19 @@
 
     <!-- พื้นที่แชทหลัก (Main Chat Area) -->
     <main class="flex min-w-0 flex-1 flex-col bg-neutral-950">
-      <!-- แถบบนสำหรับมือถือ -->
+      <!-- แถบบนด่วนสำหรับมือถือ -->
       <div class="flex md:hidden items-center justify-between gap-2 border-b border-neutral-800 bg-neutral-900 px-3 py-1.5">
         <div id="friends-bar" class="hidden"></div>
-        <span class="text-[11px] text-neutral-400">กด <strong class="text-emerald-400">👥</strong> ข้างช่องพิมพ์เพื่อสลับผู้ช่วย</span>
+        <button id="mobile-open-chats-top-btn" type="button"
+          class="flex items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-neutral-700">
+          <span>💬</span><span>รายชื่อห้องแชท</span>
+        </button>
         <button id="mobile-coin-pill" type="button" onclick="document.getElementById('topup-btn').click()"
           class="shrink-0 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-300">
           🪙 0
         </button>
-      </div><!-- Header ห้องแชท -->
+      </div>
+      <!-- Header ห้องแชท -->
       <header class="relative flex items-center justify-between border-b border-neutral-800 bg-neutral-900/90 px-4 py-2.5 backdrop-blur-md">
         <div class="flex min-w-0 items-center gap-3">
           <div id="active-chat-avatar"
@@ -494,6 +514,31 @@
           </button>
         </form>
       </div>
+
+      <!-- แถบนำทางด้านล่างสำหรับมือถือ (Mobile Bottom Nav) -->
+      <nav id="mobile-bottom-nav"
+        class="flex md:hidden h-12 shrink-0 items-center justify-around border-t border-neutral-800 bg-neutral-950/95 text-[10px] font-semibold">
+        <button type="button" data-mview="home"
+          class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-neutral-400 hover:text-white">
+          <span class="text-sm">🏠</span>
+          <span>หน้าหลัก</span>
+        </button>
+        <button type="button" data-mview="chats"
+          class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-emerald-400">
+          <span class="text-sm">💬</span>
+          <span>แชท</span>
+        </button>
+        <button type="button" data-mview="keep"
+          class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-neutral-400 hover:text-white">
+          <span class="text-sm">🔖</span>
+          <span>Keep</span>
+        </button>
+        <button type="button" data-mview="wallet"
+          class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-neutral-400 hover:text-white">
+          <span class="text-sm">🪙</span>
+          <span>เหรียญ</span>
+        </button>
+      </nav>
     </main>
   </div>
 
@@ -753,7 +798,8 @@
         <p class="py-6 text-center text-neutral-400">กำลังโหลดประวัติ...</p>
       </div>
     </div>
-  </div><script>
+  </div>
+  <script>
     // =========================================================
     // 0. ระบบสลับธีม Dark Mode / Light Mode
     // =========================================================
@@ -1047,6 +1093,11 @@
     const msgInput = document.getElementById('msg-input');
     const chatSubmitBtn = chatForm.querySelector('button[type="submit"]');
 
+    const friendsSidebar = document.getElementById('friends-sidebar');
+    const mobileOpenChatsTopBtn = document.getElementById('mobile-open-chats-top-btn');
+    const mobileCloseSidebarBtn = document.getElementById('mobile-close-sidebar-btn');
+    const sidebarKeepShortcut = document.getElementById('sidebar-keep-shortcut');
+
     const railProfileBtn = document.getElementById('rail-profile-btn');
     const railUserAvatar = document.getElementById('rail-user-avatar');
     const railUserFallback = document.getElementById('rail-user-fallback');
@@ -1124,6 +1175,62 @@
     const attachmentList = document.getElementById('attachment-list');
     const attachmentCountLabel = document.getElementById('attachment-count-label');
     const removeAllAttachmentsBtn = document.getElementById('remove-all-attachments-btn');
+
+    // =========================================================
+    // 2.1 จัดการมุมมองมือถือ (Mobile Sidebar & Bottom Nav)
+    // =========================================================
+    function setMobileBottomTabActive(view) {
+      document.querySelectorAll('.mnav-btn').forEach((b) => {
+        const active = b.dataset.mview === view;
+        b.classList.toggle('text-emerald-400', active);
+        b.classList.toggle('text-neutral-400', !active);
+      });
+    }
+
+    function openMobileSidebar() {
+      if (!friendsSidebar || window.innerWidth >= 768) return;
+      friendsSidebar.classList.remove('hidden');
+      friendsSidebar.classList.add('flex', 'fixed', 'top-0', 'bottom-12', 'left-14', 'right-0', 'z-40', 'w-auto');
+      setMobileBottomTabActive('chats');
+    }
+
+    function closeMobileSidebar() {
+      if (!friendsSidebar) return;
+      friendsSidebar.classList.remove('flex', 'fixed', 'top-0', 'bottom-12', 'left-14', 'right-0', 'z-40', 'w-auto');
+      friendsSidebar.classList.add('hidden');
+    }
+
+    if (mobileOpenChatsTopBtn) mobileOpenChatsTopBtn.addEventListener('click', openMobileSidebar);
+    if (mobileCloseSidebarBtn) mobileCloseSidebarBtn.addEventListener('click', closeMobileSidebar);
+    if (sidebarKeepShortcut) sidebarKeepShortcut.addEventListener('click', openKeepModal);
+
+    document.querySelectorAll('.mnav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.mview;
+        setMobileBottomTabActive(view);
+
+        if (view === 'keep') {
+          closeMobileSidebar();
+          openKeepModal();
+          return;
+        }
+        if (view === 'wallet') {
+          closeMobileSidebar();
+          topupBtn.click();
+          return;
+        }
+        if (view === 'home') {
+          closeMobileSidebar();
+          openSettingsModal('tab-profile');
+          return;
+        }
+        if (view === 'chats' && window.innerWidth < 768) {
+          const isOpen = friendsSidebar && !friendsSidebar.classList.contains('hidden');
+          if (isOpen) closeMobileSidebar();
+          else openMobileSidebar();
+        }
+      });
+    });
 
     // =========================================================
     // 3. จัดการเมนู Header (⋮), เมนูผู้ช่วย (👥) และแท็บหมวดหมู่
@@ -2634,6 +2741,8 @@
 
     async function selectFriend(friend) {
       selectedFriend = friend;
+      closeMobileSidebar();
+      setMobileBottomTabActive('chats');
       chatHistoryForAI = [];
       clearAttachments();
       updateActiveFriendButton(friend.id);
