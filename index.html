@@ -3,13 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AI ผู้ช่วยส่วนตัว" />
   <title>ผู้ช่วยส่วนตัว Agent AI</title>
   <link id="pwa-manifest-link" rel="manifest" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" />
+
+  <!-- ฟอนต์ภาษาไทยพรีเมียม IBM Plex Sans Thai & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19,29 +24,113 @@
 
   <style>
     * { box-sizing: border-box; }
-    body { background-color: #0a0a0a; color: #f5f5f5; font-family: system-ui, -apple-system, sans-serif; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #333; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #555; }
+    body {
+      font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    .md-content p { margin-bottom: 0.5rem; line-height: 1.6; }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(113, 113, 122, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.55); }
+
+    /* Ambient Glow พื้นหลัง */
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.14), transparent 42%);
+    }
+
+    /* Animation ข้อความเด้งเข้า */
+    @keyframes msgPopIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-animate { animation: msgPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Typing Indicator Dots */
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+    .typing-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      animation: bounceDot 1.3s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+    /* Markdown Styles */
+    .md-content p { margin-bottom: 0.5rem; line-height: 1.65; }
     .md-content p:last-child { margin-bottom: 0; }
     .md-content ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
     .md-content ol { list-style-type: decimal; padding-left: 1.25rem; margin-bottom: 0.5rem; }
-    .md-content li { margin-bottom: 0.2rem; }
-    .md-content strong { color: #34d399; font-weight: 700; }
+    .md-content li { margin-bottom: 0.25rem; }
+    .md-content strong { color: #34d399; font-weight: 600; }
     .md-content h1, .md-content h2, .md-content h3 { font-weight: 700; color: #fff; margin: 0.65rem 0 0.35rem; }
-    .md-content table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.78rem; }
-    .md-content th, .md-content td { border: 1px solid #404040; padding: 0.35rem 0.5rem; text-align: left; }
-    .md-content th { background-color: #171717; color: #e5e5e5; }
-    .md-content code:not(pre code) { background: rgba(0,0,0,0.4); color: #fbbf24; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.85em; }
-    .code-block-wrapper { margin: 0.6rem 0; border-radius: 0.75rem; overflow: hidden; border: 1px solid #333; background: #0d1117; }
-    .code-block-header { display: flex; justify-content: space-between; align-items: center; background: #161b22; padding: 0.3rem 0.75rem; border-bottom: 1px solid #30363d; }
+    .md-content table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.8rem; }
+    .md-content th, .md-content td { border: 1px solid #3f3f46; padding: 0.4rem 0.6rem; text-align: left; }
+    .md-content th { background-color: rgba(24, 24, 27, 0.8); color: #e4e4e7; }
+    .md-content code:not(pre code) { background: rgba(0,0,0,0.45); color: #fbbf24; padding: 0.12rem 0.38rem; border-radius: 0.35rem; font-size: 0.84em; }
+    .code-block-wrapper { margin: 0.6rem 0; border-radius: 0.75rem; overflow: hidden; border: 1px solid #27272a; background: #0d1117; }
+    .code-block-header { display: flex; justify-content: space-between; align-items: center; background: #161b22; padding: 0.35rem 0.75rem; border-bottom: 1px solid #30363d; }
     .code-block-wrapper pre { margin: 0; padding: 0.75rem; overflow-x: auto; font-size: 0.78rem; }
+
+    /* =========================================================
+       LIGHT MODE OVERRIDES (เมื่อเปิดโหมดสว่าง)
+       ========================================================= */
+    body.light-theme { background-color: #f4f4f5; color: #18181b; }
+    body.light-theme.ambient-bg {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.1), transparent 45%);
+    }
+    body.light-theme .bg-neutral-950,
+    body.light-theme .bg-neutral-950\/70,
+    body.light-theme .bg-neutral-950\/60 { background-color: #f8fafc !important; }
+    body.light-theme .bg-neutral-900,
+    body.light-theme .bg-neutral-900\/90,
+    body.light-theme .bg-neutral-900\/80,
+    body.light-theme .bg-neutral-900\/70,
+    body.light-theme .bg-neutral-900\/60 { background-color: rgba(255, 255, 255, 0.88) !important; }
+    body.light-theme .bg-neutral-800,
+    body.light-theme .bg-neutral-800\/80 { background-color: #f1f5f9 !important; color: #1e293b !important; }
+    body.light-theme .border-neutral-800,
+    body.light-theme .border-neutral-700 { border-color: #e2e8f0 !important; }
+    body.light-theme .text-white,
+    body.light-theme .text-neutral-100,
+    body.light-theme .text-neutral-200 { color: #0f172a !important; }
+    body.light-theme .text-neutral-300,
+    body.light-theme .text-neutral-400 { color: #475569 !important; }
+    body.light-theme input,
+    body.light-theme textarea,
+    body.light-theme select { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    body.light-theme .ai-bubble-card {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+    }
+    body.light-theme .md-content strong { color: #059669; }
+    body.light-theme .md-content h1,
+    body.light-theme .md-content h2,
+    body.light-theme .md-content h3 { color: #0f172a; }
+    body.light-theme .md-content th { background-color: #f1f5f9; color: #0f172a; }
+    body.light-theme .md-content th,
+    body.light-theme .md-content td { border-color: #cbd5e1; }
+    body.light-theme .nav-rail-btn { color: #475569 !important; }
+    body.light-theme .nav-rail-btn.bg-white\/15 { background-color: #e2e8f0 !important; color: #059669 !important; }
   </style>
 </head>
-<body class="h-[100dvh] w-full overflow-hidden bg-neutral-950 text-neutral-100 select-none sm:select-auto">
+<body class="ambient-bg h-[100dvh] w-full overflow-hidden bg-neutral-950 text-neutral-100 select-none sm:select-auto">
 
   <!-- แถบแจ้งเตือนสถานะ Offline -->
   <div id="offline-banner" class="fixed top-0 left-0 right-0 z-[60] hidden bg-amber-600 px-3 py-1 text-center text-xs font-semibold text-white shadow">
@@ -50,37 +139,37 @@
 
   <!-- หน้าจอเข้าสู่ระบบ / สมัครสมาชิก -->
   <div id="auth-screen" class="flex h-full w-full items-center justify-center p-4">
-    <div class="w-full max-w-sm space-y-5 rounded-3xl border border-neutral-800 bg-neutral-900/90 p-6 shadow-2xl">
-      <div class="text-center space-y-1.5">
-        <div class="mx-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-indigo-900 text-3xl shadow-lg">
-          <img src="./app-icon.jpg" alt="Logo" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+    <div class="w-full max-w-sm space-y-5 rounded-3xl border border-neutral-800/90 bg-neutral-900/80 p-7 shadow-2xl backdrop-blur-xl">
+      <div class="text-center space-y-2">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-600 to-indigo-800 text-3xl shadow-lg shadow-emerald-500/20 ring-1 ring-white/20">
+          <img src="./app-icon.jpg" alt="Logo" onerror="this.style.display='none'; this.parentElement.textContent='🤖';" class="h-full w-full object-cover" />
         </div>
-        <h1 id="auth-title" class="text-lg font-bold text-white">เข้าสู่ระบบ</h1>
+        <h1 id="auth-title" class="text-xl font-bold tracking-tight text-white">เข้าสู่ระบบ</h1>
         <p class="text-xs text-neutral-400">ทีมผู้ช่วยส่วนตัว AI พี่วิน เจ๊ปุ๊ก และน้องมะลิ</p>
       </div>
 
       <form id="auth-form" class="space-y-3">
         <input id="display-name" type="text" placeholder="ชื่อเล่นของคุณ (Display Name)"
-          class="hidden w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          class="hidden w-full rounded-xl border border-neutral-700 bg-neutral-950/90 px-3.5 py-2.5 text-sm text-white transition focus:border-emerald-500 focus:outline-none" />
         <input id="email" type="email" required placeholder="อีเมล"
-          class="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          class="w-full rounded-xl border border-neutral-700 bg-neutral-950/90 px-3.5 py-2.5 text-sm text-white transition focus:border-emerald-500 focus:outline-none" />
         <input id="password" type="password" required placeholder="รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)"
-          class="w-full rounded-xl border border-neutral-700 bg-neutral-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+          class="w-full rounded-xl border border-neutral-700 bg-neutral-950/90 px-3.5 py-2.5 text-sm text-white transition focus:border-emerald-500 focus:outline-none" />
 
         <p id="auth-error" class="text-center text-xs text-red-400"></p>
 
         <button id="auth-submit" type="submit"
-          class="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-500">
+          class="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 transition hover:from-emerald-500 hover:to-teal-500 active:scale-[0.99]">
           เข้าสู่ระบบ
         </button>
       </form>
 
-      <div class="flex flex-col items-center gap-2 pt-1 text-xs">
-        <button id="toggle-auth" type="button" class="text-emerald-400 hover:underline">
+      <div class="flex flex-col items-center gap-2.5 pt-1 text-xs">
+        <button id="toggle-auth" type="button" class="font-medium text-emerald-400 hover:underline">
           ยังไม่มีบัญชี? สมัครสมาชิกฟรี
         </button>
         <button id="auth-install-pwa-btn" type="button"
-          class="hidden items-center gap-1.5 rounded-full border border-neutral-700 bg-neutral-800/80 px-3.5 py-1.5 text-[11px] text-neutral-200 hover:bg-neutral-700">
+          class="hidden items-center gap-1.5 rounded-full border border-neutral-700 bg-neutral-800/80 px-3.5 py-1.5 text-[11px] text-neutral-200 transition hover:bg-neutral-700">
           📲 ติดตั้งเป็นแอปบนมือถือ
         </button>
       </div>
@@ -91,7 +180,7 @@
   <div id="chat-screen" class="hidden h-full w-full flex-row overflow-hidden">
 
     <!-- แถบเมนูซ้ายสุด (Navigation Rail) -->
-    <aside class="hidden w-16 shrink-0 flex-col items-center justify-between border-r border-neutral-800 bg-neutral-950 py-4 md:flex">
+    <aside class="hidden w-16 shrink-0 flex-col items-center justify-between border-r border-neutral-800 bg-neutral-950/90 py-4 backdrop-blur-md md:flex">
       <div class="flex flex-col items-center gap-3">
         <button id="nav-friends-btn" type="button" title="รายชื่อผู้ช่วย"
           class="nav-rail-btn flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white transition hover:bg-white/20">
@@ -117,6 +206,10 @@
       </div>
 
       <div class="flex flex-col items-center gap-3">
+        <button id="rail-theme-btn" type="button" title="สลับโหมดมืด / สว่าง"
+          class="flex h-10 w-10 items-center justify-center rounded-xl text-amber-300 transition hover:bg-white/10">
+          🌙
+        </button>
         <button id="rail-install-btn" type="button" title="ติดตั้งแอป PWA"
           class="flex h-10 w-10 items-center justify-center rounded-xl text-emerald-400 transition hover:bg-white/10">
           📲
@@ -142,32 +235,32 @@
     </aside>
 
     <!-- รายชื่อผู้ช่วยด้านซ้าย (Desktop Drawer) -->
-    <aside class="hidden w-72 shrink-0 flex-col border-r border-neutral-800 bg-neutral-900/60 md:flex">
+    <aside class="hidden w-72 shrink-0 flex-col border-r border-neutral-800 bg-neutral-900/70 backdrop-blur-md md:flex">
       <div class="flex items-center justify-between border-b border-neutral-800 px-4 py-3.5">
         <div class="flex items-center gap-2">
           <h2 id="drawer-title" class="text-sm font-bold text-white">รายชื่อผู้ช่วยส่วนตัว</h2>
           <span id="badge-friends-count" class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">0</span>
         </div>
-        <button id="refresh-btn" type="button" class="rounded-lg bg-neutral-800 px-2 py-1 text-[11px] text-neutral-300 hover:bg-neutral-700">
+        <button id="refresh-btn" type="button" class="rounded-lg bg-neutral-800 px-2.5 py-1 text-[11px] text-neutral-300 transition hover:bg-neutral-700">
           รีเฟรช
         </button>
       </div>
 
-      <div id="desktop-friends-list" class="flex-1 divide-y divide-neutral-800/60 overflow-y-auto"></div>
+      <div id="desktop-friends-list" class="flex-1 divide-y divide-neutral-800/50 overflow-y-auto"></div>
 
       <!-- กระเป๋าเหรียญด้านล่างของ Drawer -->
-      <div class="border-t border-neutral-800 bg-neutral-950/70 p-3.5 space-y-2">
+      <div class="border-t border-neutral-800 bg-neutral-950/75 p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
           <span id="coin-balance" class="text-xs font-bold text-amber-400">คงเหลือ 0 เหรียญ</span>
           <button id="history-btn" type="button" class="text-[11px] text-neutral-400 underline hover:text-white">ประวัติ</button>
         </div>
         <div class="flex gap-2">
           <button id="topup-btn" type="button"
-            class="flex-1 rounded-xl bg-amber-500 py-2 text-xs font-bold text-neutral-950 hover:bg-amber-400">
+            class="flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 py-2 text-xs font-bold text-neutral-950 shadow-md shadow-amber-500/20 transition hover:from-amber-400 hover:to-yellow-400">
             + เติมเหรียญ
           </button>
           <button id="logout-btn" type="button"
-            class="rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-neutral-300 hover:bg-red-950/50 hover:text-red-300">
+            class="rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-neutral-300 transition hover:bg-red-950/50 hover:text-red-300">
             ออก
           </button>
         </div>
@@ -175,10 +268,10 @@
     </aside>
 
     <!-- พื้นที่ห้องสนทนาหลัก -->
-    <main class="flex min-w-0 flex-1 flex-col bg-neutral-950">
+    <main class="flex min-w-0 flex-1 flex-col bg-transparent">
 
       <!-- แถบรายชื่อผู้ช่วยบนมือถือ -->
-      <div class="flex items-center gap-2 overflow-x-auto border-b border-neutral-800 bg-neutral-900/90 px-3 py-2 md:hidden">
+      <div class="flex items-center gap-2 overflow-x-auto border-b border-neutral-800 bg-neutral-900/85 px-3 py-2 backdrop-blur-md md:hidden">
         <button id="mobile-coin-pill" type="button" onclick="document.getElementById('topup-btn').click()"
           class="shrink-0 rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-1 text-xs font-bold text-amber-300">
           🪙 0
@@ -187,9 +280,9 @@
       </div>
 
       <!-- Header ห้องแชท -->
-      <header class="flex items-center justify-between border-b border-neutral-800 bg-neutral-900/70 px-3.5 py-2.5">
+      <header class="flex items-center justify-between border-b border-neutral-800 bg-neutral-900/75 px-3.5 py-2.5 backdrop-blur-md">
         <div class="flex min-w-0 items-center gap-2.5">
-          <div id="active-chat-avatar" class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 text-lg">
+          <div id="active-chat-avatar" class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 text-lg shadow-sm">
             🤖
           </div>
           <div class="min-w-0">
@@ -200,27 +293,31 @@
 
         <div class="flex items-center gap-1.5">
           <button id="header-push-btn" type="button" title="เปิดรับแจ้งเตือนบนมือถือ"
-            class="rounded-xl border border-amber-500/40 bg-amber-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-900/60">
+            class="rounded-xl border border-amber-500/40 bg-amber-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300 transition hover:bg-amber-900/60">
             🔔 แจ้งเตือน
           </button>
           <button id="header-install-btn" type="button" title="ติดตั้งแอป"
-            class="rounded-xl border border-emerald-500/40 bg-emerald-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/60">
+            class="rounded-xl border border-emerald-500/40 bg-emerald-950/50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-900/60">
             📲 ติดตั้งแอป
           </button>
+          <button id="header-theme-btn" type="button" title="สลับโหมดมืด / สว่าง"
+            class="rounded-xl bg-neutral-800 p-2 text-xs text-amber-300 transition hover:bg-neutral-700">
+            🌙
+          </button>
           <button id="header-search-toggle" type="button" title="ค้นหาข้อความ"
-            class="rounded-xl bg-neutral-800 p-2 text-xs text-neutral-300 hover:bg-neutral-700">
+            class="rounded-xl bg-neutral-800 p-2 text-xs text-neutral-300 transition hover:bg-neutral-700">
             🔍
           </button>
           <button id="header-keep-btn" type="button" title="บันทึกช่วยจำ"
-            class="rounded-xl bg-neutral-800 p-2 text-xs text-neutral-300 hover:bg-neutral-700">
+            class="rounded-xl bg-neutral-800 p-2 text-xs text-neutral-300 transition hover:bg-neutral-700">
             🔖
           </button>
           <button id="header-settings-btn" type="button" title="ตั้งค่า"
-            class="rounded-xl bg-neutral-800 p-2 text-xs text-neutral-300 hover:bg-neutral-700 md:hidden">
+            class="rounded-xl bg-neutral-800 p-2 text-xs text-neutral-300 transition hover:bg-neutral-700 md:hidden">
             ⚙️
           </button>
           <button id="header-avatar-btn" type="button" title="โปรไฟล์ของคุณ"
-            class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-neutral-700 bg-neutral-800">
+            class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 ring-2 ring-emerald-500/20">
             <img id="header-user-avatar" src="" alt="Profile" class="hidden h-full w-full object-cover" />
             <span id="header-user-fallback" class="text-xs">👤</span>
           </button>
@@ -228,7 +325,7 @@
       </header>
 
       <!-- แถบค้นหาข้อความในห้อง -->
-      <div id="chat-search-bar" class="hidden items-center gap-2 border-b border-neutral-800 bg-neutral-900 px-3.5 py-2">
+      <div id="chat-search-bar" class="hidden items-center gap-2 border-b border-neutral-800 bg-neutral-900/90 px-3.5 py-2 backdrop-blur-md">
         <input id="chat-search-input" type="text" placeholder="พิมพ์คำที่ต้องการค้นหาในแชทนี้..."
           class="flex-1 rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1 text-xs text-white focus:border-emerald-500 focus:outline-none" />
         <span id="chat-search-count" class="text-[11px] text-neutral-400"></span>
@@ -236,7 +333,7 @@
       </div>
 
       <!-- แถบข้อความปักหมุด -->
-      <div id="pinned-banner" class="hidden items-center justify-between gap-2 border-b border-sky-900/50 bg-sky-950/30 px-3.5 py-1.5 text-xs">
+      <div id="pinned-banner" class="hidden items-center justify-between gap-2 border-b border-sky-900/50 bg-sky-950/35 px-3.5 py-1.5 text-xs backdrop-blur-sm">
         <div class="flex min-w-0 items-center gap-1.5 text-sky-200">
           <span>📌</span>
           <p id="pinned-text" class="truncate"></p>
@@ -245,16 +342,16 @@
       </div>
 
       <!-- กล่องแสดงข้อความแชท -->
-      <div id="messages-box" class="flex-1 space-y-3 overflow-y-auto p-3.5"></div>
+      <div id="messages-box" class="flex-1 space-y-3.5 overflow-y-auto p-3.5 sm:p-5"></div>
 
       <!-- แถบแสดงสถานะการฟังเสียงพูด -->
-      <div id="voice-listening-bar" class="hidden items-center justify-between border-t border-rose-500/40 bg-rose-950/50 px-4 py-2 text-xs text-rose-200">
+      <div id="voice-listening-bar" class="hidden items-center justify-between border-t border-rose-500/40 bg-rose-950/60 px-4 py-2 text-xs text-rose-200 backdrop-blur-md">
         <span class="animate-pulse">🎙️ กำลังฟังเสียงพูดภาษาไทย... พูดคำสั่งของคุณได้เลย</span>
         <button id="stop-voice-btn" type="button" class="rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white">หยุดฟัง</button>
       </div>
 
       <!-- แถบแสดงตัวอย่างไฟล์แนบ -->
-      <div id="attachment-preview" class="hidden flex-col gap-1.5 border-t border-neutral-800 bg-neutral-900/90 px-3.5 py-2">
+      <div id="attachment-preview" class="hidden flex-col gap-1.5 border-t border-neutral-800 bg-neutral-900/90 px-3.5 py-2 backdrop-blur-md">
         <div class="flex items-center justify-between text-[11px] text-neutral-400">
           <span id="attachment-count-label">แนบแล้ว 0/5 ไฟล์</span>
           <button id="remove-all-attachments-btn" type="button" class="text-red-400 hover:underline">ลบทั้งหมด</button>
@@ -263,7 +360,7 @@
       </div>
 
       <!-- ลิ้นชักสติกเกอร์ด่วน -->
-      <div id="sticker-drawer" class="hidden border-t border-neutral-800 bg-neutral-900 p-3">
+      <div id="sticker-drawer" class="hidden border-t border-neutral-800 bg-neutral-900/95 p-3 backdrop-blur-md">
         <div class="mb-2 flex items-center justify-between text-xs text-neutral-400">
           <span>ส่งสติกเกอร์ด่วน (ฟรี ไม่หักเหรียญ)</span>
           <button id="close-sticker-btn" type="button" class="hover:text-white">ปิด ✕</button>
@@ -272,31 +369,31 @@
       </div>
 
       <!-- พื้นที่พิมพ์ข้อความด้านล่าง -->
-      <div class="relative border-t border-neutral-800 bg-neutral-900/90 p-2.5">
-        <p id="chat-error" class="mb-1.5 hidden rounded-lg bg-red-950/60 px-3 py-1 text-center text-xs text-red-300"></p>
+      <div class="relative border-t border-neutral-800 bg-neutral-900/80 p-2.5 sm:px-4 backdrop-blur-md">
+        <p id="chat-error" class="mb-1.5 hidden rounded-lg bg-red-950/70 px-3 py-1.5 text-center text-xs text-red-300"></p>
 
         <!-- เมนูเครื่องมือเสริม (+) -->
-        <div id="attach-menu" class="absolute bottom-16 left-3 z-30 hidden w-64 space-y-1 rounded-2xl border border-neutral-700 bg-neutral-900 p-2 shadow-2xl">
-          <button id="pick-image-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-neutral-200 hover:bg-neutral-800">
+        <div id="attach-menu" class="absolute bottom-16 left-3 z-30 hidden w-64 space-y-1 rounded-2xl border border-neutral-700 bg-neutral-900/95 p-2 shadow-2xl backdrop-blur-xl">
+          <button id="pick-image-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-neutral-200 transition hover:bg-neutral-800">
             <span>🖼️</span><span>แนบรูปภาพให้ AI วิเคราะห์</span>
           </button>
-          <button id="pick-doc-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-neutral-200 hover:bg-neutral-800">
+          <button id="pick-doc-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-neutral-200 transition hover:bg-neutral-800">
             <span>📎</span><span>แนบไฟล์เอกสาร (PDF, CSV, TXT)</span>
           </button>
           <div class="my-1 border-t border-neutral-800"></div>
-          <button id="prompt-team-collab-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-purple-300 hover:bg-neutral-800">
+          <button id="prompt-team-collab-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-purple-300 transition hover:bg-neutral-800">
             <span>🤝</span><span>สั่งทีม 3 คนช่วยกันวางแผน</span>
           </button>
-          <button id="prompt-web-search-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-cyan-300 hover:bg-neutral-800">
+          <button id="prompt-web-search-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-cyan-300 transition hover:bg-neutral-800">
             <span>🌐</span><span>ค้นหาข้อมูลล่าสุดจากอินเทอร์เน็ต</span>
           </button>
-          <button id="prompt-gen-image-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-amber-300 hover:bg-neutral-800">
+          <button id="prompt-gen-image-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-amber-300 transition hover:bg-neutral-800">
             <span>🎨</span><span>สั่งสร้างรูปภาพ / โลโก้</span>
           </button>
-          <button id="prompt-gen-web-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-sky-300 hover:bg-neutral-800">
+          <button id="prompt-gen-web-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-sky-300 transition hover:bg-neutral-800">
             <span>💻</span><span>สร้างไฟล์เว็บแอป (.html)</span>
           </button>
-          <button id="prompt-gen-file-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-emerald-300 hover:bg-neutral-800">
+          <button id="prompt-gen-file-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs text-emerald-300 transition hover:bg-neutral-800">
             <span>📊</span><span>สร้างไฟล์ตาราง Excel (.csv)</span>
           </button>
         </div>
@@ -306,21 +403,21 @@
 
         <form id="chat-form" class="flex items-center gap-1.5">
           <button id="attach-btn" type="button" title="แนบไฟล์ / คำสั่งด่วน"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-lg text-neutral-200 hover:bg-neutral-700">
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-lg text-neutral-200 transition hover:bg-neutral-700">
             +
           </button>
           <button id="sticker-btn" type="button" title="สติกเกอร์"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-base hover:bg-neutral-700">
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-base transition hover:bg-neutral-700">
             😊
           </button>
           <button id="voice-btn" type="button" title="สั่งงานด้วยเสียง"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-base text-neutral-200 hover:bg-neutral-700">
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-base text-neutral-200 transition hover:bg-neutral-700">
             🎙️
           </button>
           <input id="msg-input" type="text" autocomplete="off" placeholder="พิมพ์ข้อความ..."
-            class="min-w-0 flex-1 rounded-xl border border-neutral-700 bg-neutral-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            class="min-w-0 flex-1 rounded-xl border border-neutral-700 bg-neutral-950/90 px-3.5 py-2.5 text-sm text-white transition focus:border-emerald-500 focus:outline-none" />
           <button type="submit"
-            class="shrink-0 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-500">
+            class="shrink-0 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-600/20 transition hover:from-emerald-500 hover:to-teal-500 active:scale-95">
             ส่ง (2)
           </button>
         </form>
@@ -329,14 +426,14 @@
   </div>
 
   <!-- หน้าต่างแนะนำการติดตั้งแอป PWA -->
-  <div id="pwa-install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="w-full max-w-sm space-y-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+  <div id="pwa-install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm space-y-4 rounded-3xl border border-neutral-800 bg-neutral-900 p-5 shadow-2xl">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold text-white">📲 ติดตั้งแอปลงมือถือ</h2>
         <button id="close-pwa-modal-btn" type="button" class="text-xs text-neutral-400 hover:text-white">ปิด ✕</button>
       </div>
 
-      <div id="pwa-native-install-box" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-3 text-center space-y-2">
+      <div id="pwa-native-install-box" class="hidden rounded-2xl border border-emerald-500/40 bg-emerald-950/30 p-3 text-center space-y-2">
         <p class="text-xs text-emerald-200">เบราว์เซอร์ของคุณรองรับการติดตั้งทันที!</p>
         <button id="trigger-native-install-btn" type="button"
           class="w-full rounded-xl bg-emerald-600 py-2 text-xs font-bold text-white hover:bg-emerald-500">
@@ -345,11 +442,11 @@
       </div>
 
       <div class="space-y-2.5 text-xs text-neutral-300">
-        <div class="rounded-xl border border-neutral-800 bg-neutral-950 p-3">
+        <div class="rounded-2xl border border-neutral-800 bg-neutral-950 p-3">
           <p class="font-bold text-emerald-400 mb-1">🤖 สำหรับ Android (Chrome)</p>
           <p>กดปุ่มเมนูจุด 3 จุด (⋮) มุมขวาบน แล้วเลือก <strong>"ติดตั้งแอป"</strong> หรือ <strong>"เพิ่มลงในหน้าจอหลัก"</strong></p>
         </div>
-        <div class="rounded-xl border border-neutral-800 bg-neutral-950 p-3">
+        <div class="rounded-2xl border border-neutral-800 bg-neutral-950 p-3">
           <p class="font-bold text-sky-400 mb-1">🍎 สำหรับ iPhone / iPad (Safari)</p>
           <p>กดปุ่ม <strong>แชร์ (รูปสี่เหลี่ยมมีลูกศรชี้ขึ้น)</strong> ด้านล่าง แล้วเลื่อนเลือก <strong>"เพิ่มไปยังหน้าจอโฮม"</strong></p>
         </div>
@@ -358,16 +455,16 @@
   </div>
 
   <!-- หน้าต่าง Keep บันทึกช่วยจำ -->
-  <div id="keep-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="flex max-h-[82vh] w-full max-w-md flex-col rounded-2xl border border-neutral-800 bg-neutral-900">
-      <div class="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
+  <div id="keep-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[82vh] w-full max-w-md flex-col rounded-3xl border border-neutral-800 bg-neutral-900 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-800 px-4 py-3.5">
         <h2 class="text-sm font-bold text-white">🔖 Keep บันทึกช่วยจำ (ซิงค์ Cloud)</h2>
         <button id="close-keep-btn" type="button" class="text-xs text-neutral-400 hover:text-white">ปิด ✕</button>
       </div>
       <div class="flex gap-2 border-b border-neutral-800 p-3">
         <input id="new-keep-input" type="text" placeholder="พิมพ์โน้ตใหม่ที่ต้องการเก็บ..."
           class="flex-1 rounded-xl border border-neutral-700 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none" />
-        <button id="add-keep-btn" type="button" class="rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-neutral-950 hover:bg-amber-400">
+        <button id="add-keep-btn" type="button" class="rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-neutral-950 hover:bg-amber-400">
           บันทึก
         </button>
       </div>
@@ -376,15 +473,15 @@
   </div>
 
   <!-- หน้าต่างตั้งค่าระบบ & โปรไฟล์ -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="flex max-h-[88vh] w-full max-w-md flex-col rounded-2xl border border-neutral-800 bg-neutral-900">
-      <div class="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[88vh] w-full max-w-md flex-col rounded-3xl border border-neutral-800 bg-neutral-900 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-800 px-4 py-3.5">
         <h2 class="text-sm font-bold text-white">⚙️ ตั้งค่าโปรไฟล์ & ผู้ช่วย AI</h2>
         <button id="close-settings-btn" type="button" class="text-xs text-neutral-400 hover:text-white">ปิด ✕</button>
       </div>
 
       <div class="flex-1 space-y-4 overflow-y-auto p-4 text-xs">
-        <div class="space-y-3 rounded-xl border border-neutral-800 bg-neutral-950/60 p-3.5">
+        <div class="space-y-3 rounded-2xl border border-neutral-800 bg-neutral-950/60 p-3.5">
           <p class="font-semibold text-emerald-400">1. โปรไฟล์ของคุณ</p>
           <div class="flex items-center gap-3">
             <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-700 bg-neutral-900">
@@ -423,13 +520,13 @@
           </div>
         </div>
 
-        <div class="space-y-2.5 rounded-xl border border-neutral-800 bg-neutral-950/60 p-3.5">
+        <div class="space-y-2.5 rounded-2xl border border-neutral-800 bg-neutral-950/60 p-3.5">
           <p class="font-semibold text-purple-400">2. รูปโปรไฟล์ทีมผู้ช่วยส่วนตัว</p>
           <input id="bot-avatar-file-input" type="file" accept="image/*" class="hidden" />
           <div id="bot-avatars-list" class="space-y-2 pt-1"></div>
         </div>
 
-        <div class="space-y-3 rounded-xl border border-neutral-800 bg-neutral-950/60 p-3.5">
+        <div class="space-y-3 rounded-2xl border border-neutral-800 bg-neutral-950/60 p-3.5">
           <p class="font-semibold text-sky-400">3. สไตล์การตอบของ AI & ทีมผู้ช่วย</p>
 
           <div>
@@ -466,7 +563,7 @@
           </label>
         </div>
 
-        <div class="space-y-3 rounded-xl border border-neutral-800 bg-neutral-950/60 p-3.5">
+        <div class="space-y-3 rounded-2xl border border-neutral-800 bg-neutral-950/60 p-3.5">
           <p class="font-semibold text-amber-400">4. ขนาดรูปภาพ & การจัดการแชท</p>
 
           <div>
@@ -503,13 +600,13 @@
     </div>
   </div>
 
-  <!-- หน้าต่างเลือกแพ็กเกจเติมเหรียญ -->
-  <div id="topup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="w-full max-w-md space-y-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+  <!-- หน้าต่างเลือกแพ็กเกจเติมเหรียญ (VIP Coin Cards) -->
+  <div id="topup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md space-y-4 rounded-3xl border border-neutral-800 bg-neutral-900 p-5 shadow-2xl">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-sm font-bold text-white">เลือกแพ็กเกจเติมเหรียญ</h2>
-          <p class="text-[11px] text-neutral-400">ส่งข้อความ 2 เหรียญ/ครั้ง • เลือกแพ็กเกจที่ต้องการ</p>
+          <h2 class="text-base font-bold text-white flex items-center gap-1.5">🪙 เลือกแพ็กเกจเติมเหรียญ</h2>
+          <p class="text-[11px] text-neutral-400">ส่งข้อความ 2 เหรียญ/ครั้ง • เลือกแพ็กเกจที่คุ้มค่าสำหรับคุณ</p>
         </div>
         <button id="close-topup-btn" type="button"
           class="rounded-lg px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-white">
@@ -517,38 +614,41 @@
         </button>
       </div>
 
-      <div id="topup-packages" class="space-y-2.5 pt-1">
+      <div id="topup-packages" class="space-y-3 pt-1">
         <button type="button" data-total="20" data-note="เติมแพ็กเกจเริ่มต้น 20 เหรียญ"
-          class="topup-pkg-btn flex w-full items-center justify-between rounded-xl border border-neutral-800 bg-neutral-950 p-3.5 text-left transition hover:border-amber-500/60 hover:bg-neutral-800/70">
+          class="topup-pkg-btn flex w-full items-center justify-between rounded-2xl border border-neutral-800 bg-neutral-950/90 p-3.5 text-left transition hover:border-amber-500/60 hover:bg-neutral-800/70">
           <div>
             <p class="text-sm font-bold text-white">แพ็กเกจเริ่มต้น • 20 เหรียญ</p>
-            <p class="text-xs text-neutral-400">คุยได้ 10 ข้อความ</p>
+            <p class="text-xs text-neutral-400">คุยได้ 10 ข้อความ (เฉลี่ย ฿2.9 / ครั้ง)</p>
           </div>
-          <span class="rounded-lg bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-400">฿29</span>
+          <span class="rounded-xl bg-amber-500/20 px-3.5 py-2 text-xs font-bold text-amber-400">฿29</span>
         </button>
 
         <button type="button" data-total="55" data-note="เติมแพ็กเกจยอดนิยม 50 + โบนัส 5 เหรียญ"
-          class="topup-pkg-btn relative flex w-full items-center justify-between rounded-xl border border-amber-500/50 bg-amber-950/20 p-3.5 text-left transition hover:border-amber-400 hover:bg-amber-950/35">
+          class="topup-pkg-btn relative flex w-full items-center justify-between rounded-2xl border-2 border-amber-400/70 bg-gradient-to-r from-amber-950/35 to-yellow-950/20 p-4 text-left shadow-lg shadow-amber-500/10 transition hover:border-amber-300">
+          <span class="absolute -top-2.5 right-4 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 px-2.5 py-0.5 text-[9px] font-extrabold tracking-wider text-neutral-950 shadow">
+            🔥 BEST VALUE
+          </span>
           <div>
             <div class="flex items-center gap-2">
               <p class="text-sm font-bold text-white">50 เหรียญ</p>
               <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">+โบนัส 5 เหรียญ</span>
             </div>
-            <p class="text-xs text-neutral-300">รับรวม 55 เหรียญ (คุ้มกว่า 10%)</p>
+            <p class="text-xs text-neutral-300">รับรวม 55 เหรียญ • คุยได้ 27 ข้อความ</p>
           </div>
-          <span class="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-neutral-950">฿59</span>
+          <span class="rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 px-3.5 py-2 text-xs font-extrabold text-neutral-950 shadow">฿59</span>
         </button>
 
         <button type="button" data-total="115" data-note="เติมแพ็กเกจสุดคุ้ม 100 + โบนัส 15 เหรียญ"
-          class="topup-pkg-btn flex w-full items-center justify-between rounded-xl border border-neutral-800 bg-neutral-950 p-3.5 text-left transition hover:border-amber-500/60 hover:bg-neutral-800/70">
+          class="topup-pkg-btn flex w-full items-center justify-between rounded-2xl border border-neutral-800 bg-neutral-950/90 p-3.5 text-left transition hover:border-amber-500/60 hover:bg-neutral-800/70">
           <div>
             <div class="flex items-center gap-2">
               <p class="text-sm font-bold text-white">100 เหรียญ</p>
               <span class="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-semibold text-amber-300">+โบนัส 15 เหรียญ</span>
             </div>
-            <p class="text-xs text-neutral-400">รับรวม 115 เหรียญ (คุ้มสุด 15%)</p>
+            <p class="text-xs text-neutral-400">รับรวม 115 เหรียญ • คุยได้ 57 ข้อความ (คุ้มสุด 15%)</p>
           </div>
-          <span class="rounded-lg bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-400">฿99</span>
+          <span class="rounded-xl bg-amber-500/20 px-3.5 py-2 text-xs font-bold text-amber-400">฿99</span>
         </button>
       </div>
 
@@ -557,9 +657,9 @@
   </div>
 
   <!-- หน้าต่างแสดงประวัติธุรกรรมเหรียญ -->
-  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="flex max-h-[80vh] w-full max-w-md flex-col rounded-2xl border border-neutral-800 bg-neutral-900">
-      <div class="flex items-center justify-between border-b border-neutral-800 px-4 py-3">
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[80vh] w-full max-w-md flex-col rounded-3xl border border-neutral-800 bg-neutral-900 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-800 px-4 py-3.5">
         <h2 class="text-sm font-bold text-white">ประวัติเหรียญ (20 รายการล่าสุด)</h2>
         <button id="close-history-btn" type="button"
           class="rounded-lg px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-white">
@@ -574,7 +674,34 @@
 
   <script>
     // =========================================================
-    // 0. ระบบ PWA & Web Push Notification (เชื่อมต่อ sw.js จริง)
+    // 0. ระบบสลับธีม Dark Mode / Light Mode
+    // =========================================================
+    const THEME_STORAGE_KEY = 'multi_agent_ui_theme_v1';
+    const headerThemeBtn = document.getElementById('header-theme-btn');
+    const railThemeBtn = document.getElementById('rail-theme-btn');
+
+    function applyThemeMode(mode) {
+      const isLight = mode === 'light';
+      document.body.classList.toggle('light-theme', isLight);
+      const icon = isLight ? '☀️' : '🌙';
+      if (headerThemeBtn) headerThemeBtn.textContent = icon;
+      if (railThemeBtn) railThemeBtn.textContent = icon;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f4f4f5' : '#09090b');
+      try { localStorage.setItem(THEME_STORAGE_KEY, mode); } catch (_) {}
+    }
+
+    function toggleThemeMode() {
+      const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      applyThemeMode(next);
+    }
+
+    applyThemeMode(localStorage.getItem(THEME_STORAGE_KEY) || 'dark');
+    if (headerThemeBtn) headerThemeBtn.addEventListener('click', toggleThemeMode);
+    if (railThemeBtn) railThemeBtn.addEventListener('click', toggleThemeMode);
+
+    // =========================================================
+    // 1. ระบบ PWA & Web Push Notification (เชื่อมต่อ sw.js จริง)
     // =========================================================
     const VAPID_PUBLIC_KEY = 'BIP454G2huewxkzy7Re3_sexCdO1EAn695HpAUr5ZOXsmt0MiwXSl21pV9CQsciOr3pXCGn8tbaAsZ6ZrkJJV6g';
 
@@ -1194,7 +1321,7 @@
 
       keepMemos.forEach((item) => {
         const card = document.createElement('div');
-        card.className = 'rounded-xl border border-neutral-800 bg-neutral-950 p-3 space-y-1.5';
+        card.className = 'rounded-2xl border border-neutral-800 bg-neutral-950 p-3 space-y-1.5';
         const dateStr = item.created_at
           ? new Date(item.created_at).toLocaleString('th-TH', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
           : '';
@@ -1755,7 +1882,7 @@
 
     clearScreenChatBtn.addEventListener('click', function () {
       const box = document.getElementById('messages-box');
-      box.innerHTML = `<div class="rounded-xl border border-neutral-800 bg-neutral-900/70 p-3 text-center text-xs text-neutral-400">
+      box.innerHTML = `<div class="rounded-2xl border border-neutral-800 bg-neutral-900/70 p-3 text-center text-xs text-neutral-400">
         ล้างข้อความบนหน้าจอชั่วคราวเรียบร้อยแล้ว (กดปุ่ม "รีเฟรช" เพื่อโหลดประวัติจากฐานข้อมูลกลับมาได้)
       </div>`;
       chatHistoryForAI = [];
@@ -1975,8 +2102,13 @@
         return {
           isAI: true,
           roleBadge: 'Group Chat (3 Agents)',
-          badgeColor: 'border-purple-500/60 bg-purple-950/40 text-purple-200',
-          placeholder: 'พิมพ์สั่งงานในกลุ่ม พี่วิน + เจ๊ปุ๊ก + น้องมะลิ จะช่วยกันทำเป็นขั้นตอน...'
+          badgeColor: 'border-purple-500/50 bg-purple-950/35 text-purple-200',
+          placeholder: 'พิมพ์สั่งงานในกลุ่ม พี่วิน + เจ๊ปุ๊ก + น้องมะลิ จะช่วยกันทำเป็นขั้นตอน...',
+          quickPrompts: [
+            '🤝 ให้ทีมวางแผนคอนเทนต์ขายของออนไลน์',
+            '🚀 ให้ทีมช่วยคิดไอเดียสร้างรายได้เสริมจาก AI',
+            '📊 สรุปแผนการเงินและเป้าหมายออมเงินรายเดือน'
+          ]
         };
       }
 
@@ -1987,31 +2119,47 @@
         return {
           isAI: true,
           roleBadge: 'Team Lead & Tech Architect',
-          badgeColor: 'border-sky-500/60 bg-sky-950/40 text-sky-200',
-          placeholder: 'สั่งพี่วินวางแผน, ค้นหาข้อมูลล่าสุด หรือเรียกทีมทั้ง 3 คนประสานงาน...'
+          badgeColor: 'border-sky-500/50 bg-sky-950/35 text-sky-200',
+          placeholder: 'สั่งพี่วินวางแผน, ค้นหาข้อมูลล่าสุด หรือเรียกทีมทั้ง 3 คนประสานงาน...',
+          quickPrompts: [
+            '💻 ช่วยเขียนโค้ดหรือแก้บั๊กโปรเจกต์',
+            '🌐 ค้นหาอัปเดตเทคโนโลยี AI ล่าสุดวันนี้',
+            '📋 วางโครงสร้างแผนงานเป็นขั้นตอน'
+          ]
         };
       }
       if (name.includes('เจ๊ปุ๊ก') || name.includes('สายฮา')) {
         return {
           isAI: true,
           roleBadge: 'Creative & Content Lead',
-          badgeColor: 'border-fuchsia-500/60 bg-fuchsia-950/40 text-fuchsia-200',
-          placeholder: 'สั่งเจ๊ปุ๊กคิดไอเดีย, วาดรูป, ค้นเทรนด์ หรือเรียกทีมทั้ง 3 คนช่วยกัน...'
+          badgeColor: 'border-fuchsia-500/50 bg-fuchsia-950/35 text-fuchsia-200',
+          placeholder: 'สั่งเจ๊ปุ๊กคิดไอเดีย, วาดรูป, ค้นเทรนด์ หรือเรียกทีมทั้ง 3 คนช่วยกัน...',
+          quickPrompts: [
+            '🎨 สร้างรูปโลโก้ร้านกาแฟสไตล์มินิมอล',
+            '✍️ เขียนแคปชันขายของให้ปังและน่ากดซื้อ',
+            '💡 คิดไอเดียทำคลิปสั้น TikTok / Reels'
+          ]
         };
       }
       if (name.includes('มะลิ') || name.includes('ai') || bio.includes('AI')) {
         return {
           isAI: true,
           roleBadge: 'Coordinator & Personal AI',
-          badgeColor: 'border-emerald-500/60 bg-emerald-950/40 text-emerald-200',
-          placeholder: 'สั่งน้องมะลิ, เรียกทีมทั้ง 3 คนช่วยงาน, ค้นเว็บ, สร้างรูป หรือสร้างไฟล์...'
+          badgeColor: 'border-emerald-500/50 bg-emerald-950/35 text-emerald-200',
+          placeholder: 'สั่งน้องมะลิ, เรียกทีมทั้ง 3 คนช่วยงาน, ค้นเว็บ, สร้างรูป หรือสร้างไฟล์...',
+          quickPrompts: [
+            '🤝 ให้ทีมทั้ง 3 คนช่วยวางแผนโปรเจกต์ใหม่',
+            '📊 สร้างไฟล์ ตารางรายรับรายจ่าย.csv',
+            '🌐 ค้นหาข่าวเด่นและสรุปให้ฟังสั้นๆ'
+          ]
         };
       }
       return {
         isAI: false,
         roleBadge: 'ห้องสนทนา',
         badgeColor: 'border-neutral-700 bg-neutral-800 text-neutral-200',
-        placeholder: `พิมพ์ข้อความถึง ${friend?.display_name || 'คู่สนทนา'}...`
+        placeholder: `พิมพ์ข้อความถึง ${friend?.display_name || 'คู่สนทนา'}...`,
+        quickPrompts: []
       };
     }
 
@@ -2224,7 +2372,7 @@
       document.querySelectorAll('#friends-bar button[data-friend-id]').forEach((btn) => {
         const isSelected = btn.dataset.friendId === String(activeId);
         btn.className = isSelected
-          ? 'flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500 bg-emerald-600/25 px-3 py-1 text-xs font-semibold text-emerald-200'
+          ? 'flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500 bg-emerald-600/25 px-3 py-1 text-xs font-semibold text-emerald-200 shadow-sm'
           : 'flex shrink-0 items-center gap-1.5 rounded-full border border-neutral-800 bg-neutral-800/80 px-3 py-1 text-xs text-neutral-300 hover:bg-neutral-700';
       });
 
@@ -2232,7 +2380,7 @@
         const isSelected = btn.dataset.friendId === String(activeId);
         btn.className = isSelected
           ? 'flex w-full items-center gap-3 bg-emerald-600/15 px-3.5 py-3 text-left transition border-l-2 border-emerald-400'
-          : 'flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-neutral-800/70';
+          : 'flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-neutral-800/60';
       });
     }
 
@@ -2267,7 +2415,7 @@
         const dBtn = document.createElement('button');
         dBtn.type = 'button';
         dBtn.dataset.friendId = String(f.id);
-        dBtn.className = 'flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-neutral-800/70';
+        dBtn.className = 'flex w-full items-center gap-3 px-3.5 py-3 text-left transition hover:bg-neutral-800/60';
         const avatarHtml = botUrl
           ? `<img src="${botUrl}" alt="" class="h-10 w-10 shrink-0 rounded-full object-cover border ${f.isVirtualGroup ? 'border-purple-400' : 'border-neutral-700'}" />`
           : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-800 text-lg">${getDefaultBotEmoji(f.display_name)}</div>`;
@@ -2381,16 +2529,39 @@
       document.getElementById('active-chat-subtitle').textContent = `${persona.roleBadge} • ${friend.bio || 'พร้อมช่วยงานเสมอ'}`;
 
       const avatarBadgeHtml = botAvatar
-        ? `<img src="${botAvatar}" alt="${escapeHtml(friend.display_name)}" class="mx-auto mb-1.5 h-12 w-12 rounded-full border border-white/20 object-cover shadow" />`
-        : `<div class="mx-auto mb-1.5 flex h-12 w-12 items-center justify-center rounded-full bg-black/30 text-2xl">${getDefaultBotEmoji(friend.display_name)}</div>`;
+        ? `<img src="${botAvatar}" alt="${escapeHtml(friend.display_name)}" class="mx-auto mb-2 h-14 w-14 rounded-full border-2 border-white/20 object-cover shadow-lg" />`
+        : `<div class="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-black/30 text-3xl shadow-inner">${getDefaultBotEmoji(friend.display_name)}</div>`;
 
       const box = document.getElementById('messages-box');
-      box.innerHTML = `<div class="rounded-xl border ${persona.badgeColor} p-3 text-center text-xs">
+      const welcomeCard = document.createElement('div');
+      welcomeCard.className = `mx-auto max-w-lg rounded-3xl border ${persona.badgeColor} p-4 text-center text-xs shadow-lg backdrop-blur-sm`;
+      welcomeCard.innerHTML = `
         ${avatarBadgeHtml}
-        <span class="inline-block rounded-full bg-black/30 px-2.5 py-0.5 text-[10px] font-semibold mb-1">${escapeHtml(persona.roleBadge)}</span><br/>
-        กำลังคุยใน <strong class="text-white">${escapeHtml(friend.display_name)}</strong><br/>
-        <span class="opacity-85">${escapeHtml(friend.bio || '')}</span>
-      </div>`;
+        <span class="inline-block rounded-full bg-black/30 px-3 py-0.5 text-[10px] font-semibold tracking-wide mb-1.5">${escapeHtml(persona.roleBadge)}</span>
+        <h3 class="text-sm font-bold text-white">${escapeHtml(friend.display_name)}</h3>
+        <p class="mt-0.5 opacity-85">${escapeHtml(friend.bio || '')}</p>
+      `;
+
+      // ปุ่มคำสั่งด่วน (Quick Prompt Chips)
+      if (Array.isArray(persona.quickPrompts) && persona.quickPrompts.length > 0) {
+        const chipsWrap = document.createElement('div');
+        chipsWrap.className = 'mt-3 flex flex-wrap justify-center gap-1.5';
+        persona.quickPrompts.forEach((promptText) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-[11px] font-medium text-neutral-100 transition hover:scale-[1.02] hover:border-emerald-400/60 hover:bg-emerald-500/20';
+          chip.textContent = promptText;
+          chip.addEventListener('click', () => {
+            msgInput.value = promptText.replace(/^[^\s]+\s/, '');
+            msgInput.focus();
+          });
+          chipsWrap.appendChild(chip);
+        });
+        welcomeCard.appendChild(chipsWrap);
+      }
+
+      box.innerHTML = '';
+      box.appendChild(welcomeCard);
 
       if (friend.isVirtualGroup) {
         if (msgChannel) {
@@ -2457,10 +2628,10 @@
       const wrapper = document.createElement('div');
       if (msg.id) wrapper.id = `msg-${msg.id}`;
       wrapper.dataset.msgItem = '1';
-      wrapper.className = `group flex items-end gap-2 ${isMine ? 'justify-end' : 'justify-start'}`;
+      wrapper.className = `msg-animate group flex items-end gap-2.5 ${isMine ? 'justify-end' : 'justify-start'}`;
 
       const avatarEl = document.createElement('div');
-      avatarEl.className = 'h-7 w-7 shrink-0 overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 flex items-center justify-center mb-1';
+      avatarEl.className = 'h-7 w-7 shrink-0 overflow-hidden rounded-full border border-neutral-700 bg-neutral-800 flex items-center justify-center mb-1 shadow-sm';
       if (isMine) {
         avatarEl.innerHTML = avatarStore.userAvatar
           ? `<img src="${avatarStore.userAvatar}" alt="Me" class="h-full w-full object-cover" />`
@@ -2477,7 +2648,7 @@
       }
 
       const contentCol = document.createElement('div');
-      contentCol.className = `flex max-w-[85%] flex-col ${isMine ? 'items-end' : 'items-start'}`;
+      contentCol.className = `flex max-w-[85%] sm:max-w-[76%] flex-col ${isMine ? 'items-end' : 'items-start'}`;
 
       if (!isMine && extra.customSpeakerName) {
         const speakerLabel = document.createElement('span');
@@ -2499,17 +2670,17 @@
       }
 
       const bubble = document.createElement('div');
-      bubble.className = `w-full rounded-2xl px-3.5 py-2.5 text-sm ${
+      bubble.className = `w-full px-4 py-2.5 text-sm shadow-md ${
         extra.isErrorNotice
-          ? 'border border-amber-500/50 bg-amber-950/40 text-amber-200 whitespace-pre-wrap'
+          ? 'rounded-2xl border border-amber-500/50 bg-amber-950/45 text-amber-200 whitespace-pre-wrap'
           : isMine
-            ? 'bg-emerald-600 text-white whitespace-pre-wrap'
-            : 'bg-neutral-800 text-neutral-100'
+            ? 'rounded-2xl rounded-br-sm bg-gradient-to-br from-emerald-600 to-teal-600 text-white whitespace-pre-wrap shadow-emerald-950/30'
+            : 'ai-bubble-card rounded-2xl rounded-bl-sm border border-neutral-800 bg-neutral-900/90 text-neutral-100'
       }`;
 
       if (userSettings.showTrace && !isMine && Array.isArray(extra.agentSteps) && extra.agentSteps.length > 0) {
         const traceBox = document.createElement('div');
-        traceBox.className = 'mb-2 rounded-xl border border-neutral-700/80 bg-neutral-900/85 px-2.5 py-1.5 text-[11px] text-neutral-300 space-y-0.5';
+        traceBox.className = 'mb-2 rounded-xl border border-neutral-700/70 bg-neutral-950/75 px-2.5 py-1.5 text-[11px] text-neutral-300 space-y-0.5';
         extra.agentSteps.forEach((step) => {
           const line = document.createElement('div');
           line.textContent = step;
@@ -2556,7 +2727,7 @@
         imgWrap.className = 'mb-2 space-y-2';
 
         const loadingHint = document.createElement('div');
-        loadingHint.className = 'flex items-center gap-2 rounded-xl border border-amber-500/40 bg-neutral-900/90 px-3 py-4 text-xs text-amber-300';
+        loadingHint.className = 'flex items-center gap-2 rounded-xl border border-amber-500/40 bg-neutral-950/90 px-3 py-4 text-xs text-amber-300';
         loadingHint.textContent = '🎨 AI Worker กำลังเรนเดอร์ภาพส่งกลับมาให้ทีมผู้ช่วย...';
         imgWrap.appendChild(loadingHint);
 
@@ -2662,7 +2833,7 @@
 
       files.forEach((f) => {
         const fileCard = document.createElement('div');
-        fileCard.className = 'mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-700 bg-neutral-900/90 p-2.5';
+        fileCard.className = 'mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-neutral-700 bg-neutral-950/90 p-2.5';
 
         const info = document.createElement('div');
         info.className = 'flex items-center gap-2 overflow-hidden';
@@ -2945,12 +3116,23 @@
           const friendName = activeChatTarget.display_name || 'AI';
           const typingId = `typing-${Date.now()}`;
           const box = document.getElementById('messages-box');
+
+          // การ์ดแสดงแอนิเมชันกำลังพิมพ์ (Bouncing Dots)
           const typingDiv = document.createElement('div');
           typingDiv.id = typingId;
-          typingDiv.className = 'rounded-xl border border-purple-500/30 bg-neutral-900/80 px-3 py-2 text-xs text-purple-300';
-          typingDiv.textContent = isTeamCmd
-            ? `🤝 ทีมผู้ช่วยทั้ง 3 คน (พี่วิน → เจ๊ปุ๊ก → น้องมะลิ) กำลังประสานงานส่งต่องานกัน รอสักครู่...`
-            : `⚙️ ${friendName} กำลังวิเคราะห์คำสั่งและประสานงานกับ AI Worker...`;
+          typingDiv.className = 'msg-animate flex items-center gap-2.5 rounded-2xl border border-purple-500/30 bg-neutral-900/90 px-4 py-2.5 text-xs text-purple-300 shadow-md w-fit max-w-[85%]';
+          typingDiv.innerHTML = `
+            <span class="flex items-center gap-1 text-emerald-400">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </span>
+            <span>${
+              isTeamCmd
+                ? 'ทีมผู้ช่วยทั้ง 3 คน (พี่วิน → เจ๊ปุ๊ก → น้องมะลิ) กำลังประสานงาน...'
+                : `${escapeHtml(friendName)} กำลังคิดคำตอบ...`
+            }</span>
+          `;
           box.appendChild(typingDiv);
           box.scrollTop = box.scrollHeight;
 
