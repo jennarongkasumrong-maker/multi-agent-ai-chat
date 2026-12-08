@@ -2523,18 +2523,78 @@
       });
     }
 
-    async function loadFriends() {
-      const { data: friends, error } = await sb
-        .from('ai_friends')
-        .select('*')
-        .order('sort_order', { ascending: true });
+   async function loadFriends() {
+      const nameEl = document.getElementById('active-chat-name');
+      const subEl = document.getElementById('active-chat-subtitle');
+      const errBox = document.getElementById('chat-error');
 
-      if (error || !friends || friends.length === 0) return;
+      try {
+        const { data: friends, error } = await sb
+          .from('ai_friends')
+          .select('*')
+          .order('sort_order', { ascending: true });
 
-      cachedFriendsList = friends;
-      if (!selectedFriend) selectedFriend = friends[0];
-      renderFriendsListUI(friends);
-      await selectFriend(selectedFriend);
+        if (error) {
+          console.error('loadFriends error:', error);
+          if (errBox) {
+            errBox.textContent = `โหลดรายชื่อผู้ช่วยไม่สำเร็จ: ${error.message}`;
+            errBox.classList.remove('hidden');
+          }
+        }
+
+        if (friends && friends.length > 0) {
+          cachedFriendsList = friends;
+          if (!selectedFriend) selectedFriend = friends[0];
+          renderFriendsListUI(friends);
+          await selectFriend(selectedFriend);
+          return;
+        }
+
+        // Fallback กรณีตาราง ai_friends ยังว่างหรือติด RLS
+        const fallbackFriends = [
+          {
+            id: 'team-all',
+            name: 'ทีมผู้ช่วยส่วนตัว',
+            role_title: 'พี่วิน • เจ๊ปุ๊ก • น้องมะลิ',
+            specialty: 'ประสานงานครบวงจร',
+            personality: 'ช่วยกันวางแผน คิดไอเดีย และสรุปงาน',
+            is_group: true
+          },
+          {
+            id: 'pwin',
+            name: 'พี่วิน',
+            role_title: 'นักวางแผน & โค้ด',
+            specialty: 'วางแผน โค้ด การเงิน',
+            personality: 'สุขุม รอบคอบ เป็นขั้นเป็นตอน',
+            is_group: false
+          },
+          {
+            id: 'jpook',
+            name: 'เจ๊ปุ๊ก',
+            role_title: 'ครีเอทีฟ & การตลาด',
+            specialty: 'ไอเดีย แคมเปญ สายฮา',
+            personality: 'สนุกสนาน มีพลัง คิดนอกกรอบ',
+            is_group: false
+          },
+          {
+            id: 'mali',
+            name: 'น้องมะลิ',
+            role_title: 'เลขาส่วนตัว',
+            specialty: 'สรุปงาน จัดทำไฟล์',
+            personality: 'สุภาพ เรียบร้อย ใส่ใจรายละเอียด',
+            is_group: false
+          }
+        ];
+
+        cachedFriendsList = fallbackFriends;
+        if (!selectedFriend) selectedFriend = fallbackFriends[0];
+        renderFriendsListUI(fallbackFriends);
+        await selectFriend(selectedFriend);
+      } catch (err) {
+        console.error('loadFriends exception:', err);
+        if (nameEl) nameEl.textContent = 'โหลดรายชื่อไม่สำเร็จ';
+        if (subEl) subEl.textContent = err.message || 'กรุณาตรวจสอบการเชื่อมต่อฐานข้อมูล';
+      }
     }
 
     async function selectFriend(friend) {
