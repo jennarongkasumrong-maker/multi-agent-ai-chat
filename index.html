@@ -802,7 +802,7 @@
   </div>
 
   <script>
-// =========================================================
+    // =========================================================
     // 0. ระบบสลับธีม Dark Mode / Light Mode & แบนเนอร์แจ้งเตือน
     // =========================================================
     const THEME_STORAGE_KEY = 'multi_agent_ui_theme_v1';
@@ -953,7 +953,7 @@
       document.head.appendChild(favicon);
 
       const manifestObj = {
-        name: 'ระบบผู้ช่วยส่วนตัว Multi-Agent AI',
+        name: 'ผู้ช่วยส่วนตัว Agent AI',
         short_name: 'AI ผู้ช่วยส่วนตัว',
         description: 'ทีมผู้ช่วยส่วนตัว AI พี่วิน เจ๊ปุ๊ก และน้องมะลิ',
         start_url: baseUrl,
@@ -3003,6 +3003,24 @@
     // =========================================================
     // 9. ส่งข้อความ + แนบไฟล์ + เรียก Edge Function rapid-responder
     // =========================================================
+    async function getValidUserJwtToken() {
+      if (!sb) return null;
+      const { data: sessionData, error: sessionErr } = await sb.auth.getSession();
+      let token = sessionErr ? null : sessionData?.session?.access_token;
+
+      if (!token || token.startsWith('sb_')) {
+        const { data: refreshed, error: refreshErr } = await sb.auth.refreshSession();
+        if (!refreshErr && refreshed?.session?.access_token) {
+          token = refreshed.session.access_token;
+        }
+      }
+
+      if (!token || token.startsWith('sb_')) {
+        return null;
+      }
+      return token;
+    }
+
     chatForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!selectedFriend || !currentUser || !sb) return;
@@ -3027,10 +3045,9 @@
       showTyping(selectedFriend.is_group ? 'ทีมผู้ช่วยกำลังประสานงาน...' : `${selectedFriend.name} กำลังคิด...`);
 
       try {
-        const { data: sessionData, error: sessionErr } = await sb.auth.getSession();
-        const bearerToken = sessionData?.session?.access_token;
-        if (sessionErr || !bearerToken) {
-          throw new Error('เซสชันหมดอายุหรือไม่พบโทเค็นผู้ใช้ กรุณาเข้าสู่ระบบใหม่อีกครั้ง');
+        const bearerToken = await getValidUserJwtToken();
+        if (!bearerToken) {
+          throw new Error('เซสชันหมดอายุหรือไม่พบ JWT ของผู้ใช้ กรุณากดออกจากระบบแล้วเข้าสู่ระบบใหม่อีกครั้ง');
         }
 
         const promptTextForAI = text || 'ช่วยดูและวิเคราะห์ไฟล์ทั้งหมดที่แนบมานี้อย่างละเอียด';
