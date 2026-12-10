@@ -3101,14 +3101,22 @@
             .limit(80);
           if (Array.isArray(data)) messages = data;
       } else {
-          // ดึงทั้งแบบใหม่ (เช็ก friend_id) และแบบเก่า (เช็กคู่ sender_id <-> receiver_id) พร้อมกัน
+          const isFriendUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(friend.id || '').trim());
+          const orFilters = [
+            `and(user_id.eq.${currentUser.id},friend_id.eq.${friend.id})`
+          ];
+          if (isFriendUuid) {
+            orFilters.push(
+              `and(sender_id.eq.${currentUser.id},receiver_id.eq.${friend.id})`,
+              `and(sender_id.eq.${friend.id},receiver_id.eq.${currentUser.id})`
+            );
+          }
+
           const { data, error } = await sb
             .from('messages')
             .select('*')
             .is('group_id', null)
-            .or(
-              `and(user_id.eq.${currentUser.id},friend_id.eq.${friend.id}),and(sender_id.eq.${currentUser.id},receiver_id.eq.${friend.id}),and(sender_id.eq.${friend.id},receiver_id.eq.${currentUser.id})`
-            )
+            .or(orFilters.join(','))
             .order('created_at', { ascending: true })
             .limit(80);
 
