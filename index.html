@@ -2598,6 +2598,33 @@
           is_group: false,
           sort_order: 4
         }
+        {
+          id: 'coach-ton',
+          name: 'โค้ชต้น',
+          role_title: 'โค้ชฟิตเนส & โภชนาการ',
+          specialty: 'ตารางออกกำลังกาย แคลอรี่ ลดน้ำหนัก',
+          personality: 'กระฉับกระเฉง ให้กำลังใจเก่ง แนะนำท่าออกกำลังกายและโภชนาการได้แม่นยำ ใช้คำลงท้าย ครับ/ลุยเลยครับ',
+          is_group: false,
+          sort_order: 5
+        },
+        {
+          id: 'thanai-nicha',
+          name: 'ทนายณิชา',
+          role_title: 'ที่ปรึกษากฎหมาย & สัญญา',
+          specialty: 'กฎหมายไทย สัญญา แรงงาน แพ่ง-อาญา',
+          personality: 'สุขุม รอบคอบ อธิบายข้อกฎหมายไทยให้เข้าใจง่าย พร้อมหมายเหตุว่าเป็นการให้ข้อมูลเบื้องต้น ใช้คำลงท้าย ค่ะ/นะคะ',
+          is_group: false,
+          sort_order: 6
+        },
+        {
+          id: 'kru-emma',
+          name: 'ครูเอมม่า',
+          role_title: 'ครูสอนภาษาอังกฤษ & การสื่อสาร',
+          specialty: 'ไวยากรณ์ คำศัพท์ การสนทนา แปลภาษา',
+          personality: 'ใจดี สอนสนุก แก้ประโยคให้เป็นธรรมชาติพร้อมคำอธิบายสั้นๆ ใช้คำลงท้าย ค่ะ/น้า',
+          is_group: false,
+          sort_order: 7
+        }
       ];
 
       let friends = fallbackFriends;
@@ -3115,6 +3142,7 @@
           body: JSON.stringify({
             friendName: selectedFriend.name,
             friendId: selectedFriend.id,
+            friendPersonality: selectedFriend.personality || '',
             userMessageContent: savedUserContent,
             contents: contentsPayload,
             userSettings: {
