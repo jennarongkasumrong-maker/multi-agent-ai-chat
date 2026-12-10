@@ -3100,42 +3100,26 @@
             .order('created_at', { ascending: true })
             .limit(80);
           if (Array.isArray(data)) messages = data;
-        } else {
-          // 1) ค้นหาจาก friend_id ตรงๆ ก่อน
-          let { data, error } = await sb
+      } else {
+          // ดึงทั้งแบบใหม่ (เช็ก friend_id) และแบบเก่า (เช็กคู่ sender_id <-> receiver_id) พร้อมกัน
+          const { data, error } = await sb
             .from('messages')
             .select('*')
-            .eq('user_id', currentUser.id)
-            .eq('friend_id', friend.id)
+            .is('group_id', null)
+            .or(
+              `and(user_id.eq.${currentUser.id},friend_id.eq.${friend.id}),and(sender_id.eq.${currentUser.id},receiver_id.eq.${friend.id}),and(sender_id.eq.${friend.id},receiver_id.eq.${currentUser.id})`
+            )
             .order('created_at', { ascending: true })
             .limit(80);
 
           if (error) console.error('Load AI messages error:', error);
-
-          // 2) หากไม่พบ (กรณีประวัติเก่าเก็บ friend_id เป็นรหัสอื่น) ให้ค้นหาสำรองจากชื่อผู้ช่วยในห้องแชทนั้น
-          if ((!data || data.length === 0) && friend.name) {
-            const { data: fallbackData } = await sb
-              .from('messages')
-              .select('*')
-              .eq('user_id', currentUser.id)
-              .is('group_id', null)
-              .eq('sender_name', friend.name)
-              .order('created_at', { ascending: true })
-              .limit(80);
-
-            if (Array.isArray(fallbackData) && fallbackData.length > 0) {
-              data = fallbackData;
-            }
-          }
-
           if (Array.isArray(data)) messages = data;
         }
-      }
 
       box.innerHTML = '';
       chatHistoryForAI = [];
 
-     if (messages.length === 0) {
+      if (messages.length === 0) {
         const welcomeText = getWelcomeGreeting(friend);
         renderMessage({
           sender_type: 'ai',
