@@ -330,7 +330,7 @@
     </aside>
 
     <!-- คอลัมน์ 3: พื้นที่ห้องแชทหลัก -->
-    <section class="flex min-w-0 flex-1 flex-col bg-neutral-950">
+    <section class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-neutral-950">
       <header class="flex items-center justify-between border-b border-neutral-800 bg-neutral-900/90 px-3 sm:px-4 py-2.5 backdrop-blur">
         <div class="flex min-w-0 items-center gap-2.5">
           <button id="mobile-open-chats-top-btn" type="button" title="เปิดรายชื่อแชท"
@@ -427,7 +427,7 @@
       </div>
 
       <!-- กล่องข้อความ -->
-      <main id="messages-box" class="flex-1 space-y-3 overflow-y-auto p-3 sm:p-4"></main>
+      <main id="messages-box" class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 sm:p-4"></main>
 
       <!-- แถบแจ้งเตือนข้อความผิดพลาด -->
       <div id="chat-error" class="hidden px-4 pb-1 text-center text-xs text-red-400"></div>
