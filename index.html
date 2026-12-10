@@ -3127,13 +3127,19 @@
           content: welcomeText
         });
       } else {
-        messages.forEach((m) => {
-          renderMessage(m);
-          chatHistoryForAI.push({
-            role: m.sender_id === currentUser.id && m.sender_type === 'user' ? 'user' : 'assistant',
-            content: m.sender_name ? `[${m.sender_name}]: ${m.content}` : m.content
-          });
-        });
+       messages.forEach((m) => {
+  const isUserMsg = m.sender_id === currentUser.id || m.sender_type === 'user';
+  const normalizedMsg = {
+    ...m,
+    sender_type: isUserMsg ? 'user' : 'ai',
+    sender_name: m.sender_name || (isUserMsg ? 'คุณ' : friend.name),
+  };
+  renderMessage(normalizedMsg);
+  chatHistoryForAI.push({
+    role: isUserMsg ? 'user' : 'assistant',
+    content: `[${normalizedMsg.sender_name}]: ${m.content}`,
+  });
+});
       }
 
       if (sb && currentUser) {
