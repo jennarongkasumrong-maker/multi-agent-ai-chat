@@ -181,6 +181,7 @@
         <img src="./app-icon.jpg" alt="ผู้ช่วยส่วนตัว Agent AI" class="mx-auto mb-3 h-16 w-16 rounded-2xl border border-neutral-700 object-cover shadow-lg" />
         <h1 class="text-xl font-bold tracking-tight text-white">ผู้ช่วยส่วนตัว Agent AI</h1>
         <p class="mt-1 text-xs text-neutral-400">พี่วิน • เจ๊ปุ๊ก • น้องมะลิ พร้อมช่วยงานคุณทุกวัน</p>
+        <p id="auth-title" class="mt-2 text-sm font-semibold text-emerald-400">เข้าสู่ระบบ</p>
       </div>
 
       <form id="auth-form" class="space-y-3">
@@ -2293,7 +2294,7 @@
       settingsModal.classList.add('flex');
     }
 
-    settingsBtn.addEventListener('click', openSettingsModal);
+    if (settingsBtn) settingsBtn.addEventListener('click', openSettingsModal);
     railProfileBtn.addEventListener('click', openSettingsModal);
     closeSettingsBtn.addEventListener('click', () => {
       settingsModal.classList.add('hidden');
