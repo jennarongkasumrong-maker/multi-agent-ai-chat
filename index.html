@@ -3602,7 +3602,7 @@
         return;
       }
 
-      if (selectedFriend.roomType === 'custom_group') {
+     if (selectedFriend.roomType === 'custom_group') {
         try {
           const { data: inserted, error } = await sb.from('messages').insert({
             user_id: currentUser.id,
@@ -3666,7 +3666,7 @@
             throw new Error(aiData.error || `HTTP ${aiRes.status}`);
           }
 
-          const cleanReply = (aiData.reply || '...').replace(/^\[(พี่วิน|เจ๊ปุ๊ก|น้องมะลิ)\]\s*:?\s*/, '');
+          const cleanReply = (aiData.reply || '...').replace(/^\[(พี่วิน|เจ๊ปุ๊ก|น้องมะลิ|โค้ชต้น|ทนายณิชา|ครูเอมม่า)\]\s*:?\s*/, '');
           const { data: aiSaved } = await sb.from('messages').insert({
             user_id: currentUser.id,
             sender_id: currentUser.id,
@@ -3678,6 +3678,14 @@
 
           if (aiSaved && !document.querySelector(`[data-msg-id="${aiSaved.id}"]`)) {
             renderMessage({ ...aiSaved, imageUrl: aiData.imageUrl || null, sources: aiData.sources || null });
+          } else if (!aiSaved) {
+            renderMessage({
+              sender_type: 'ai',
+              sender_name: mentionedAi.name,
+              content: cleanReply,
+              imageUrl: aiData.imageUrl || null,
+              sources: aiData.sources || null
+            });
           }
           chatHistoryForAI.push({ role: 'assistant', content: `[${mentionedAi.name}]: ${cleanReply}` });
         } catch (err) {
@@ -3691,7 +3699,34 @@
         return;
       }
 
-      renderMessage({ sender_type: 'user', content: displayUserText }, attachmentsToSend);
+    const promptTextForAI = text || 'ช่วยดูและวิเคราะห์ไฟล์ทั้งหมดที่แนบมานี้อย่างละเอียด';
+      const attachmentSummary = attachmentsToSend.length > 0
+        ? ` [แนบ ${attachmentsToSend.length} ไฟล์: ${attachmentsToSend.map(a => a.name).join(', ')}]`
+        : '';
+      const savedUserContent = (text || 'ช่วยวิเคราะห์ไฟล์ที่แนบมานี้หน่อย') + attachmentSummary;
+
+      let savedUserMsg = null;
+      try {
+        const { data: uRow } = await sb
+          .from('messages')
+          .insert({
+            user_id: currentUser.id,
+            sender_id: currentUser.id,
+            sender_name: myDisplayName,
+            sender_type: 'user',
+            friend_id: selectedFriend.id,
+            content: savedUserContent,
+            coins_charged: MESSAGE_COST
+          })
+          .select()
+          .single();
+        savedUserMsg = uRow || null;
+      } catch (_) {}
+
+      renderMessage(
+        savedUserMsg || { id: `tmp-u-${Date.now()}`, sender_type: 'user', sender_name: myDisplayName, content: displayUserText },
+        attachmentsToSend
+      );
       showTyping(selectedFriend.is_group ? 'ทีมผู้ช่วยกำลังประสานงาน...' : `${selectedFriend.name} กำลังคิด...`);
 
       try {
@@ -3699,12 +3734,6 @@
         if (!bearerToken) {
           throw new Error('เซสชันหมดอายุหรือไม่พบ JWT ของผู้ใช้ กรุณากดออกจากระบบแล้วเข้าสู่ระบบใหม่อีกครั้ง');
         }
-
-        const promptTextForAI = text || 'ช่วยดูและวิเคราะห์ไฟล์ทั้งหมดที่แนบมานี้อย่างละเอียด';
-        const attachmentSummary = attachmentsToSend.length > 0
-          ? ` [แนบ ${attachmentsToSend.length} ไฟล์: ${attachmentsToSend.map(a => a.name).join(', ')}]`
-          : '';
-        const savedUserContent = (text || 'ช่วยวิเคราะห์ไฟล์ที่แนบมานี้หน่อย') + attachmentSummary;
 
         const userParts = [{ text: promptTextForAI }];
         for (const att of attachmentsToSend) {
@@ -3778,9 +3807,28 @@
         }
 
         const senderName = selectedFriend.is_group ? 'พี่วิน' : selectedFriend.name;
-        const cleanReply = rawReply.replace(/^\[(พี่วิน|เจ๊ปุ๊ก|น้องมะลิ)\]\s*:?\s*/, '');
+        const cleanReply = rawReply.replace(/^\[(พี่วิน|เจ๊ปุ๊ก|น้องมะลิ|โค้ชต้น|ทนายณิชา|ครูเอมม่า)\]\s*:?\s*/, '');
+
+        let savedAiMsg = null;
+        try {
+          const { data: aRow } = await sb
+            .from('messages')
+            .insert({
+              user_id: currentUser.id,
+              sender_id: currentUser.id,
+              sender_name: senderName,
+              sender_type: 'ai',
+              friend_id: selectedFriend.id,
+              content: cleanReply,
+              coins_charged: 0
+            })
+            .select()
+            .single();
+          savedAiMsg = aRow || null;
+        } catch (_) {}
 
         renderMessage({
+          ...(savedAiMsg || { id: `tmp-a-${Date.now()}` }),
           sender_type: 'ai',
           sender_name: senderName,
           content: cleanReply,
