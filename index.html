@@ -2412,7 +2412,7 @@
       });
     });
 
-    historyBtn.addEventListener('click', async () => {
+    if (historyBtn) historyBtn.addEventListener('click', async () => {
       if (!currentUser || !sb) return;
       historyModal.classList.remove('hidden');
       historyModal.classList.add('flex');
