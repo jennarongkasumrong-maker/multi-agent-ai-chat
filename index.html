@@ -3101,16 +3101,36 @@
             .limit(80);
           if (Array.isArray(data)) messages = data;
       } else {
-          const isFriendUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(friend.id || '').trim());
+         const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+          const legacyNameToUuids = {
+            'น้องมะลิ': ['11111111-1111-1111-1111-111111111111'],
+            'พี่วิน': ['11111111-1111-4111-8111-111111111102'],
+            'เจ๊ปุ๊ก': ['11111111-1111-4111-8111-111111111103'],
+          };
+
+          const legacyUuids = new Set();
+          const rawId = String(friend?.id || '').trim();
+          if (uuidRegex.test(rawId)) {
+            legacyUuids.add(rawId);
+          }
+
+          const friendName = String(friend?.name || '');
+          Object.entries(legacyNameToUuids).forEach(([keyName, ids]) => {
+            if (friendName.includes(keyName)) {
+              ids.forEach((uid) => legacyUuids.add(uid));
+            }
+          });
+
           const orFilters = [
             `and(user_id.eq.${currentUser.id},friend_id.eq.${friend.id})`
           ];
-          if (isFriendUuid) {
+
+          legacyUuids.forEach((uid) => {
             orFilters.push(
-              `and(sender_id.eq.${currentUser.id},receiver_id.eq.${friend.id})`,
-              `and(sender_id.eq.${friend.id},receiver_id.eq.${currentUser.id})`
+              `and(sender_id.eq.${currentUser.id},receiver_id.eq.${uid})`,
+              `and(sender_id.eq.${uid},receiver_id.eq.${currentUser.id})`
             );
-          }
+          });
 
           const { data, error } = await sb
             .from('messages')
