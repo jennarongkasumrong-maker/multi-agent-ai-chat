@@ -3156,19 +3156,20 @@
           content: welcomeText
         });
       } else {
-       messages.forEach((m) => {
-  const isUserMsg = m.sender_id === currentUser.id || m.sender_type === 'user';
-  const normalizedMsg = {
-    ...m,
-    sender_type: isUserMsg ? 'user' : 'ai',
-    sender_name: m.sender_name || (isUserMsg ? 'คุณ' : friend.name),
-  };
-  renderMessage(normalizedMsg);
-  chatHistoryForAI.push({
-    role: isUserMsg ? 'user' : 'assistant',
-    content: `[${normalizedMsg.sender_name}]: ${m.content}`,
-  });
-});
+      messages.forEach((m) => {
+          const isAiMsg = m.sender_type === 'ai';
+          const isUserMsg = !isAiMsg && (m.sender_type === 'user' || m.sender_id === currentUser.id);
+          const normalizedMsg = {
+            ...m,
+            sender_type: isAiMsg ? 'ai' : 'user',
+            sender_name: m.sender_name || (isAiMsg ? friend.name : 'คุณ'),
+          };
+          renderMessage(normalizedMsg);
+          chatHistoryForAI.push({
+            role: isAiMsg ? 'assistant' : 'user',
+            content: `[${normalizedMsg.sender_name}]: ${m.content}`,
+          });
+        });
       }
 
       if (sb && currentUser) {
