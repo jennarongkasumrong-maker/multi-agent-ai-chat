@@ -3101,13 +3101,33 @@
             .limit(80);
           if (Array.isArray(data)) messages = data;
         } else {
-          const { data } = await sb
+          // 1) ค้นหาจาก friend_id ตรงๆ ก่อน
+          let { data, error } = await sb
             .from('messages')
             .select('*')
             .eq('user_id', currentUser.id)
             .eq('friend_id', friend.id)
             .order('created_at', { ascending: true })
-            .limit(60);
+            .limit(80);
+
+          if (error) console.error('Load AI messages error:', error);
+
+          // 2) หากไม่พบ (กรณีประวัติเก่าเก็บ friend_id เป็นรหัสอื่น) ให้ค้นหาสำรองจากชื่อผู้ช่วยในห้องแชทนั้น
+          if ((!data || data.length === 0) && friend.name) {
+            const { data: fallbackData } = await sb
+              .from('messages')
+              .select('*')
+              .eq('user_id', currentUser.id)
+              .is('group_id', null)
+              .eq('sender_name', friend.name)
+              .order('created_at', { ascending: true })
+              .limit(80);
+
+            if (Array.isArray(fallbackData) && fallbackData.length > 0) {
+              data = fallbackData;
+            }
+          }
+
           if (Array.isArray(data)) messages = data;
         }
       }
