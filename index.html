@@ -331,7 +331,7 @@
 
     <!-- คอลัมน์ 3: พื้นที่ห้องแชทหลัก -->
     <section class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-neutral-950">
-      <header class="flex items-center justify-between border-b border-neutral-800 bg-neutral-900/90 px-3 sm:px-4 py-2.5 backdrop-blur">
+      <header class="relative z-40 flex items-center justify-between border-b border-neutral-800 bg-neutral-900/90 px-3 sm:px-4 py-2.5 backdrop-blur">
         <div class="flex min-w-0 items-center gap-2.5">
           <button id="mobile-open-chats-top-btn" type="button" title="เปิดรายชื่อแชท"
             class="md:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-neutral-200 hover:bg-neutral-700">
@@ -377,8 +377,8 @@
                 <circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" />
               </svg>
             </button>
-            <div id="header-more-menu"
-              class="hidden absolute right-0 top-10 z-40 w-52 rounded-2xl border border-neutral-700 bg-neutral-900 p-1.5 text-xs shadow-2xl">
+           <div id="header-more-menu"
+  class="hidden absolute right-0 top-10 z-50 w-52 rounded-2xl border border-neutral-700 bg-neutral-900 p-1.5 text-xs shadow-2xl">
               <button id="menu-keep-btn" type="button" class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-neutral-200 hover:bg-neutral-800">
                 <span>🔖</span><span>Keep บันทึกช่วยจำ</span>
               </button>
