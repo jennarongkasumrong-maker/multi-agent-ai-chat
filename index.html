@@ -1928,9 +1928,68 @@
       headerMoreMenu.classList.add('hidden');
       openKeepModal();
     });
-    document.getElementById('menu-history-btn').addEventListener('click', () => {
-      headerMoreMenu.classList.add('hidden');
-      historyBtn.click();
+   document.getElementById('menu-history-btn')?.addEventListener('click', async () => {
+      if (typeof headerMoreMenu !== 'undefined' && headerMoreMenu) {
+        headerMoreMenu.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('history-modal');
+      const list = document.getElementById('history-list');
+      if (!modal || !list) return;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      list.innerHTML = '<p class="py-6 text-center text-neutral-400">กำลังโหลดประวัติ...</p>';
+
+      if (!sb || !currentUser) {
+        list.innerHTML = '<p class="py-6 text-center text-rose-400">กรุณาเข้าสู่ระบบก่อนดูประวัติเหรียญ</p>';
+        return;
+      }
+
+      const { data, error } = await sb
+        .from('coin_transactions')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false })
+        .limit(20);
+
+      if (error) {
+        console.error('Load coin history error:', error);
+        list.innerHTML = '<p class="py-6 text-center text-rose-400">โหลดประวัติเหรียญไม่สำเร็จ</p>';
+        return;
+      }
+
+      if (!Array.isArray(data) || data.length === 0) {
+        list.innerHTML = '<p class="py-6 text-center text-neutral-500">ยังไม่มีรายการธุรกรรมเหรียญ</p>';
+        return;
+      }
+
+      list.innerHTML = data.map((tx) => {
+        const amt = Number(tx.amount || 0);
+        const isPositive = amt > 0;
+        const sign = isPositive ? '+' : '';
+        const colorClass = isPositive ? 'text-emerald-400' : 'text-amber-300';
+        const timeText = tx.created_at
+          ? new Date(tx.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })
+          : '';
+
+        return `
+          <div class="flex items-center justify-between gap-3 py-2.5">
+            <div class="min-w-0">
+              <p class="truncate font-medium text-neutral-200">${tx.note || tx.type || 'รายการเหรียญ'}</p>
+              <p class="text-[11px] text-neutral-500">${timeText}</p>
+            </div>
+            <span class="shrink-0 font-bold ${colorClass}">${sign}${amt} เหรียญ</span>
+          </div>
+        `;
+      }).join('');
+    });
+
+    document.getElementById('close-history-btn')?.addEventListener('click', () => {
+      const modal = document.getElementById('history-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     });
     document.getElementById('menu-theme-btn').addEventListener('click', () => {
       headerMoreMenu.classList.add('hidden');
