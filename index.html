@@ -3097,26 +3097,36 @@
             .select('*')
             .is('group_id', null)
             .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${friend.id}),and(sender_id.eq.${friend.id},receiver_id.eq.${currentUser.id})`)
-            .order('created_at', { ascending: true })
-            .limit(80);
-          if (Array.isArray(data)) messages = data;
+            .order('created_at', { ascending: false })
+            .limit(100);
+          if (Array.isArray(data)) messages = data.reverse();
         } else if (friend.roomType === 'custom_group') {
           const { data } = await sb
             .from('messages')
             .select('*')
             .eq('group_id', friend.id)
-            .order('created_at', { ascending: true })
-            .limit(80);
-          if (Array.isArray(data)) messages = data;
-      } else {
-         const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+            .order('created_at', { ascending: false })
+            .limit(100);
+          if (Array.isArray(data)) messages = data.reverse();
+        } else {
+          const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
           const legacyNameToUuids = {
             'น้องมะลิ': ['11111111-1111-1111-1111-111111111111'],
             'พี่วิน': ['11111111-1111-4111-8111-111111111102'],
             'เจ๊ปุ๊ก': ['11111111-1111-4111-8111-111111111103'],
           };
+          const nameToSlugIds = {
+            'น้องมะลิ': ['mali'],
+            'พี่วิน': ['pwin'],
+            'เจ๊ปุ๊ก': ['jpook'],
+            'โค้ชต้น': ['coach-ton'],
+            'ทนายณิชา': ['thanai-nicha'],
+            'ครูเอมม่า': ['kru-emma'],
+            'ทีมผู้ช่วย': ['team-all'],
+          };
 
           const legacyUuids = new Set();
+          const candidateFriendIds = new Set([String(friend.id)]);
           const rawId = String(friend?.id || '').trim();
           if (uuidRegex.test(rawId)) {
             legacyUuids.add(rawId);
@@ -3125,13 +3135,22 @@
           const friendName = String(friend?.name || '');
           Object.entries(legacyNameToUuids).forEach(([keyName, ids]) => {
             if (friendName.includes(keyName)) {
-              ids.forEach((uid) => legacyUuids.add(uid));
+              ids.forEach((uid) => {
+                legacyUuids.add(uid);
+                candidateFriendIds.add(uid);
+              });
+            }
+          });
+          Object.entries(nameToSlugIds).forEach(([keyName, slugs]) => {
+            if (friendName.includes(keyName)) {
+              slugs.forEach((s) => candidateFriendIds.add(s));
             }
           });
 
-          const orFilters = [
-            `and(user_id.eq.${currentUser.id},friend_id.eq.${friend.id})`
-          ];
+          const orFilters = [];
+          candidateFriendIds.forEach((fid) => {
+            orFilters.push(`and(user_id.eq.${currentUser.id},friend_id.eq.${fid})`);
+          });
 
           legacyUuids.forEach((uid) => {
             orFilters.push(
@@ -3140,16 +3159,17 @@
             );
           });
 
+          // ดึง 150 ข้อความล่าสุดก่อน แล้วค่อยกลับลำดับเป็นเก่า -> ใหม่
           const { data, error } = await sb
             .from('messages')
             .select('*')
             .is('group_id', null)
             .or(orFilters.join(','))
-            .order('created_at', { ascending: true })
-            .limit(80);
+            .order('created_at', { ascending: false })
+            .limit(150);
 
           if (error) console.error('Load AI messages error:', error);
-          if (Array.isArray(data)) messages = data;
+          if (Array.isArray(data)) messages = data.reverse();
         }
       }
 
@@ -3164,9 +3184,11 @@
           content: welcomeText
         });
       } else {
-      messages.forEach((m) => {
-          const isAiMsg = m.sender_type === 'ai';
-          const isUserMsg = !isAiMsg && (m.sender_type === 'user' || m.sender_id === currentUser.id);
+        messages.forEach((m) => {
+          const isAiMsg = m.sender_type === 'ai' || (
+            !m.sender_type &&
+            ['11111111-1111-1111-1111-111111111111', '11111111-1111-4111-8111-111111111102', '11111111-1111-4111-8111-111111111103'].includes(String(m.sender_id))
+          );
           const normalizedMsg = {
             ...m,
             sender_type: isAiMsg ? 'ai' : 'user',
@@ -3206,7 +3228,16 @@
               }
 
               if (msg.user_id === currentUser.id) {
-                if (msg.friend_id && msg.friend_id !== selectedFriend.id) {
+                const activeName = String(selectedFriend.name || '');
+                const matchesActiveSlug =
+                  (activeName.includes('พี่วิน') && msg.friend_id === 'pwin') ||
+                  (activeName.includes('น้องมะลิ') && msg.friend_id === 'mali') ||
+                  (activeName.includes('เจ๊ปุ๊ก') && msg.friend_id === 'jpook') ||
+                  (activeName.includes('โค้ชต้น') && msg.friend_id === 'coach-ton') ||
+                  (activeName.includes('ทนายณิชา') && msg.friend_id === 'thanai-nicha') ||
+                  (activeName.includes('ครูเอมม่า') && msg.friend_id === 'kru-emma');
+
+                if (msg.friend_id && msg.friend_id !== selectedFriend.id && !matchesActiveSlug) {
                   const otherFriend = cachedFriendsList.find(f => f.id === msg.friend_id);
                   if (otherFriend && msg.sender_type === 'ai') {
                     showInAppNotificationBanner({
