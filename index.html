@@ -377,8 +377,8 @@
                 <circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" />
               </svg>
             </button>
-           <div id="header-more-menu"
-  class="hidden absolute right-0 top-10 z-50 w-52 rounded-2xl border border-neutral-700 bg-neutral-900 p-1.5 text-xs shadow-2xl">
+            <div id="header-more-menu"
+              class="hidden absolute right-0 top-10 z-50 w-52 rounded-2xl border border-neutral-700 bg-neutral-900 p-1.5 text-xs shadow-2xl">
               <button id="menu-keep-btn" type="button" class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-neutral-200 hover:bg-neutral-800">
                 <span>🔖</span><span>Keep บันทึกช่วยจำ</span>
               </button>
@@ -501,7 +501,6 @@
                 <p class="text-[10px] text-neutral-400 truncate">เลขาส่วนตัว & จัดทำไฟล์</p>
               </div>
             </button>
-            <!-- โค้ชต้น -->
             <button type="button" data-agent-choice="โค้ชต้น" onclick="selectAgentFromMenu('โค้ชต้น')"
               class="agent-menu-item flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-neutral-200 hover:bg-neutral-800 transition">
               <img src="./avatar-coach-ton.jpg" alt="โค้ชต้น" class="h-7 w-7 rounded-full object-cover border border-neutral-700" />
@@ -510,8 +509,6 @@
                 <p class="text-[10px] text-neutral-400 truncate">โค้ชฟิตเนส & โภชนาการ</p>
               </div>
             </button>
-
-            <!-- ทนายณิชา -->
             <button type="button" data-agent-choice="ทนายณิชา" onclick="selectAgentFromMenu('ทนายณิชา')"
               class="agent-menu-item flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-neutral-200 hover:bg-neutral-800 transition">
               <img src="./avatar-thanai-nicha.jpg" alt="ทนายณิชา" class="h-7 w-7 rounded-full object-cover border border-neutral-700" />
@@ -520,8 +517,6 @@
                 <p class="text-[10px] text-neutral-400 truncate">ที่ปรึกษากฎหมาย & สัญญา</p>
               </div>
             </button>
-
-            <!-- ครูเอมม่า -->
             <button type="button" data-agent-choice="ครูเอมม่า" onclick="selectAgentFromMenu('ครูเอมม่า')"
               class="agent-menu-item flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-neutral-200 hover:bg-neutral-800 transition">
               <img src="./avatar-kru-emma.jpg" alt="ครูเอมม่า" class="h-7 w-7 rounded-full object-cover border border-neutral-700" />
@@ -550,19 +545,19 @@
           </button>
           <div class="my-1 border-t border-neutral-800"></div>
           <button id="prompt-team-collab-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-emerald-300 hover:bg-neutral-800">
-            <span>🤝</span><span>ให้ทั้ง 3 คนช่วยกันทำ</span>
+            <span>🤝</span><span>ให้ทั้ง 3 คนช่วยกันทำ (6)</span>
           </button>
           <button id="prompt-web-search-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sky-300 hover:bg-neutral-800">
-            <span>🌐</span><span>ค้นหาข้อมูลล่าสุดจากเว็บ</span>
+            <span>🌐</span><span>ค้นหาข้อมูลล่าสุดจากเว็บ (3)</span>
           </button>
           <button id="prompt-gen-image-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-purple-300 hover:bg-neutral-800">
-            <span>🎨</span><span>สร้างรูปภาพด้วย AI</span>
+            <span>🎨</span><span>สร้างรูปภาพด้วย AI (4)</span>
           </button>
           <button id="prompt-gen-web-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-amber-300 hover:bg-neutral-800">
-            <span>💻</span><span>สร้างเว็บแอป (.html)</span>
+            <span>💻</span><span>สร้างเว็บแอป .html (4)</span>
           </button>
           <button id="prompt-gen-file-btn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-teal-300 hover:bg-neutral-800">
-            <span>📊</span><span>สร้างไฟล์ตาราง (.csv)</span>
+            <span>📊</span><span>สร้างไฟล์ตาราง .csv (4)</span>
           </button>
         </div>
 
@@ -625,6 +620,7 @@
       </nav>
     </section>
   </div>
+
   <!-- หน้าต่างเพิ่มเพื่อนในแอป -->
   <div id="add-friend-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="flex max-h-[85vh] w-full max-w-md flex-col rounded-3xl border border-neutral-800 bg-neutral-900 shadow-2xl">
@@ -714,17 +710,17 @@
         <div class="rounded-2xl border border-neutral-800 bg-neutral-950 p-3 space-y-1">
           <p class="font-bold text-sky-400">สำหรับ iPhone / iPad (Safari)</p>
           <p class="text-neutral-300 leading-relaxed">
-            1. กดปุ่ม <span class="font-semibold text-white">แชร์ (Share / กล่องมีลูกศรชี้ขึ้น)</span> ที่แถบด้านล่าง<br/>
-            2. เลื่อนลงแล้วเลือก <span class="font-semibold text-white">"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</span><br/>
-            3. กด <span class="font-semibold text-white">เพิ่ม</span> ที่มุมขวาบน แล้วเปิดแอปจากหน้าจอโฮมเพื่อรับ Push Notification
+1. กดปุ่ม <span class="font-semibold text-white">แชร์ (Share / กล่องมีลูกศรชี้ขึ้น)</span> ที่แถบด้านล่าง<br/>
+2. เลื่อนลงแล้วเลือก <span class="font-semibold text-white">"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</span><br/>
+3. กด <span class="font-semibold text-white">เพิ่ม</span> ที่มุมขวาบน แล้วเปิดแอปจากหน้าจอโฮมเพื่อรับ Push Notification
           </p>
         </div>
 
         <div class="rounded-2xl border border-neutral-800 bg-neutral-950 p-3 space-y-1">
           <p class="font-bold text-emerald-400">สำหรับ Android (Chrome)</p>
           <p class="text-neutral-300 leading-relaxed">
-            1. กดปุ่ม <span class="font-semibold text-white">เมนู ⋮ (สามจุดมุมขวาบน)</span><br/>
-            2. เลือก <span class="font-semibold text-white">"ติดตั้งแอป"</span> หรือ <span class="font-semibold text-white">"เพิ่มลงในหน้าจอหลัก"</span>
+1. กดปุ่ม <span class="font-semibold text-white">เมนู ⋮ (สามจุดมุมขวาบน)</span><br/>
+2. เลือก <span class="font-semibold text-white">"ติดตั้งแอป"</span> หรือ <span class="font-semibold text-white">"เพิ่มลงในหน้าจอหลัก"</span>
           </p>
         </div>
       </div>
@@ -896,7 +892,7 @@
       <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
         <div>
           <h2 class="text-base font-bold text-white">เติมเหรียญสนทนา</h2>
-          <p class="text-[11px] text-neutral-400">ส่งข้อความหาผู้ช่วย AI ครั้งละ 2 เหรียญ (แชทเพื่อนคนจริงฟรี)</p>
+          <p class="text-[11px] text-neutral-400">แชท AI 2 เหรียญ • ค้นเว็บ 3 • รูป/ไฟล์ 4 • ทีม AI 6 (แชทเพื่อนฟรี)</p>
         </div>
         <button id="close-topup-btn" type="button" class="rounded-lg px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-white">ปิด ✕</button>
       </div>
@@ -947,6 +943,7 @@
       </div>
     </div>
   </div>
+
   <script>
     // =========================================================
     // 0. ระบบสลับธีม Dark Mode / Light Mode & แบนเนอร์แจ้งเตือน
@@ -1268,6 +1265,13 @@
       soundEnabled: true
     };
 
+    const FEATURE_COSTS = {
+      chat: 2,
+      web_search: 3,
+      generate_media_or_file: 4,
+      team_collab: 6
+    };
+
     function loadUserSettings() {
       try {
         const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
@@ -1303,7 +1307,7 @@
     let currentRoomKeyword = '';
     let editingBotId = null;
 
-    const MESSAGE_COST = 2;
+    const MESSAGE_COST = FEATURE_COSTS.chat;
     const MAX_ATTACHMENTS = 5;
     let isSignUp = false;
     let currentUser = null;
@@ -1442,12 +1446,60 @@
     const cameraVideoBtn = document.getElementById('camera-video-btn');
     const cameraPhotoInput = document.getElementById('camera-photo-input');
     const cameraVideoInput = document.getElementById('camera-video-input');
+
+    // =========================================================
+    // 2.0 คำนวณและแสดงอัตราค่าเหรียญแยกตามฟีเจอร์บนปุ่มส่ง
+    // =========================================================
+    function getUiEstimatedCost(text) {
+      if (!selectedFriend) return FEATURE_COSTS.chat;
+      if (selectedFriend.roomType === 'human') return 0;
+
+      const clean = String(text || '').trim();
+      const lower = clean.toLowerCase();
+
+      if (selectedFriend.roomType === 'custom_group') {
+        const hasMentionedAi = cachedFriendsList.some(ai => !ai.is_group && clean.includes(`@${ai.name}`));
+        if (!hasMentionedAi) return 0;
+      }
+
+      if (userSettings.autoTeamCollab !== false) {
+        const teamTriggers = [
+          'ให้ทีม', 'ช่วยกัน', 'ประสานงาน', 'ประชุมทีม', 'ร่วมมือกัน',
+          'ส่งต่องาน', 'ทั้ง 3 คน', 'ทั้งสามคน', 'team', 'วางแผนและสร้าง',
+          'ทำโปรเจกต์', 'สร้างแคมเปญ', 'วางแผนธุรกิจ'
+        ];
+        if (teamTriggers.some((t) => lower.includes(t))) return FEATURE_COSTS.team_collab;
+      }
+
+      const mediaOrFileTriggers = [
+        'สร้างรูป', 'วาดรูป', 'สร้างภาพ', 'generate image', 'draw ',
+        'สร้างไฟล์', 'ไฟล์ .html', 'ไฟล์ .csv', '.html', '.csv', 'สร้างเว็บแอป', 'สร้างตาราง'
+      ];
+      if (mediaOrFileTriggers.some((t) => lower.includes(t))) return FEATURE_COSTS.generate_media_or_file;
+
+      const searchTriggers = [
+        'ค้นหา', 'ข่าวล่าสุด', 'ราคาวันนี้', 'ข้อมูลล่าสุด', 'เว็บล่าสุด', 'search '
+      ];
+      if (searchTriggers.some((t) => lower.includes(t))) return FEATURE_COSTS.web_search;
+
+      return FEATURE_COSTS.chat;
+    }
+
+    function syncSubmitButtonCostLabel() {
+      if (!chatSubmitBtn) return;
+      const cost = getUiEstimatedCost(msgInput?.value || '');
+      chatSubmitBtn.textContent = cost > 0 ? `ส่ง (${cost})` : 'ส่ง';
+    }
+
+    msgInput?.addEventListener('input', syncSubmitButtonCostLabel);
+
     function handleCameraCaptureAndSend(fileList, defaultPrompt) {
       if (!fileList || fileList.length === 0) return;
       handleMultipleFilesSelected(fileList, () => {
         if (!msgInput.value.trim()) {
           msgInput.value = defaultPrompt;
         }
+        syncSubmitButtonCostLabel();
         chatForm.requestSubmit();
       });
     }
@@ -1677,6 +1729,7 @@
       attachMenu.classList.add('hidden');
       const current = msgInput.value.trim();
       msgInput.value = current ? `${prefixText} ${current}` : prefixText;
+      syncSubmitButtonCostLabel();
       msgInput.focus();
     }
 
@@ -1812,6 +1865,7 @@
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
         msgInput.value = msgInput.value ? `${msgInput.value} ${transcript}` : transcript;
+        syncSubmitButtonCostLabel();
         msgInput.focus();
       };
 
@@ -1874,6 +1928,7 @@
         `;
         card.querySelector('.send-keep-btn').addEventListener('click', () => {
           msgInput.value = memo.text;
+          syncSubmitButtonCostLabel();
           keepModal.classList.add('hidden');
           keepModal.classList.remove('flex');
           msgInput.focus();
@@ -1928,7 +1983,8 @@
       headerMoreMenu.classList.add('hidden');
       openKeepModal();
     });
-   document.getElementById('menu-history-btn')?.addEventListener('click', async () => {
+
+    document.getElementById('menu-history-btn')?.addEventListener('click', async () => {
       if (typeof headerMoreMenu !== 'undefined' && headerMoreMenu) {
         headerMoreMenu.classList.add('hidden');
       }
@@ -1976,7 +2032,7 @@
         return `
           <div class="flex items-center justify-between gap-3 py-2.5">
             <div class="min-w-0">
-              <p class="truncate font-medium text-neutral-200">${tx.note || tx.type || 'รายการเหรียญ'}</p>
+              <p class="truncate font-medium text-neutral-200">${escapeHtml(tx.note || tx.type || 'รายการเหรียญ')}</p>
               <p class="text-[11px] text-neutral-500">${timeText}</p>
             </div>
             <span class="shrink-0 font-bold ${colorClass}">${sign}${amt} เหรียญ</span>
@@ -1991,6 +2047,7 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     });
+
     document.getElementById('menu-theme-btn').addEventListener('click', () => {
       headerMoreMenu.classList.add('hidden');
       toggleThemeMode();
@@ -2204,6 +2261,7 @@
           saveAvatarsToLocalCache();
           applyUserAvatarToUI();
           syncSoundIconUI();
+          syncSubmitButtonCostLabel();
           if (keepMemos.length > 0) badgeKeepDot.classList.remove('hidden');
         }
       } catch (_) {}
@@ -2400,6 +2458,7 @@
         imageSize: setImageSize.value
       };
       await saveUserDataToSupabase();
+      syncSubmitButtonCostLabel();
       settingsStatus.textContent = 'บันทึกการตั้งค่าและซิงค์ขึ้นคลาวด์แล้ว!';
       setTimeout(() => {
         settingsModal.classList.add('hidden');
@@ -2410,6 +2469,7 @@
     resetSettingsBtn.addEventListener('click', async () => {
       userSettings = { ...DEFAULT_USER_SETTINGS };
       await saveUserDataToSupabase();
+      syncSubmitButtonCostLabel();
       openSettingsModal();
       settingsStatus.textContent = 'รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้นแล้ว';
     });
@@ -2461,6 +2521,7 @@
           if (error) throw error;
 
           updateBalanceUI(newBalance);
+          await loadWallet();
           topupStatus.className = 'text-center text-xs font-semibold text-emerald-400';
           topupStatus.textContent = `เติมสำเร็จ! ได้รับ ${totalCoins} เหรียญ (ยอดคงเหลือ ${newBalance} เหรียญ)`;
 
@@ -2633,7 +2694,8 @@
       const safeBal = Number(balance) || 0;
       const coinEl = document.getElementById('coin-balance');
       coinEl.textContent = `${safeBal} เหรียญ`;
-      if (safeBal < MESSAGE_COST) coinEl.classList.add('text-red-400');
+      const requiredNow = getUiEstimatedCost(msgInput?.value || '');
+      if (requiredNow > 0 && safeBal < requiredNow) coinEl.classList.add('text-red-400');
       else coinEl.classList.remove('text-red-400');
 
       const mobileCoinPill = document.getElementById('mobile-coin-pill');
@@ -3108,6 +3170,7 @@
       }
       return `สวัสดีครับ/ค่ะ! ${name} (${friend.role_title || 'ผู้ช่วย AI'}) ยินดีที่ได้ช่วยงานครับ พิมพ์หรือแนบไฟล์มาได้เลย`;
     }
+
     async function selectFriend(friend) {
       selectedFriend = friend;
       renderAllRoomsUI();
@@ -3130,18 +3193,16 @@
       if (friend.roomType === 'human') {
         document.getElementById('active-chat-subtitle').textContent = 'เพื่อนในแอป • แชทส่วนตัว (ฟรีไม่หักเหรียญ)';
         msgInput.placeholder = `พิมพ์ข้อความถึง ${friend.name}...`;
-        chatSubmitBtn.textContent = 'ส่ง';
       } else if (friend.roomType === 'custom_group') {
         document.getElementById('active-chat-subtitle').textContent = 'กลุ่มรวมคนและ AI • พิมพ์ @ชื่อAI เพื่อเรียกผู้ช่วยตอบในกลุ่ม';
         msgInput.placeholder = 'พิมพ์คุยในกลุ่ม หรือพิมพ์ @ชื่อAI เพื่อถามผู้ช่วย...';
-        chatSubmitBtn.textContent = 'ส่ง';
       } else {
         document.getElementById('active-chat-subtitle').textContent = friend.is_group
           ? 'กลุ่มผู้ช่วย AI • 3 คนช่วยกันวิเคราะห์และทำงานร่วมกัน'
           : `${friend.role_title} • ${friend.specialty || 'พร้อมช่วยงานเสมอ'}`;
         msgInput.placeholder = 'พิมพ์ข้อความถึงผู้ช่วย AI...';
-        chatSubmitBtn.textContent = `ส่ง (${MESSAGE_COST})`;
       }
+      syncSubmitButtonCostLabel();
 
       updatePinnedBannerUI();
 
@@ -3218,7 +3279,6 @@
             );
           });
 
-          // ดึง 150 ข้อความล่าสุดก่อน แล้วค่อยกลับลำดับเป็นเก่า -> ใหม่
           const { data, error } = await sb
             .from('messages')
             .select('*')
@@ -3664,9 +3724,11 @@
 
       const errBox = document.getElementById('chat-error');
       errBox.classList.add('hidden');
+      const estimatedCostNow = getUiEstimatedCost(text);
       msgInput.value = '';
       currentAttachments = [];
       renderAttachmentPreviews();
+      syncSubmitButtonCostLabel();
       chatSubmitBtn.disabled = true;
 
       let displayUserText = text;
@@ -3696,12 +3758,13 @@
           errBox.classList.remove('hidden');
         } finally {
           chatSubmitBtn.disabled = false;
+          syncSubmitButtonCostLabel();
           msgInput.focus();
         }
         return;
       }
 
-     if (selectedFriend.roomType === 'custom_group') {
+      if (selectedFriend.roomType === 'custom_group') {
         try {
           const { data: inserted, error } = await sb.from('messages').insert({
             user_id: currentUser.id,
@@ -3721,6 +3784,7 @@
           const mentionedAi = cachedFriendsList.find(ai => !ai.is_group && text.includes(`@${ai.name}`));
           if (!mentionedAi) {
             chatSubmitBtn.disabled = false;
+            syncSubmitButtonCostLabel();
             msgInput.focus();
             return;
           }
@@ -3761,6 +3825,7 @@
           const aiData = await aiRes.json();
           removeTyping();
           if (typeof aiData.newBalance === 'number') updateBalanceUI(aiData.newBalance);
+          await loadWallet();
           if (!aiRes.ok || aiData.isError || aiData.error) {
             throw new Error(aiData.error || `HTTP ${aiRes.status}`);
           }
@@ -3793,12 +3858,13 @@
           errBox.classList.remove('hidden');
         } finally {
           chatSubmitBtn.disabled = false;
+          syncSubmitButtonCostLabel();
           msgInput.focus();
         }
         return;
       }
 
-    const promptTextForAI = text || 'ช่วยดูและวิเคราะห์ไฟล์ทั้งหมดที่แนบมานี้อย่างละเอียด';
+      const promptTextForAI = text || 'ช่วยดูและวิเคราะห์ไฟล์ทั้งหมดที่แนบมานี้อย่างละเอียด';
       const attachmentSummary = attachmentsToSend.length > 0
         ? ` [แนบ ${attachmentsToSend.length} ไฟล์: ${attachmentsToSend.map(a => a.name).join(', ')}]`
         : '';
@@ -3815,7 +3881,7 @@
             sender_type: 'user',
             friend_id: selectedFriend.id,
             content: savedUserContent,
-            coins_charged: MESSAGE_COST
+            coins_charged: estimatedCostNow
           })
           .select()
           .single();
@@ -3885,6 +3951,7 @@
         if (typeof aiData.newBalance === 'number') {
           updateBalanceUI(aiData.newBalance);
         }
+        await loadWallet();
 
         if (!aiRes.ok || aiData.isError || aiData.error) {
           const refundNote = aiData.refunded ? ' (คืนเหรียญอัตโนมัติแล้ว)' : '';
@@ -3952,6 +4019,7 @@
         errBox.classList.remove('hidden');
       } finally {
         chatSubmitBtn.disabled = false;
+        syncSubmitButtonCostLabel();
         msgInput.focus();
       }
     });
@@ -3962,6 +4030,7 @@
     (async () => {
       applyUserAvatarToUI();
       syncSoundIconUI();
+      syncSubmitButtonCostLabel();
       if (!sb) return;
       const { data: { session } } = await sb.auth.getSession();
       if (session) {
