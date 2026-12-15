@@ -1317,6 +1317,14 @@
     let chatHistoryForAI = [];
     let isTopupProcessing = false;
     let currentAttachments = [];
+    let renderedMessageKeys = new Set();
+
+function getMessageDedupKey(msg) {
+  if (msg && msg.id) return `id:${msg.id}`;
+  const cleanContent = String(msg?.content || '').trim();
+  const cleanImg = String(msg?.imageUrl || '').trim();
+  return `body:${msg?.sender_type || ''}|${msg?.sender_name || ''}|${cleanContent}|${cleanImg}`;
+}
 
     function playNotificationTone() {
       if (!userSettings.soundEnabled) return;
@@ -1492,6 +1500,9 @@
     }
 
     msgInput?.addEventListener('input', syncSubmitButtonCostLabel);
+    ['keyup', 'change', 'compositionend'].forEach((evName) => {
+  msgInput?.addEventListener(evName, syncSubmitButtonCostLabel);
+});
 
     function handleCameraCaptureAndSend(fileList, defaultPrompt) {
       if (!fileList || fileList.length === 0) return;
@@ -3488,6 +3499,11 @@
     }
 
     function renderMessage(msg, extraPreviewList = null) {
+      const dedupKey = getMessageDedupKey(msg);
+if (renderedMessageKeys.has(dedupKey)) return;
+if (msg?.id && document.querySelector(`[data-msg-id="${msg.id}"]`)) return;
+renderedMessageKeys.add(dedupKey);
+      
       const box = document.getElementById('messages-box');
       const isMine = msg.sender_type === 'user' && (!msg.sender_id || !currentUser || msg.sender_id === currentUser.id);
       const senderLabel = isMine ? 'คุณ' : (msg.sender_name || selectedFriend?.name || 'AI');
