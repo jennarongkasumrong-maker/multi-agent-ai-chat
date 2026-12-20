@@ -441,13 +441,26 @@
         <div id="attachment-list" class="flex gap-2 overflow-x-auto pb-1"></div>
       </div>
 
-      <!-- ลิ้นชักสติกเกอร์ด่วน (Sticker Drawer) -->
+      <!-- ลิ้นชักสติกเกอร์ด่วน & ของขวัญ (Sticker & Gift Drawer) -->
       <div id="sticker-drawer" class="hidden border-t border-neutral-800 bg-neutral-900/95 p-3">
-        <div class="mb-2 flex items-center justify-between text-xs text-neutral-400">
-          <span>สติกเกอร์ด่วน</span>
+        <div class="mb-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5">
+            <button id="sticker-tab-free-btn" type="button"
+              class="rounded-lg bg-emerald-600/25 border border-emerald-500/40 px-2.5 py-1 font-semibold text-emerald-300">
+              สติกเกอร์ฟรี
+            </button>
+            <button id="sticker-tab-gift-btn" type="button"
+              class="rounded-lg bg-neutral-800 border border-neutral-700 px-2.5 py-1 font-semibold text-amber-300 hover:bg-neutral-700">
+              🎁 ของขวัญ (เหรียญ)
+            </button>
+          </div>
           <button id="close-sticker-btn" type="button" class="text-neutral-400 hover:text-white">✕</button>
         </div>
         <div id="sticker-grid" class="grid grid-cols-6 gap-2 sm:grid-cols-8"></div>
+        <div id="gift-sticker-panel" class="hidden space-y-2">
+          <p id="gift-room-hint" class="text-[11px] text-amber-300/90">ส่งสติกเกอร์ของขวัญเพื่อโอนเหรียญให้เพื่อนในห้องแชทส่วนตัว</p>
+          <div id="gift-sticker-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+        </div>
       </div>
 
       <!-- แถบกำลังฟังเสียงพูด -->
@@ -575,7 +588,7 @@
             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-lg font-bold text-neutral-200 transition hover:bg-neutral-700">
             +
           </button>
-          <button id="sticker-btn" type="button" title="สติกเกอร์ด่วน"
+          <button id="sticker-btn" type="button" title="สติกเกอร์ & ของขวัญ"
             class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-800 text-base text-neutral-200 transition hover:bg-neutral-700">
             😊
           </button>
@@ -761,7 +774,6 @@
         <button id="close-settings-btn" type="button" class="rounded-lg px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-white">ปิด ✕</button>
       </div>
 
-      <!-- แท็บภายในหน้าตั้งค่า -->
       <div class="flex border-b border-neutral-800 px-5 text-xs">
         <button type="button" data-stab="stab-profile" class="settings-tab-btn border-b-2 border-emerald-400 py-2.5 px-3 font-semibold text-emerald-400">โปรไฟล์ & รูป</button>
         <button type="button" data-stab="stab-ai" class="settings-tab-btn border-b-2 border-transparent py-2.5 px-3 font-medium text-neutral-400 hover:text-white">ผู้ช่วย AI</button>
@@ -769,7 +781,6 @@
       </div>
 
       <div class="flex-1 space-y-4 overflow-y-auto p-5 text-xs">
-        <!-- แท็บ 1: โปรไฟล์ & รูปโปรไฟล์ผู้ใช้ + รูปผู้ช่วย AI -->
         <div id="stab-profile" class="settings-panel space-y-4">
           <div class="rounded-2xl border border-neutral-800 bg-neutral-950 p-3.5 space-y-3">
             <p class="font-semibold text-neutral-200">รูปโปรไฟล์ของคุณ (ซิงค์ข้ามอุปกรณ์)</p>
@@ -810,7 +821,6 @@
           </div>
         </div>
 
-        <!-- แท็บ 2: ตั้งค่าผู้ช่วย AI -->
         <div id="stab-ai" class="settings-panel hidden space-y-4">
           <div>
             <label class="mb-1 block text-neutral-400">สไตล์การตอบของ AI</label>
@@ -855,7 +865,6 @@
           </div>
         </div>
 
-        <!-- แท็บ 3: ระบบ & ข้อมูล -->
         <div id="stab-system" class="settings-panel hidden space-y-3">
           <div class="rounded-xl border border-neutral-800 bg-neutral-950 p-3 space-y-2">
             <p class="font-medium text-neutral-200">จัดการหน้าจอแชท</p>
@@ -892,7 +901,7 @@
       <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
         <div>
           <h2 class="text-base font-bold text-white">เติมเหรียญสนทนา</h2>
-          <p class="text-[11px] text-neutral-400">แชท AI 2 เหรียญ • ค้นเว็บ 3 • รูป/ไฟล์ 4 • ทีม AI 6 (แชทเพื่อนฟรี)</p>
+          <p class="text-[11px] text-neutral-400">แชท AI 2 • ค้นเว็บ 3 • รูป/ไฟล์ 4 • ทีม AI 6 • ของขวัญเพื่อน 5–50</p>
         </div>
         <button id="close-topup-btn" type="button" class="rounded-lg px-2 py-1 text-xs text-neutral-400 hover:bg-neutral-800 hover:text-white">ปิด ✕</button>
       </div>
@@ -1316,15 +1325,23 @@
     let walletChannel = null;
     let chatHistoryForAI = [];
     let isTopupProcessing = false;
+    let isGiftSending = false;
     let currentAttachments = [];
     let renderedMessageKeys = new Set();
 
-function getMessageDedupKey(msg) {
-  if (msg && msg.id) return `id:${msg.id}`;
-  const cleanContent = String(msg?.content || '').trim();
-  const cleanImg = String(msg?.imageUrl || '').trim();
-  return `body:${msg?.sender_type || ''}|${msg?.sender_name || ''}|${cleanContent}|${cleanImg}`;
-}
+    const GIFT_STICKERS = [
+      { id: 'coffee', emoji: '☕', name: 'กาแฟเลี้ยงเพื่อน', price: 5 },
+      { id: 'rose', emoji: '🌹', name: 'ช่อดอกไม้', price: 10 },
+      { id: 'trophy', emoji: '🏆', name: 'ถ้วยรางวัล', price: 20 },
+      { id: 'crown', emoji: '👑', name: 'มงกุฎราชา', price: 50 },
+    ];
+
+    function getMessageDedupKey(msg) {
+      if (msg && msg.id) return `id:${msg.id}`;
+      const cleanContent = String(msg?.content || '').trim();
+      const cleanImg = String(msg?.imageUrl || '').trim();
+      return `body:${msg?.sender_type || ''}|${msg?.sender_name || ''}|${cleanContent}|${cleanImg}`;
+    }
 
     function playNotificationTone() {
       if (!userSettings.soundEnabled) return;
@@ -1398,6 +1415,11 @@ function getMessageDedupKey(msg) {
     const stickerBtn = document.getElementById('sticker-btn');
     const stickerDrawer = document.getElementById('sticker-drawer');
     const stickerGrid = document.getElementById('sticker-grid');
+    const stickerTabFreeBtn = document.getElementById('sticker-tab-free-btn');
+    const stickerTabGiftBtn = document.getElementById('sticker-tab-gift-btn');
+    const giftStickerPanel = document.getElementById('gift-sticker-panel');
+    const giftStickerGrid = document.getElementById('gift-sticker-grid');
+    const giftRoomHint = document.getElementById('gift-room-hint');
     const closeStickerBtn = document.getElementById('close-sticker-btn');
 
     const voiceBtn = document.getElementById('voice-btn');
@@ -1501,8 +1523,8 @@ function getMessageDedupKey(msg) {
 
     msgInput?.addEventListener('input', syncSubmitButtonCostLabel);
     ['keyup', 'change', 'compositionend'].forEach((evName) => {
-  msgInput?.addEventListener(evName, syncSubmitButtonCostLabel);
-});
+      msgInput?.addEventListener(evName, syncSubmitButtonCostLabel);
+    });
 
     function handleCameraCaptureAndSend(fileList, defaultPrompt) {
       if (!fileList || fileList.length === 0) return;
@@ -1712,7 +1734,7 @@ function getMessageDedupKey(msg) {
     });
 
     // =========================================================
-    // 3. เมนูแนบไฟล์, คำสั่งลัด AI, สติกเกอร์ และพิมพ์ด้วยเสียง
+    // 3. เมนูแนบไฟล์, คำสั่งลัด AI, สติกเกอร์, ของขวัญ และพิมพ์ด้วยเสียง
     // =========================================================
     attachBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1724,6 +1746,9 @@ function getMessageDedupKey(msg) {
     document.addEventListener('click', (e) => {
       if (!attachMenu.contains(e.target) && e.target !== attachBtn) attachMenu.classList.add('hidden');
       if (!headerMoreMenu.contains(e.target) && e.target !== headerMoreBtn) headerMoreMenu.classList.add('hidden');
+      if (stickerDrawer && !stickerDrawer.contains(e.target) && e.target !== stickerBtn) {
+        stickerDrawer.classList.add('hidden');
+      }
     });
 
     pickImageBtn.addEventListener('click', () => {
@@ -1801,7 +1826,7 @@ function getMessageDedupKey(msg) {
       renderAttachmentPreviews();
     });
 
-    // สติกเกอร์ด่วน
+    // สติกเกอร์ด่วน (ฟรี) & สติกเกอร์ของขวัญ (หัก/โอนเหรียญข้ามผู้ใช้)
     const QUICK_STICKERS = [
       { icon: '👍', label: 'เยี่ยมเลย!' },
       { icon: '🙏', label: 'ขอบคุณมากครับ' },
@@ -1817,6 +1842,111 @@ function getMessageDedupKey(msg) {
       { icon: '✨', label: 'สุดยอดไปเลย' }
     ];
 
+    async function sendChatMessageDirect(textContent) {
+      if (!selectedFriend || !currentUser || !sb) return;
+      const myName = setDisplayNameInput.value.trim() || currentUser.user_metadata?.display_name || currentUser.email?.split('@')[0] || 'คุณ';
+
+      const payload = {
+        user_id: currentUser.id,
+        sender_id: currentUser.id,
+        sender_name: myName,
+        sender_type: 'user',
+        content: textContent
+      };
+
+      if (selectedFriend.roomType === 'human') {
+        payload.receiver_id = selectedFriend.id;
+      } else if (selectedFriend.roomType === 'custom_group') {
+        payload.group_id = selectedFriend.id;
+      } else {
+        payload.friend_id = selectedFriend.id;
+      }
+
+      const { data: inserted, error } = await sb.from('messages').insert(payload).select().single();
+      if (error) throw error;
+      if (inserted && !document.querySelector(`[data-msg-id="${inserted.id}"]`)) {
+        renderMessage(inserted);
+      }
+    }
+
+    async function sendGiftSticker(gift) {
+      if (isGiftSending || !sb || !currentUser) return;
+      if (!selectedFriend || selectedFriend.roomType !== 'human') {
+        alert('ส่งสติกเกอร์ของขวัญได้เฉพาะในห้องแชทเพื่อนส่วนตัวครับ');
+        return;
+      }
+
+      isGiftSending = true;
+      renderGiftStickerGrid(giftStickerGrid);
+
+      try {
+        const { data: newBalance, error } = await sb.rpc('send_gift_sticker', {
+          p_receiver_id: selectedFriend.id,
+          p_sticker_name: `${gift.emoji} ${gift.name}`,
+          p_amount: gift.price,
+        });
+
+        if (error) throw error;
+
+        if (typeof newBalance === 'number') {
+          updateBalanceUI(newBalance);
+        }
+        await loadWallet();
+
+        const giftText = `[GIFT] ${gift.emoji} ส่งของขวัญ "${gift.name}" (${gift.price} เหรียญ)`;
+        await sendChatMessageDirect(giftText);
+        stickerDrawer.classList.add('hidden');
+      } catch (err) {
+        alert(`ส่งของขวัญไม่สำเร็จ: ${err.message || err}`);
+      } finally {
+        isGiftSending = false;
+        renderGiftStickerGrid(giftStickerGrid);
+      }
+    }
+
+    function renderGiftStickerGrid(containerEl) {
+      if (!containerEl) return;
+      containerEl.innerHTML = '';
+
+      const isHumanRoom = Boolean(selectedFriend && selectedFriend.roomType === 'human');
+      if (giftRoomHint) {
+        giftRoomHint.textContent = isHumanRoom
+          ? `ส่งสติกเกอร์ของขวัญให้ ${selectedFriend.name} (หักเหรียญจากคุณและโอนเข้ากระเป๋าเพื่อน)`
+          : 'เปลี่ยนไปที่ห้องแชทเพื่อนส่วนตัวเพื่อส่งสติกเกอร์ของขวัญครับ';
+      }
+
+      GIFT_STICKERS.forEach((gift) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = !isHumanRoom || isGiftSending;
+        btn.className = 'flex flex-col items-center justify-center gap-1 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5 text-center transition hover:bg-amber-500/20 disabled:opacity-45 disabled:cursor-not-allowed';
+        btn.innerHTML = `
+          <span class="text-2xl leading-none">${gift.emoji}</span>
+          <span class="text-[11px] font-medium text-amber-100">${escapeHtml(gift.name)}</span>
+          <span class="text-[10px] font-bold text-amber-300">${gift.price} เหรียญ</span>
+        `;
+        btn.addEventListener('click', () => sendGiftSticker(gift));
+        containerEl.appendChild(btn);
+      });
+    }
+
+    function switchStickerTab(tabName) {
+      const isGift = tabName === 'gift';
+      stickerGrid.classList.toggle('hidden', isGift);
+      giftStickerPanel.classList.toggle('hidden', !isGift);
+
+      if (stickerTabFreeBtn && stickerTabGiftBtn) {
+        stickerTabFreeBtn.className = isGift
+          ? 'rounded-lg bg-neutral-800 border border-neutral-700 px-2.5 py-1 font-semibold text-neutral-300 hover:bg-neutral-700'
+          : 'rounded-lg bg-emerald-600/25 border border-emerald-500/40 px-2.5 py-1 font-semibold text-emerald-300';
+        stickerTabGiftBtn.className = isGift
+          ? 'rounded-lg bg-amber-500/25 border border-amber-400/50 px-2.5 py-1 font-semibold text-amber-200'
+          : 'rounded-lg bg-neutral-800 border border-neutral-700 px-2.5 py-1 font-semibold text-amber-300 hover:bg-neutral-700';
+      }
+
+      if (isGift) renderGiftStickerGrid(giftStickerGrid);
+    }
+
     QUICK_STICKERS.forEach(st => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1825,36 +1955,29 @@ function getMessageDedupKey(msg) {
       btn.addEventListener('click', async () => {
         stickerDrawer.classList.add('hidden');
         if (!selectedFriend || !currentUser || !sb) return;
-        const stickerText = `${st.icon} ${st.label}`;
-        const myName = setDisplayNameInput.value.trim() || currentUser.user_metadata?.display_name || currentUser.email?.split('@')[0] || 'คุณ';
-
-        const payload = {
-          user_id: currentUser.id,
-          sender_id: currentUser.id,
-          sender_name: myName,
-          sender_type: 'user',
-          content: stickerText
-        };
-
-        if (selectedFriend.roomType === 'human') {
-          payload.receiver_id = selectedFriend.id;
-        } else if (selectedFriend.roomType === 'custom_group') {
-          payload.group_id = selectedFriend.id;
-        } else {
-          payload.friend_id = selectedFriend.id;
-        }
-
-        const { data: inserted } = await sb.from('messages').insert(payload).select().single();
-        if (inserted && !document.querySelector(`[data-msg-id="${inserted.id}"]`)) {
-          renderMessage(inserted);
-        }
+        try {
+          await sendChatMessageDirect(`${st.icon} ${st.label}`);
+        } catch (_) {}
       });
       stickerGrid.appendChild(btn);
     });
 
-    stickerBtn.addEventListener('click', () => {
-      stickerDrawer.classList.toggle('hidden');
+    stickerTabFreeBtn?.addEventListener('click', () => switchStickerTab('free'));
+    stickerTabGiftBtn?.addEventListener('click', () => switchStickerTab('gift'));
+
+    stickerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = stickerDrawer.classList.contains('hidden');
+      stickerDrawer.classList.toggle('hidden', !willOpen);
       attachMenu.classList.add('hidden');
+      headerMoreMenu.classList.add('hidden');
+      if (willOpen) {
+        if (selectedFriend && selectedFriend.roomType === 'human') {
+          switchStickerTab('gift');
+        } else {
+          switchStickerTab('free');
+        }
+      }
     });
     closeStickerBtn.addEventListener('click', () => stickerDrawer.classList.add('hidden'));
 
@@ -1988,6 +2111,7 @@ function getMessageDedupKey(msg) {
       e.stopPropagation();
       headerMoreMenu.classList.toggle('hidden');
       attachMenu.classList.add('hidden');
+      stickerDrawer.classList.add('hidden');
     });
 
     document.getElementById('menu-keep-btn').addEventListener('click', () => {
@@ -2489,6 +2613,7 @@ function getMessageDedupKey(msg) {
       document.getElementById('messages-box').innerHTML =
         '<p class="py-10 text-center text-xs text-neutral-500">ล้างข้อความบนหน้าจอแล้ว (กดรีเฟรชด้านบนเพื่อโหลดประวัติเดิมกลับมาได้)</p>';
       chatHistoryForAI = [];
+      renderedMessageKeys.clear();
       settingsModal.classList.add('hidden');
       settingsModal.classList.remove('flex');
     });
@@ -3153,7 +3278,7 @@ function getMessageDedupKey(msg) {
     function getWelcomeGreeting(friend) {
       const name = String(friend?.name || '');
       if (friend.roomType === 'human') {
-        return `เริ่มต้นแชทส่วนตัวกับ ${name} ได้เลยครับ (ส่งข้อความฟรีไม่หักเหรียญ)`;
+        return `เริ่มต้นแชทส่วนตัวกับ ${name} ได้เลยครับ (ส่งข้อความฟรีไม่หักเหรียญ และส่งสติกเกอร์ของขวัญได้ในเมนู 😊)`;
       }
       if (friend.roomType === 'custom_group') {
         return `ยินดีต้อนรับสู่กลุ่ม "${name}"! พิมพ์คุยกับเพื่อนได้ฟรี หรือพิมพ์ @พี่วิน @เจ๊ปุ๊ก @โค้ชต้น เพื่อเรียก AI มาช่วยตอบในกลุ่มได้เลยครับ`;
@@ -3184,6 +3309,7 @@ function getMessageDedupKey(msg) {
 
     async function selectFriend(friend) {
       selectedFriend = friend;
+      renderedMessageKeys.clear();
       renderAllRoomsUI();
       updateAgentMenuHighlight();
       setUnreadBadgeCount(0);
@@ -3202,7 +3328,7 @@ function getMessageDedupKey(msg) {
       document.getElementById('active-chat-name').textContent = friend.name;
 
       if (friend.roomType === 'human') {
-        document.getElementById('active-chat-subtitle').textContent = 'เพื่อนในแอป • แชทส่วนตัว (ฟรีไม่หักเหรียญ)';
+        document.getElementById('active-chat-subtitle').textContent = 'เพื่อนในแอป • แชทส่วนตัว (ฟรี • ส่งของขวัญได้)';
         msgInput.placeholder = `พิมพ์ข้อความถึง ${friend.name}...`;
       } else if (friend.roomType === 'custom_group') {
         document.getElementById('active-chat-subtitle').textContent = 'กลุ่มรวมคนและ AI • พิมพ์ @ชื่อAI เพื่อเรียกผู้ช่วยตอบในกลุ่ม';
@@ -3214,6 +3340,7 @@ function getMessageDedupKey(msg) {
         msgInput.placeholder = 'พิมพ์ข้อความถึงผู้ช่วย AI...';
       }
       syncSubmitButtonCostLabel();
+      renderGiftStickerGrid(giftStickerGrid);
 
       updatePinnedBannerUI();
 
@@ -3500,10 +3627,10 @@ function getMessageDedupKey(msg) {
 
     function renderMessage(msg, extraPreviewList = null) {
       const dedupKey = getMessageDedupKey(msg);
-if (renderedMessageKeys.has(dedupKey)) return;
-if (msg?.id && document.querySelector(`[data-msg-id="${msg.id}"]`)) return;
-renderedMessageKeys.add(dedupKey);
-      
+      if (renderedMessageKeys.has(dedupKey)) return;
+      if (msg?.id && document.querySelector(`[data-msg-id="${msg.id}"]`)) return;
+      renderedMessageKeys.add(dedupKey);
+
       const box = document.getElementById('messages-box');
       const isMine = msg.sender_type === 'user' && (!msg.sender_id || !currentUser || msg.sender_id === currentUser.id);
       const senderLabel = isMine ? 'คุณ' : (msg.sender_name || selectedFriend?.name || 'AI');
@@ -3533,12 +3660,18 @@ renderedMessageKeys.add(dedupKey);
       nameTag.textContent = senderLabel;
       wrapper.appendChild(nameTag);
 
+      const rawContent = String(msg?.content || '');
+      const isGiftMsg = rawContent.startsWith('[GIFT] ');
+      const displayGiftText = isGiftMsg ? rawContent.replace(/^\[GIFT\]\s*/, '') : rawContent;
+
       const bubble = document.createElement('div');
-      bubble.className = `rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${
-        isMine
-          ? 'bg-emerald-600 text-white rounded-br-sm'
-          : 'ai-bubble-card bg-neutral-900 border border-neutral-800 text-neutral-100 rounded-bl-sm'
-      }`;
+      bubble.className = isGiftMsg
+        ? 'rounded-2xl border border-amber-400/50 bg-amber-500/15 px-4 py-3 text-sm font-medium text-amber-100 shadow-sm'
+        : `rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${
+            isMine
+              ? 'bg-emerald-600 text-white rounded-br-sm'
+              : 'ai-bubble-card bg-neutral-900 border border-neutral-800 text-neutral-100 rounded-bl-sm'
+          }`;
 
       if (extraPreviewList && Array.isArray(extraPreviewList) && extraPreviewList.length > 0) {
         const mediaGrid = document.createElement('div');
@@ -3569,7 +3702,15 @@ renderedMessageKeys.add(dedupKey);
         bubble.appendChild(aiImg);
       }
 
-      if (msg.sender_type === 'user') {
+      if (isGiftMsg) {
+        const giftDiv = document.createElement('div');
+        giftDiv.className = 'flex items-center gap-2.5';
+        giftDiv.innerHTML = `
+          <span class="text-2xl leading-none">🎁</span>
+          <p class="whitespace-pre-wrap break-words leading-relaxed text-amber-100">${escapeHtml(displayGiftText)}</p>
+        `;
+        bubble.appendChild(giftDiv);
+      } else if (msg.sender_type === 'user') {
         const textP = document.createElement('p');
         textP.className = 'whitespace-pre-wrap break-words leading-relaxed';
         textP.textContent = msg.content;
